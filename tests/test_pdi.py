@@ -1,6 +1,6 @@
 import unittest
 
-from gurobi_steer.pdi import INF, gap, primal_dual_integral
+from gurobi_steer.pdi import INF, gap, primal_dual_integral, recorded_points_integral
 
 
 class GapTest(unittest.TestCase):
@@ -32,6 +32,15 @@ class IntegralTest(unittest.TestCase):
 
     def test_degenerate_final_gap(self):
         self.assertAlmostEqual(primal_dual_integral([], 300.0, 10.0, 8.0), 60.0)
+
+
+class RecordedPointsTest(unittest.TestCase):
+    def test_ignores_time_before_first_point(self):
+        # Gap 0.5 from t=10 to 100; the first 10 s are not counted.
+        self.assertAlmostEqual(recorded_points_integral([(10.0, 2.0, 1.0)], 100.0), 45.0)
+
+    def test_no_solution(self):
+        self.assertEqual(recorded_points_integral([(1.0, INF, 0.0)], 300.0), 300.0)
 
 
 if __name__ == "__main__":

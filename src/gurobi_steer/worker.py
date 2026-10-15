@@ -23,7 +23,7 @@ import numpy as np
 from gurobipy import GRB
 
 from .features import dynamic_features, static_features
-from .pdi import primal_dual_integral
+from .pdi import primal_dual_integral, recorded_points_integral
 
 
 def model_fingerprint(model) -> str:
@@ -123,6 +123,11 @@ def solve(spec: dict) -> dict:
         elif where == GRB.Callback.MIPSOL:
             primal = cb_model.cbGet(GRB.Callback.MIPSOL_OBJBST)
             dual = cb_model.cbGet(GRB.Callback.MIPSOL_OBJBND)
+        elif where == GRB.Callback.MIPNODE:
+            # Fires during the root cut loop and at every node; without it the
+            # bound between the root LP and the first periodic MIP callback is lost.
+            primal = cb_model.cbGet(GRB.Callback.MIPNODE_OBJBST)
+            dual = cb_model.cbGet(GRB.Callback.MIPNODE_OBJBND)
         else:
             return
         if not trajectory or trajectory[-1][1] != primal or trajectory[-1][2] != dual:
@@ -159,6 +164,7 @@ def solve(spec: dict) -> dict:
         "sol_count": model.SolCount,
         "trajectory": trajectory,
         "pdi": primal_dual_integral(trajectory, horizon, obj_val, obj_bound),
+        "pdi_recorded": recorded_points_integral(trajectory, horizon),
         "pdi_horizon": horizon,
         "timing": {"read_s": read_s, "optimize_wall_s": optimize_wall_s, "total_wall_s": time.time() - wall_start},
     }

@@ -95,20 +95,25 @@ def main() -> None:
     by_instance: dict[str, dict] = {}
     for spec, res in zip(specs, results):
         name = Path(spec["model"]).name.split(".")[0]
-        by_instance.setdefault(name, {})[spec["seed"]] = None if isinstance(res, Exception) else res["pdi"]
+        by_instance.setdefault(name, {})[spec["seed"]] = None if isinstance(res, Exception) else (res["pdi"], res["pdi_recorded"])
     with open(out / "summary.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["instance", "params", "auto_submitted", "turns", "n_probes", "llm_s", "tool_s",
-                         *[f"pdi_s{s}" for s in args.eval_seeds], "pdi_mean"])
+                         *[f"pdi_s{s}" for s in args.eval_seeds], "pdi_mean",
+                         *[f"pdi_recorded_s{s}" for s in args.eval_seeds], "pdi_recorded_mean"])
         for model, ep in zip(models, episodes):
             if not isinstance(ep, dict):
                 continue
             name = model.name.split(".")[0]
-            pdis = [by_instance.get(name, {}).get(s) for s in args.eval_seeds]
+            pairs = [by_instance.get(name, {}).get(s) for s in args.eval_seeds]
+            pdis = [p[0] if p else None for p in pairs]
+            recorded = [p[1] if p else None for p in pairs]
             valid = [p for p in pdis if p is not None]
+            valid_rec = [p for p in recorded if p is not None]
             writer.writerow([name, json.dumps(ep["submitted"]["params"]), ep["submitted"]["auto"], ep["turns"],
                              len(ep["probes"]), round(ep["totals"]["llm_s"], 1), round(ep["totals"]["tool_s"], 1),
-                             *pdis, statistics.fmean(valid) if valid else None])
+                             *pdis, statistics.fmean(valid) if valid else None,
+                             *recorded, statistics.fmean(valid_rec) if valid_rec else None])
     print(f"summary -> {out / 'summary.csv'}", file=sys.stderr)
 
 

@@ -52,13 +52,13 @@ def main() -> None:
 
     with open(out / "summary.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["instance", "seed", "status", "pdi", "obj_val", "obj_bound", "gap", "runtime", "work", "nodes", "error"])
+        writer.writerow(["instance", "seed", "status", "pdi", "pdi_recorded", "obj_val", "obj_bound", "gap", "runtime", "work", "nodes", "error"])
         for spec, res in zip(specs, results):
             name = Path(spec["model"]).name.split(".")[0]
             if isinstance(res, Exception):
-                writer.writerow([name, spec["seed"], "", "", "", "", "", "", "", "", str(res)[:200]])
+                writer.writerow([name, spec["seed"], "", "", "", "", "", "", "", "", "", str(res)[:200]])
                 continue
-            writer.writerow([name, spec["seed"], res["status"], res["pdi"], res["obj_val"], res["obj_bound"],
+            writer.writerow([name, spec["seed"], res["status"], res["pdi"], res["pdi_recorded"], res["obj_val"], res["obj_bound"],
                              res["gap"], res["runtime"], res["work"], res["node_count"], ""])
     errors = sum(isinstance(r, Exception) for r in results)
     print(f"done: {len(results) - errors} ok, {errors} errors -> {out / 'summary.csv'}", file=sys.stderr)
