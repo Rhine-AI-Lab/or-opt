@@ -6,10 +6,10 @@ evaluated separately (see ROADMAP, Evaluation).
 
 ## Principles
 
-1. **The model is fixed.** The harness builds the model from the reference
-   code `C_I` and instance data. The agent can read the code, query copies of
-   the model and run its own code. It can never change the model that gets
-   evaluated.
+1. **The model is fixed.** The harness builds the model, either by running
+   the reference code `C_I` on the instance data or by reading an MPS file.
+   The agent can read the sources, query copies of the model and run its own
+   code. It can never change the model that gets evaluated.
 2. **Code produces data; tools configure.** Agent code runs in a sandbox and
    can only *return* things: printed output and named value maps
    (`{var_name: value}`). Gurobi is configured only through declarative action
@@ -21,11 +21,55 @@ evaluated separately (see ROADMAP, Evaluation).
 4. **Every second counts.** LLM time, code time, relaxations and probes are
    all part of `T_agent`, and each is recorded separately.
 
+## Instance kinds
+
+Both kinds produce the same thing: an in-memory gurobipy model. Everything
+after that point is identical: tools, guard, configuration and evaluation.
+
+| Kind | Source of the model | Typical source |
+|---|---|---|
+| `code` | The harness runs `C_I` on `instance.json` and intercepts its `optimize()` call, which yields the model and any callback `C_I` passes. | FrontierOR, OPTEngine |
+| `mps` | `gp.read(model.mps[.gz])` | ML4CO, MIRPLib, MIPLIB |
+
+Each instance has a `manifest.json`. It records:
+- the kind and the files present;
+- the problem family;
+- whether `C_I` installs a callback;
+- the MPS export status (below).
+
+**MPS export for `code` instances.** At interception the harness writes the
+model to `/task/model.mps`, so the agent can always inspect the expanded
+model. If `C_I` adds constraints inside a callback (lazy constraints), the
+MPS is **incomplete**. The manifest and the file header say so, and an MPS
+alone is never used to evaluate such an instance. Scripts that call
+`optimize()` more than once are not single models and are excluded in v1.
+
+**Optional text for `mps` instances.** A description and formulation can be
+attached, for example the ML4CO problem descriptions. Without them, the
+model's variable and constraint names are all the agent has.
+
+## Information conditions
+
+Each experiment fixes which sources the agent may see. Hidden files are
+absent from `/task`, and tools that depend on them are disabled. The
+condition is logged with every episode.
+
+| Condition | Description | Formulation | `C_I` + data | MPS | Notes |
+|---|---|---|---|---|---|
+| `full` | yes | yes | yes | yes | Main condition for `code` instances |
+| `code_only` | no | no | yes | yes | Is the description needed beyond the code? |
+| `text_mps` | yes | yes | no | yes | Main condition for `mps` instances with text |
+| `mps_only` | no | no | no | yes | GRIMIP-like information. The tools still allow more than parameters, unless the experiment also restricts the action set. |
+
+Action sets are restricted per experiment in the same way. For example,
+`params_only` reproduces a GRIMIP-style comparison.
+
 ## Episode inputs
 
 | Input | Content |
 |---|---|
-| Instance | `N_I` (description), formulation (if available), `C_I` (reference code), instance data |
+| Instance | `manifest.json` plus the files of its kind (above) |
+| Information condition | Which files and tools are visible (above) |
 | Budget | Maximum turns, maximum agent wall time, maximum total probe solver time |
 | Agent config | Model, sampling parameters, prompt version |
 | Solver config | Threads, seed and container resources, owned by the harness |
@@ -33,10 +77,12 @@ evaluated separately (see ROADMAP, Evaluation).
 ## Workspace visible to the agent (read-only)
 
 ```text
-/task/description.txt       N_I
-/task/formulation.md        if the source provides one
-/task/reference_code.py     C_I
-/task/instance.json         instance data
+/task/manifest.json         kind, family, files, callback/MPS-export flags
+/task/description.txt       N_I (if available and visible)
+/task/formulation.md        if available and visible
+/task/reference_code.py     C_I       (code instances)
+/task/instance.json         data      (code instances)
+/task/model.mps             expanded model (always present; see MPS export)
 /task/docs/                 Gurobi reference manual pages (search with search_docs)
 /scratch/                   agent-writable; persists across run_python calls
 ```
@@ -45,10 +91,19 @@ evaluated separately (see ROADMAP, Evaluation).
 
 ### Observe
 
+Constraint classes in `model_summary` follow MIPLIB's constraint
+classification: set partitioning, packing and covering, cardinality,
+knapsack, variable bound, precedence, and so on. They are computed from the
+matrix, so they are available for both instance kinds.
+
+
 | Tool | Arguments | Returns |
 |---|---|---|
-| `read_file` | `path, offset, limit` | File contents, paginated for large files |
-| `model_summary` | none | Size, variable groups and types, coefficient ranges, presolve reductions |
+| `read_file` | `path, offset, limit` | File contents, paginated for large files. `model.mps` can be read raw, but the structured tools below are usually clearer. |
+| `model_summary` | none | Size; variable types; coefficient, bound and right-hand-side ranges; objective sense and density; constraint classes; presolve reductions |
+| `list_groups` | none | Variable and constraint groups by name prefix (`x[i,j]` → `x`, `cap_17` → `cap`), with counts, index arity, types and coefficient ranges. Unnamed `C1234` rows form one group. |
+| `show_rows` | `pattern, limit` | Matching constraints in algebraic form, e.g. `cap_3: 4 x[0] + 6 x[1] + 3 x[2] <= 8`. Long rows are truncated with term counts. |
+| `show_columns` | `pattern, limit` | Matching variables: type, bounds, objective coefficient, and the constraints they appear in with coefficients |
 | `search_docs` | `query` | Top Gurobi manual passages, with page references |
 
 ### Compute
@@ -65,8 +120,9 @@ containers. Their time counts as agent time.
 Inside `run_python`, a fresh process gets:
 
 ```python
-inst                # dict, parsed /task/instance.json
-build_model()       # returns a NEW gurobipy Model from C_I (a private copy)
+inst                # dict, parsed /task/instance.json (code instances; None otherwise)
+build_model()       # a NEW private gurobipy Model, built the same way as the evaluated one
+                    # (C_I via interception, or gp.read of the MPS)
 load_values(name)   # read a stored value map (e.g. "lp", "probe_1")
 save_values(name, mapping)  # store {var_name: value}; validated against the model
 ```

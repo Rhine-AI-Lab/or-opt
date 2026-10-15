@@ -22,13 +22,18 @@ doesn't test `research_direction.md`, for five reasons:
 
 ## Design
 
-### Instance = (N_I, C_I, data)
+### Instances
 
-- `N_I`: natural-language description (markdown).
-- `C_I`: a Python module exposing `build_model(data, env) -> gp.Model`. Only
-  the harness executes it. The agent can read it but never edits the model
-  object that gets solved.
-- Every instance is calibrated before use (see Evaluation).
+There are two kinds, both supported end to end (see ENVIRONMENT.md):
+
+- **`code`:** `N_I`, formulation, reference code `C_I` and instance data.
+  The harness runs `C_I` and intercepts its `optimize()`. Sources:
+  FrontierOR, OPTEngine.
+- **`mps`:** a model file, with an optional description and formulation.
+  Sources: ML4CO Item Placement and Load Balancing (with descriptions),
+  MIRPLib and MIPLIB.
+
+Every instance is calibrated before use (see Evaluation).
 
 ### Agent–solver environment
 
