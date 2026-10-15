@@ -1,4 +1,4 @@
-# GRIMIP (Luo et al., arXiv 2606.23299v1, 22 Jun 2026)
+# GRIMIP (Luo et al., arXiv 2606.23299; v1 22 Jun 2026, v2 5 Aug 2026)
 
 "GRIMIP: A General Framework for Instance-Specific Configuration of MIP
 Solvers Using LLMs." The authors are from CUHK-Shenzhen and Huawei Noah's
@@ -71,12 +71,67 @@ code.
 
 GRIMIP doesn't state which subset or how many instances it used.
 
+## Code availability and v2 additions (checked 2026-10-15)
+
+**No public code.**
+- Neither v1 nor v2 has a code link.
+- The arXiv page lists no repository, and web search found none.
+- An earlier version was submitted to ICLR 2026 and withdrawn (OpenReview
+  `d6Q9xYjpjN`). Its page is behind a browser check, so supplementary
+  material was not verified.
+- The corresponding author's page says GRIMIP is deployed at Huawei, so the
+  code is likely proprietary.
+
+**What "code" they use.** There is no model-building code. They load the
+benchmark MPS files directly into Gurobi. The LLM never sees a formulation,
+a description or code; it sees only numeric features and parameter
+descriptions.
+
+**v2 is detailed enough to reimplement:**
+- **Settings (Table 8):**
+  - DeepSeek-V3.2-Exp, temperature 0.1, top-p 0.8, top-k 40, 8k output.
+  - Space selection runs once and picks at most 6 parameters; dynamic
+    re-selection is off.
+  - A 30 s default feature run, not counted as an evaluation.
+  - 5 initial configurations.
+  - K = 3 candidates per round, from "exploitation", "exploration" and
+    "balanced" prompts; one is chosen by EI.
+  - At most **50** evaluations; stop after 4 rounds without strict
+    improvement.
+  - Single-threaded Gurobi, 300 s per evaluation.
+- **Parameter pool (Table 9),** 15 parameters: MIPFocus, Heuristics, Cuts,
+  Presolve, Method, VarBranch, GomoryPasses, CoverCuts, FlowCoverCuts,
+  MIRCuts, CliqueCuts, ZeroHalfCuts, BranchDir, Symmetry, NodeMethod.
+- **Verbatim prompts** (Appendix F.3) for space selection, warm start,
+  candidate generation and the surrogate.
+- **PDI definition (corrected from v1).** The relative gap
+  `min(1, |p−d|/|p|)` is integrated over [0, T] by the left-rectangle rule,
+  with units of seconds and range [0, 300]. The gap counts as 1 until both
+  bounds exist; no solution scores T.
+
+**New result in v2 (Table 1): one-shot LLM parameter advice doesn't help.**
+On Item Placement (100 instances, PDI@300 s, default 194.95):
+
+| Model | PDI | vs default | Win rate |
+|---|---|---|---|
+| DeepSeek-V3.2 | 198.90 | +2.0% (worse) | 48% |
+| GPT-5.5 | 201.89 | +3.6% (worse) | 44% |
+| Claude Opus 4.7 | 192.80 | −1.1% | 55% |
+
+The authors use this to motivate closed-loop search.
+
+v2 also confirms **Item Placement = 100 instances**, presumably an ML4CO
+valid or test split. Counts for the other sets remain unstated.
+
+A v2 calibration analysis finds the LLM's mean and standard-deviation
+predictions poorly calibrated, while its ranking of candidates is still
+useful.
+
 ## Evaluation
 
 - Gurobi 11.0.1, single thread, AMD EPYC 9754 (a sibling of our 9654).
-- **PDI** is the primal-dual integral over a 300 s limit, using
-  `Gap(t)·Δt`. The formula is written as an absolute objective difference,
-  but the reported values (≤ 300) imply a normalized gap.
+- **PDI** is the primal-dual integral over a 300 s limit. v1's formula
+  was ambiguous; v2 defines a relative gap clipped at 1 (see above).
 - MIK and CORAL use time to optimality instead.
 - Final evaluation: "5 in-distribution assessments" of each method's
   configuration on the same instances.
