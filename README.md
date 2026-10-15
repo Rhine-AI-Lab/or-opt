@@ -12,29 +12,43 @@ problem? The formal problem statement is in
 ```text
 research_direction.md   problem formulation (source of truth for the goal)
 docs/ROADMAP.md         design of the agent-solver interface and milestones
-docker/                 solver worker image (Python 3.12 + gurobipy)
+docs/ENVIRONMENT.md     agent environment spec (tools, logging, conditions)
+docs/related/           paper notes (GRIMIP)
+src/gurobi_steer/       worker (one solve), runner (parallel pinned solves), PDI,
+                        features, model inspection, episode env, agent loop
+prompts/                versioned agent prompts (hashes logged per episode)
+scripts/                run_config.py (fixed config), run_agent.py (agent),
+                        compare.py (GRIMIP metrics), experiment chains (*.sh)
+tests/                  unit tests (python -m unittest discover -s tests)
+docker/                 solver image (unused for parallel runs, see below)
 models/                 local LLM weights (git-ignored; Qwen3.8-27B)
-data/                   instances (git-ignored)
+data/                   instances (git-ignored; ML4CO in data/raw/ml4co)
 runs/                   experiment outputs (git-ignored)
 ```
 
-Code will live in `src/gurobi_steer/` with tests in `tests/` once milestone 1 starts.
-
 ## Setup
 
-The OS Python is 3.14 without `ensurepip`, so the project uses a `uv` venv
-on Python 3.12 (already created in `.venv/`):
+The OS Python is 3.14 without `ensurepip`, so the project uses `uv` venvs:
 
 ```bash
-~/.local/bin/uv venv --python 3.12 .venv
+~/.local/bin/uv venv --python 3.12 .venv            # harness + agent (gurobipy 13.0.2)
 ~/.local/bin/uv pip install --python .venv/bin/python -r requirements.txt
-docker build -t or-opt-solver:13.0.2 docker/    # solver worker image
+~/.local/bin/uv venv --python 3.11 .venv-grb11      # solver workers for the GRIMIP comparison
+~/.local/bin/uv pip install --python .venv-grb11/bin/python gurobipy==11.0.1 numpy scipy
+GPU=1 scripts/serve_qwen.sh                         # Qwen3.8-27B on 127.0.0.1:8000
 ```
 
-The Gurobi license is the academic WLS license in `~/gurobi.lic`. It is
-mounted read-only into containers
-(`-v ~/gurobi.lic:/licenses/gurobi.lic:ro`). API keys go in `.env`. The LLM is
-the local Qwen3.8-27B in `models/`, served with vLLM (micromamba env `vllm`).
+**Parallel solves run as host processes, not Docker containers.** The
+academic WLS license in `~/gurobi.lic` allows 2 concurrent sessions and counts
+every container as a separate machine (even with host network/UTS), while all
+processes on the host share one session (48 concurrent verified). Each solve
+runs in its own systemd user scope pinned to one physical core with a memory
+cap (`src/gurobi_steer/runner.py`).
+
+**Two PDI definitions are recorded for every run.** `pdi` follows GRIMIP's
+stated definition (gap 1 until the first incumbent); `pdi_recorded` sums over
+recorded points only and reproduces GRIMIP's published numbers (see
+`src/gurobi_steer/pdi.py`).
 
 ## Previous work
 

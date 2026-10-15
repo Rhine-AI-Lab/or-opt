@@ -67,32 +67,29 @@ Specified in [ENVIRONMENT.md](ENVIRONMENT.md):
     budget as the agent;
   - random search over the same parameter space with the same budget;
   - for the amortized setting, the best fixed configuration per family.
-- **Hardware:** see Parallel execution. Machine, container resources and
-  Gurobi version are recorded per run.
+- **Hardware:** see Parallel execution. Host, core affinity and Gurobi
+  version are recorded per run.
 
 ### Parallel execution
 
-Every Gurobi solve (baseline, probe, final) runs in its own container from
-`docker/Dockerfile` (image `or-opt-solver:13.0.2`). The WLS license is
-mounted read-only. Verified on 2026-10-15: 48 concurrent license sessions all
-succeeded, and pinned containers see only their own cores.
+Every Gurobi solve (baseline, probe, final) is a separate host process in its
+own systemd user scope. Docker was the original plan, but the academic WLS
+license allows only 2 concurrent sessions and counts each container as a
+separate machine; host processes share one session (48 concurrent verified on
+2026-10-15).
 
-Identical resources per container:
+Identical resources per solve:
 
-- `--cpuset-cpus` set to physical cores only (0–191). SMT siblings 192–383
-  stay unused so that two containers never share a core.
-- Cores are allocated inside one CCD of 8 cores sharing an L3 cache, and
-  never across NUMA nodes.
-- A fixed `--memory` limit, and the same `Threads` value inside the container.
-
-Default: `Threads=4` on 4 physical cores, giving up to 2 containers per CCD.
-Part of the 24 CCDs stays free for the vLLM host process and for other users,
-because this machine is shared (about 40 users, load about 12).
+- One physical core (`AllowedCPUs` and `taskset`) out of 0–191. SMT siblings
+  192–383 stay unused, so two solves never share a core.
+- Two solve slots per 8-core L3 group (cores `8g` and `8g+4`). Group 23 is
+  reserved for the vLLM host process and smoke tests, giving 46 slots.
+- The same `MemoryMax` and `Threads=1` (as in GRIMIP).
 
 Contention can't be removed entirely, since memory bandwidth and other users'
 processes are shared. Two mitigations:
 
-1. **Constant load.** The scheduler keeps the number of running containers
+1. **Constant load.** The scheduler keeps the number of running solves
    fixed and interleaves methods randomly across slots, so contention affects
    every method equally.
 2. **Deterministic effort.** Every run records Gurobi's `Work` (deterministic
