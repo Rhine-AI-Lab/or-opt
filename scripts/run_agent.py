@@ -42,8 +42,10 @@ def main() -> None:
     parser.add_argument("--concurrency", type=int, default=8, help="episodes in parallel")
     parser.add_argument("--eval-seeds", type=int, nargs="*", default=[0, 1, 2, 3, 4])
     parser.add_argument("--no-thinking", action="store_true")
+    parser.add_argument("--max-tokens", type=int, default=8192, help="per LLM response, including thinking")
     parser.add_argument("--gurobi", default="11.0.1")
     parser.add_argument("--slots-per-group", type=int, default=2)
+    parser.add_argument("--cores", type=int, nargs="*", default=None, help="explicit solver cores (overrides slots)")
     parser.add_argument("--limit", type=int, default=None, help="only the first N instances")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -52,12 +54,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
     models = sorted(Path(p).resolve() for p in glob.glob(args.instances))[: args.limit]
-    pool = SolverPool(args.gurobi, cores=default_cores(per_group=args.slots_per_group))
+    pool = SolverPool(args.gurobi, cores=args.cores or default_cores(per_group=args.slots_per_group))
     budget = Budget(
         max_turns=args.max_turns or (15 if args.mode == "single" else 120),
         max_probes=0 if args.mode == "single" else args.max_probes,
     )
-    llm = LLMConfig(thinking=not args.no_thinking)
+    llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens)
 
     def episode(model: Path) -> dict:
         name = model.name.split(".")[0]

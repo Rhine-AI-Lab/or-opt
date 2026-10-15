@@ -8,7 +8,7 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from openai import OpenAI
+from openai import BadRequestError, OpenAI
 
 from .env import Episode, describe_params
 
@@ -71,11 +71,16 @@ def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
     while ep.submitted is None and turns < ep.budget.max_turns:
         turns += 1
         start = time.time()
-        response = client.chat.completions.create(
-            model=cfg.model, messages=messages, tools=tools, temperature=cfg.temperature, top_p=cfg.top_p,
-            max_tokens=cfg.max_tokens, seed=cfg.seed + turns,
-            extra_body={"chat_template_kwargs": {"enable_thinking": cfg.thinking}},
-        )
+        try:
+            response = client.chat.completions.create(
+                model=cfg.model, messages=messages, tools=tools, temperature=cfg.temperature, top_p=cfg.top_p,
+                max_tokens=cfg.max_tokens, seed=cfg.seed + turns,
+                extra_body={"chat_template_kwargs": {"enable_thinking": cfg.thinking}},
+            )
+        except BadRequestError as exc:  # e.g. context length exceeded: end the episode, keep its probes
+            ep.log.write("llm_error", turn=turns, error=str(exc))
+            ep.auto_submit(reason=f"LLM request rejected: {str(exc)[:200]}")
+            break
         latency = time.time() - start
         msg = response.choices[0].message
         extra = msg.model_extra or {}

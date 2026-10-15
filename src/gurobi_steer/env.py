@@ -193,19 +193,20 @@ def probe_report(k: int, params: dict, result: dict, log_file: Path, probes_left
 
 
 def log_excerpt(text: str, node_lines: int = 4) -> list[str]:
-    """Presolve, root relaxation, cut summary and the last node-log lines of a Gurobi log."""
+    """Presolve and root summary, the last node-log lines, termination and cut summary of a Gurobi log."""
     lines = text.splitlines()
-    keep = [l for l in lines if l.startswith(("Presolve removed", "Presolved:", "Variable types:", "Root relaxation", "Explored", "Best objective"))]
+    head = [l for l in lines if l.startswith(("Presolve removed", "Presolved:", "Root relaxation"))]
+    nodes = [l for l in lines if l[:1] in (" ", "H", "*") and "%" in l]
+    tail = [l for l in lines if l.startswith(("Explored", "Best objective"))]
+    cuts = []
     if "Cutting planes:" in lines:
         i = lines.index("Cutting planes:")
-        block = [lines[i]]
+        cuts = [lines[i]]
         for l in lines[i + 1:]:
             if not l.startswith("  "):
                 break
-            block.append(l)
-        keep += block
-    nodes = [l for l in lines if l[:1] in (" ", "H", "*") and "%" in l]
-    return keep[:4] + nodes[-node_lines:] + keep[4:]
+            cuts.append(l)
+    return head + nodes[-node_lines:] + tail + cuts
 
 
 def describe_params() -> str:
