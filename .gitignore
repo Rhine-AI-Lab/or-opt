@@ -1,0 +1,18 @@
+# secrets and licenses
+.env
+*.lic
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# large local assets (never commit)
+models/
+data/
+runs/
+
+# editor / tooling
+.claude/
+.vscode/
