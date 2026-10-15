@@ -30,70 +30,16 @@ doesn't test `research_direction.md`, for five reasons:
   object that gets solved.
 - Every instance is calibrated before use (see Evaluation).
 
-### Interface principle
+### Agent–solver environment
 
-The solver code is fixed. The harness builds the model from `C_I` and the
-agent never edits code or runs its own. Everything the agent does goes
-through a fixed set of typed tools. Each call is a structured action, which
-keeps the action space finite and analyzable. It also makes the traces usable
-later as RL training data.
+Specified in [ENVIRONMENT.md](ENVIRONMENT.md):
 
-The difficulty is that a MIP start or a set of hints can mean thousands of
-values, which can't be typed into a tool call. The tools therefore refer to
-values *indirectly*, through two things:
-
-- **Variable groups,** derived from the variable names in `C_I`. For example,
-  `x[i,j]` becomes group `x` with its index set. Filters can narrow a group,
-  such as `x[3,*]`, or select by objective-coefficient rank.
-- **Stored solutions** that the harness itself produced: the LP relaxation,
-  and incumbents from earlier probe runs. Each gets a solution ID.
-
-### Tools
-
-Observation tools:
-
-| Tool | Returns |
-|---|---|
-| `read_description()` | `N_I` |
-| `read_reference_code()` | `C_I` source, read-only |
-| `model_stats()` | Size, variable types per group, coefficient ranges, presolve reductions |
-| `list_groups()` | Variable groups, index sets, and objective-coefficient summaries |
-| `search_docs(query)` | Passages from a local index of the Gurobi reference manual |
-| `solve_relaxation(time_limit)` | LP bound and a per-group summary of the fractional values. The solution is stored as `lp`. |
-| `probe(time_limit)` | A short solve under the current configuration. It returns the incumbent and bound trajectory, gap, nodes, start acceptance and log tail, and stores the incumbent as `probe_k`. |
-
-Action tools. These only change the current configuration; nothing runs.
-
-| Tool | Effect |
-|---|---|
-| `set_params({...})` | Gurobi parameters, validated against Gurobi's parameter table. The harness owns termination, tolerance, thread and seed parameters, which are denied. |
-| `set_start(solution_id, groups=all)` | Full or partial MIP start from a stored solution |
-| `set_hints(solution_id, groups, rule, priority)` | `VarHintVal`/`VarHintPri` from a stored solution. A rule such as "LP value ≥ 0.9 → hint 1" can transform it. |
-| `set_branch_priority(groups, priority \| rank_by)` | `BranchPriority` per group, or ranked by objective coefficient or LP fractionality |
-| `reset(component)` / `show_config()` | Undo and inspect |
-| `submit()` | Freeze the configuration for the final run |
-
-Every tool call, prompt, response and probe result is logged to `runs/`. All
-probe and relaxation time counts toward `T_agent`.
-
-Deliberately excluded for now:
-
-- **Fixing variables and adding constraints or cuts:** these change the feasible set.
-- **Callbacks:** they could come later as a tool such as
-  `set_heuristic_callback(solution_id, at_node=...)`.
-- **Problem-specific constructive heuristics,** such as a nearest-neighbor
-  tour: these would need code. A sandboxed `compute_values` tool can be added
-  later as an ablation that measures how much code-writing adds over the
-  fixed tools.
-
-### Semantic guard
-
-Before each probe and the final run, the harness fingerprints the model:
-constraint matrix, right-hand sides and senses, bounds, variable types,
-objective, and SOS and general constraints. The fingerprint must match the
-untouched model. With tools only, this should never fail, so it serves as a
-regression test for the harness, not as protection against the agent. The
-final solution is re-checked against a freshly built model.
+- the fixed model;
+- tools for observing, computing (including sandboxed `run_python`) and
+  configuring;
+- the semantic guard;
+- versioned prompts;
+- complete per-episode logging.
 
 ### Evaluation
 
@@ -153,14 +99,36 @@ episodes run concurrently, and their latency depends on how many are
 batched. The number of concurrent episodes is therefore fixed per experiment
 and recorded.
 
-### Instance sources
+### Instance sources (checked 2026-10-15 in the archive)
 
-1. **FrontierOR** (archived copy). It already pairs NL descriptions with
-   paper-derived Gurobi code and instances, so it is the closest fit to `O_I`.
-2. **OPTEngine** generators, for controllable difficulty and family-level
-   train/test splits.
-3. **MIPLIB 2017 (optional):** hand-written `N_I` for a handful of instances,
-   as an external check.
+**FrontierOR**
+- 180 problems from papers.
+- Each problem has a description, formulation, and reference code that is
+  generic over the instance JSON (`gurobi_code.py --instance ...`).
+- Each has a feasibility checker, 1 tiny instance and 5 large instances.
+  There is no generator.
+- The reference runs proved optimality on all 5 large instances for only 25
+  problems; 122 problems had none proven. The status fields are inconsistent
+  strings, so this needs re-calibration in our own containers.
+- Some reference codes return infeasible, so each problem needs a check
+  before use.
+
+**OPTEngine**
+- One generator per class gives unlimited instances at controllable size,
+  with template NL.
+- Only 4 classes are real MIPs: knapsack, bin packing, MTZ-TSP and big-M job
+  shop. The rest are LPs.
+- The formulations are textbook, and the Gurobi code is embedded in the
+  generator.
+
+**Roles**
+- FrontierOR is the main benchmark for per-instance steering. It is diverse
+  and realistic, and its 5 instances per problem allow a small family-level
+  split.
+- OPTEngine is for amortized and family-level experiments and, later, RL
+  training data, where many instances from one template matter.
+- Option: write perturbation generators for selected FrontierOR problems
+  from `instance_schema.json` to get more instances per family.
 
 ## Milestones
 
@@ -169,8 +137,8 @@ Each milestone is small, tested, committed, and reviewed before the next.
 1. **Harness and calibration.** Instance format, containerized solve runner
    with seeds, trajectory and `Work` logging, a parallel scheduler, and 10–20
    calibrated instances.
-2. **Tool layer.** Variable groups, the solution store, action tools,
-   parameter validation, and the semantic guard, with unit tests.
+2. **Environment.** Tools, sandbox, value-map store, semantic guard and
+   logging as in ENVIRONMENT.md, with unit tests and a replay test.
 3. **Baselines.** Tuning tool and random search under matched budgets.
 4. **Agent loop** with the local Qwen3.8-27B (vLLM). One-shot first, then
    iterative with `probe`. Pilot on about 10 instances, solver-only speedup
