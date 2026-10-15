@@ -114,6 +114,7 @@ def solve(spec: dict) -> dict:
 
     trajectory: list[list[float]] = []
     state = {"open_nodes": None}
+    sense = model.ModelSense
 
     def callback(cb_model, where):
         if where == GRB.Callback.MIP:
@@ -121,7 +122,11 @@ def solve(spec: dict) -> dict:
             dual = cb_model.cbGet(GRB.Callback.MIP_OBJBND)
             state["open_nodes"] = cb_model.cbGet(GRB.Callback.MIP_NODLFT)
         elif where == GRB.Callback.MIPSOL:
-            primal = cb_model.cbGet(GRB.Callback.MIPSOL_OBJBST)
+            # MIPSOL_OBJBST is the incumbent *before* this solution is accepted;
+            # the new solution's value is MIPSOL_OBJ.
+            best = cb_model.cbGet(GRB.Callback.MIPSOL_OBJBST)
+            new = cb_model.cbGet(GRB.Callback.MIPSOL_OBJ)
+            primal = min(best, new) if sense == GRB.MINIMIZE else max(best, new)
             dual = cb_model.cbGet(GRB.Callback.MIPSOL_OBJBND)
         elif where == GRB.Callback.MIPNODE:
             # Fires during the root cut loop and at every node; without it the
