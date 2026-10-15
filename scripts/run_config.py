@@ -1,7 +1,7 @@
 """Run one fixed Gurobi configuration on a set of MPS instances.
 
     python scripts/run_config.py --instances 'data/.../*.mps.gz' --seeds 0 1 2 3 4 \
-        --out runs/lb_default --image or-opt-solver:11.0.1 [--params '{"MIPFocus": 1}']
+        --out runs/lb_default --gurobi 11.0.1 [--params '{"MIPFocus": 1}']
 
 Writes one result JSON and log per (instance, seed) under OUT/results/ and a
 summary CSV at OUT/summary.csv. Existing results are reused.
@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument("--seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--time-limit", type=float, default=300.0)
     parser.add_argument("--params", default="{}", help="JSON object of Gurobi parameters")
-    parser.add_argument("--image", default="or-opt-solver:11.0.1")
+    parser.add_argument("--gurobi", default="11.0.1", help="Gurobi version (11.0.1 matches GRIMIP)")
     parser.add_argument("--features", action="store_true")
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--out", required=True)
@@ -46,7 +46,7 @@ def main() -> None:
                 model=str(model), time_limit=args.time_limit, threads=1, seed=seed, params=params,
                 features=args.features, result_file=f"{stem}.json", log_file=f"{stem}.log",
             ))
-    pool = SolverPool(args.image, cores=default_cores(per_group=args.slots_per_group))
+    pool = SolverPool(args.gurobi, cores=default_cores(per_group=args.slots_per_group))
     print(f"{len(specs)} runs on {len(pool.cores)} slots", file=sys.stderr)
     results = pool.run_all(specs, label=out.name)
 

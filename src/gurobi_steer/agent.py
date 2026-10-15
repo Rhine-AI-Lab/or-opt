@@ -1,0 +1,131 @@
+"""Tool-calling agent loop against an OpenAI-compatible endpoint (local vLLM)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+from openai import OpenAI
+
+from .env import Episode, describe_params
+
+PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
+
+
+@dataclass
+class LLMConfig:
+    base_url: str = "http://127.0.0.1:8000/v1"
+    model: str = "qwen38-27b"
+    temperature: float = 0.6
+    top_p: float = 0.95
+    max_tokens: int = 8192
+    thinking: bool = True
+    seed: int = 0
+    timeout: float = 900.0
+
+
+def _prompt(name: str) -> tuple[str, str]:
+    text = (PROMPTS / name).read_text()
+    return text, hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
+def render_prompts(ep: Episode) -> tuple[str, str, dict]:
+    system, h_sys = _prompt("system.md")
+    mode_file = "mode_iterative.md" if ep.iterative else "mode_single_shot.md"
+    mode, h_mode = _prompt(mode_file)
+    task, h_task = _prompt("task.md")
+    mode = mode.replace("{{MAX_TURNS}}", str(ep.budget.max_turns)).replace("{{MAX_PROBES}}", str(ep.budget.max_probes))
+    system = system.replace("{{PARAMETER_POOL}}", describe_params()).replace("{{MODE_SECTION}}", mode)
+    description = ""
+    if ep.show_description and ep.instance.description:
+        description = f"Problem description:\n{ep.instance.description}\n\n"
+    user = (task.replace("{{INSTANCE_NAME}}", ep.instance.name)
+                .replace("{{DESCRIPTION}}", description)
+                .replace("{{FEATURES}}", json.dumps(ep.instance.features, indent=1)))
+    hashes = {"system.md": h_sys, mode_file: h_mode, "task.md": h_task}
+    return system, user, hashes
+
+
+def _git_commit() -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                              cwd=PROMPTS.parent).stdout.strip() or None
+    except OSError:
+        return None
+
+
+def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
+    client = OpenAI(base_url=cfg.base_url, api_key="local", timeout=cfg.timeout, max_retries=2)
+    system, user, prompt_hashes = render_prompts(ep)
+    tools = ep.tool_schemas()
+    messages: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    ep.log.write("episode_start", instance=ep.instance.name, model_path=str(ep.instance.model_path),
+                 budget=asdict(ep.budget), llm=asdict(cfg), prompt_hashes=prompt_hashes, git_commit=_git_commit(),
+                 show_description=ep.show_description, system=system, user=user, tools=tools)
+
+    totals = {"llm_s": 0.0, "tool_s": 0.0, "prompt_tokens": 0, "completion_tokens": 0}
+    turns = 0
+    while ep.submitted is None and turns < ep.budget.max_turns:
+        turns += 1
+        start = time.time()
+        response = client.chat.completions.create(
+            model=cfg.model, messages=messages, tools=tools, temperature=cfg.temperature, top_p=cfg.top_p,
+            max_tokens=cfg.max_tokens, seed=cfg.seed + turns,
+            extra_body={"chat_template_kwargs": {"enable_thinking": cfg.thinking}},
+        )
+        latency = time.time() - start
+        msg = response.choices[0].message
+        extra = msg.model_extra or {}
+        reasoning = extra.get("reasoning_content") or extra.get("reasoning")
+        usage = response.usage
+        totals["llm_s"] += latency
+        totals["prompt_tokens"] += usage.prompt_tokens
+        totals["completion_tokens"] += usage.completion_tokens
+        tool_calls = [{"id": tc.id, "type": "function", "function": {"name": tc.function.name, "arguments": tc.function.arguments}}
+                      for tc in (msg.tool_calls or [])]
+        ep.log.write("llm_call", turn=turns, latency_s=round(latency, 3), content=msg.content, reasoning=reasoning,
+                     tool_calls=tool_calls, finish_reason=response.choices[0].finish_reason,
+                     prompt_tokens=usage.prompt_tokens, completion_tokens=usage.completion_tokens)
+        assistant = {"role": "assistant", "content": msg.content or ""}
+        if tool_calls:
+            assistant["tool_calls"] = tool_calls
+        messages.append(assistant)
+
+        if not tool_calls:
+            nudge = "Please continue by calling one of the tools. Call `submit` when you are done."
+            messages.append({"role": "user", "content": nudge})
+            ep.log.write("nudge", turn=turns, content=nudge)
+            continue
+        for tc in tool_calls:
+            name = tc["function"]["name"]
+            start = time.time()
+            try:
+                args = json.loads(tc["function"]["arguments"] or "{}")
+                result = ep.call(name, args) if isinstance(args, dict) else "ERROR: arguments must be a JSON object"
+            except json.JSONDecodeError as exc:
+                args, result = tc["function"]["arguments"], f"ERROR: arguments are not valid JSON: {exc}"
+            elapsed = time.time() - start
+            totals["tool_s"] += elapsed
+            ep.log.write("tool_call", turn=turns, call_id=tc["id"], name=name, arguments=args,
+                         result=result, elapsed_s=round(elapsed, 3))
+            messages.append({"role": "tool", "tool_call_id": tc["id"], "content": result})
+            if ep.submitted is not None:
+                break
+
+    if ep.submitted is None:
+        ep.auto_submit(reason=f"turn budget ({ep.budget.max_turns}) exhausted")
+    summary = {
+        "instance": ep.instance.name,
+        "mode": "iterative" if ep.iterative else "single_shot",
+        "submitted": ep.submitted,
+        "turns": turns,
+        "probes": ep.probes,
+        "totals": totals,
+        "prompt_hashes": prompt_hashes,
+    }
+    ep.log.write("episode_end", **summary)
+    (ep.out_dir / "episode.json").write_text(json.dumps(summary, indent=1))
+    return summary

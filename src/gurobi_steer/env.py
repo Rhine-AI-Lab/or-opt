@@ -1,0 +1,212 @@
+"""Agent–solver episode environment (protocol A: GRIMIP-comparable, parameters only).
+
+One episode = one agent configuring Gurobi for one instance. The agent observes
+the model through read-only inspection tools, optionally probes configurations
+with real solves (iterative mode), and submits one parameter configuration.
+Only parameters cross into the final evaluation, so no solver-found solution
+can leak from probes into the evaluated run.
+
+Every tool call and its exact returned text is logged by the agent loop; this
+module records probes (with full worker results) and configuration changes.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import gurobipy as gp
+
+from .events import EventLog
+from .model_tools import ModelInspector
+from .params import GRIMIP_POOL, describe_pool, validate_params
+from .runner import SolverPool
+
+
+@dataclass
+class Instance:
+    name: str
+    model_path: Path
+    features: dict  # GRIMIP static + dynamic features (30 s default run)
+    description: str | None = None
+
+
+@dataclass
+class Budget:
+    max_turns: int = 40
+    max_probes: int = 0  # 0 = single-shot
+    probe_time: float = 300.0
+    probe_seed: int = 0
+
+
+@dataclass
+class Episode:
+    instance: Instance
+    budget: Budget
+    pool: SolverPool
+    out_dir: Path
+    log: EventLog
+    show_description: bool = False
+    pending: dict = field(default_factory=dict)
+    probes: list = field(default_factory=list)
+    submitted: dict | None = None
+
+    def __post_init__(self):
+        env = gp.Env(empty=True)
+        env.setParam("OutputFlag", 0)
+        env.start()
+        self._model = gp.read(str(self.instance.model_path), env)
+        self.inspector = ModelInspector(self._model)
+
+    @property
+    def iterative(self) -> bool:
+        return self.budget.max_probes > 0
+
+    # -- tool schemas --------------------------------------------------
+    def tool_schemas(self) -> list[dict]:
+        def tool(name, description, properties=None, required=()):
+            return {"type": "function", "function": {
+                "name": name, "description": description,
+                "parameters": {"type": "object", "properties": properties or {}, "required": list(required),
+                               "additionalProperties": False}}}
+
+        pattern = {"pattern": {"type": "string", "description": "Shell-style name pattern, e.g. 'worker_used_*' or 'x_3_*'"},
+                   "limit": {"type": "integer", "minimum": 1, "maximum": 20}}
+        tools = [
+            tool("model_summary", "Size, variable types, coefficient statistics and constraint classes of the model."),
+            tool("list_groups", "Variable and constraint groups by name template (numbers replaced by #), with counts, types, bounds, objective ranges and constraint classes."),
+            tool("show_rows", "Print matching constraints in algebraic form.", pattern, ["pattern"]),
+            tool("show_columns", "Show matching variables: type, bounds, objective coefficient and the constraints they appear in.", pattern, ["pattern"]),
+            tool("set_params", "Replace the pending Gurobi parameter configuration. Parameters not listed stay at Gurobi defaults. An empty object means all defaults.",
+                 {"params": {"type": "object", "description": "Parameter name -> value, from the allowed pool."}}, ["params"]),
+            tool("show_config", "Show the pending configuration."),
+        ]
+        if self.show_description and self.instance.description:
+            tools.insert(0, tool("read_description", "Natural-language description of the problem."))
+        if self.iterative:
+            tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
+                              f"(1 thread) and report the primal-dual integral (PDI, lower is better), gap, bounds and a log excerpt. "
+                              f"Uses one of {self.budget.max_probes} probes."))
+            tools.append(tool("history", "Table of all probes so far: configuration and PDI."))
+            tools.append(tool("submit", "Submit the final configuration and end the episode. Give probe_id to submit a probed configuration, otherwise the pending configuration is submitted.",
+                              {"probe_id": {"type": "integer", "minimum": 0}, "rationale": {"type": "string"}}, ["rationale"]))
+        else:
+            tools.append(tool("submit", "Submit the pending configuration as your final answer and end the episode.",
+                              {"rationale": {"type": "string"}}, ["rationale"]))
+        return tools
+
+    # -- dispatch ----------------------------------------------------------
+    def call(self, name: str, args: dict) -> str:
+        handler = getattr(self, f"tool_{name}", None)
+        if handler is None or name not in {t["function"]["name"] for t in self.tool_schemas()}:
+            return f"ERROR: unknown tool {name}"
+        try:
+            return handler(**args)
+        except TypeError as exc:
+            return f"ERROR: bad arguments for {name}: {exc}"
+        except ValueError as exc:
+            return f"ERROR: {exc}"
+
+    def tool_read_description(self) -> str:
+        return self.instance.description or ""
+
+    def tool_model_summary(self) -> str:
+        return json.dumps(self.inspector.summary(), indent=1)
+
+    def tool_list_groups(self) -> str:
+        return json.dumps(self.inspector.groups(), indent=1)
+
+    def tool_show_rows(self, pattern: str, limit: int = 5) -> str:
+        rows = self.inspector.show_rows(pattern, min(limit, 20))
+        return "\n".join(rows) if rows else f"no constraint matches {pattern!r}"
+
+    def tool_show_columns(self, pattern: str, limit: int = 5) -> str:
+        cols = self.inspector.show_columns(pattern, min(limit, 20))
+        return "\n".join(cols) if cols else f"no variable matches {pattern!r}"
+
+    def tool_set_params(self, params: dict) -> str:
+        clean = validate_params(params, GRIMIP_POOL)
+        self.log.write("config_change", before=self.pending, after=clean)
+        self.pending = clean
+        return f"pending configuration: {json.dumps(clean) if clean else '{} (Gurobi defaults)'}"
+
+    def tool_show_config(self) -> str:
+        return json.dumps(self.pending) if self.pending else "{} (Gurobi defaults)"
+
+    def tool_probe(self) -> str:
+        if len(self.probes) >= self.budget.max_probes:
+            return "ERROR: probe budget exhausted; call submit."
+        k = len(self.probes)
+        stem = self.out_dir / "probes" / f"probe_{k:02d}"
+        spec = dict(model=str(self.instance.model_path), time_limit=self.budget.probe_time, threads=1,
+                    seed=self.budget.probe_seed, params=self.pending, result_file=f"{stem}.json", log_file=f"{stem}.log")
+        result = self.pool.run(spec)
+        self.probes.append({"probe_id": k, "params": dict(self.pending), "pdi": result["pdi"]})
+        self.log.write("probe", probe_id=k, params=self.pending, pdi=result["pdi"], result_file=spec["result_file"])
+        return probe_report(k, self.pending, result, Path(spec["log_file"]), self.budget.max_probes - len(self.probes))
+
+    def tool_history(self) -> str:
+        if not self.probes:
+            return "no probes yet"
+        best = min(p["pdi"] for p in self.probes)
+        lines = [f"probe {p['probe_id']}: PDI {p['pdi']:.3f}{'  <- best' if p['pdi'] == best else ''}  params {json.dumps(p['params'])}"
+                 for p in self.probes]
+        return "\n".join(lines)
+
+    def tool_submit(self, rationale: str, probe_id: int | None = None) -> str:
+        if probe_id is not None:
+            if not 0 <= probe_id < len(self.probes):
+                return f"ERROR: no probe {probe_id}"
+            params = self.probes[probe_id]["params"]
+        else:
+            params = self.pending
+        self.submitted = {"params": params, "probe_id": probe_id, "rationale": rationale, "auto": False}
+        return "submitted"
+
+    def auto_submit(self, reason: str) -> None:
+        """Budget ran out without submit: take the best probe, else the pending configuration."""
+        if self.probes:
+            best = min(self.probes, key=lambda p: p["pdi"])
+            params, probe_id = best["params"], best["probe_id"]
+        else:
+            params, probe_id = self.pending, None
+        self.submitted = {"params": params, "probe_id": probe_id, "rationale": None, "auto": True, "reason": reason}
+
+
+def probe_report(k: int, params: dict, result: dict, log_file: Path, probes_left: int) -> str:
+    traj = result["trajectory"]
+    first_inc = next((t for t, p, _ in traj if abs(p) < 1e100), None)
+    # Up to 8 evenly spaced trajectory points keep the report short.
+    step = max(1, len(traj) // 8)
+    points = [f"t={t:.1f}s primal={p:.6g} dual={d:.6g}" for t, p, d in traj[::step] if abs(p) < 1e100 and abs(d) < 1e100][:8]
+    excerpt = log_excerpt(log_file.read_text())
+    status = {2: "optimal", 9: "time limit"}.get(result["status"], str(result["status"]))
+    return "\n".join([
+        f"probe {k} with params {json.dumps(params) if params else '{} (defaults)'}",
+        f"PDI = {result['pdi']:.3f} (over {result['pdi_horizon']:.0f} s, lower is better)",
+        f"status {status}, runtime {result['runtime']:.1f}s, best objective {result['obj_val']}, best bound {result['obj_bound']}, final gap {result['gap']}",
+        f"first incumbent at {first_inc if first_inc is None else round(first_inc, 2)} s, nodes {result['node_count']:.0f}, simplex iterations {result['iter_count']:.0f}",
+        "trajectory: " + "; ".join(points),
+        "log excerpt:", *excerpt,
+        f"probes left: {probes_left}",
+    ])
+
+
+def log_excerpt(text: str, node_lines: int = 4) -> list[str]:
+    """Presolve, root relaxation, cut summary and the last node-log lines of a Gurobi log."""
+    lines = text.splitlines()
+    keep = [l for l in lines if l.startswith(("Presolve removed", "Presolved:", "Variable types:", "Root relaxation", "Explored", "Best objective"))]
+    if "Cutting planes:" in lines:
+        i = lines.index("Cutting planes:")
+        block = [lines[i]]
+        for l in lines[i + 1:]:
+            if not l.startswith("  "):
+                break
+            block.append(l)
+        keep += block
+    nodes = [l for l in lines if l[:1] in (" ", "H", "*") and "%" in l]
+    return keep[:4] + nodes[-node_lines:] + keep[4:]
+
+
+def describe_params() -> str:
+    return describe_pool(GRIMIP_POOL)

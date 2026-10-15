@@ -1,9 +1,13 @@
-"""Run worker solves in parallel Docker containers with identical, pinned resources.
+"""Run worker solves in parallel with identical, pinned resources.
 
-Each container gets exactly one physical core (never its SMT sibling), the same
-memory limit and the same image. Slots are spread over the machine's 8-core L3
-groups. The repository is mounted read-only at its own path and the run
-directory read-write, so specs can use host paths unchanged.
+Each solve is a host process in its own systemd user scope with exactly one
+physical core (never its SMT sibling) and the same memory cap, using the
+interpreter of a given Gurobi version. Slots are spread over the machine's
+8-core L3 groups.
+
+Why not Docker: the academic WLS license allows 2 concurrent sessions and
+counts every container as a separate machine (even with host network/UTS),
+while all processes on the host share one session. Verified 2026-10-15.
 """
 from __future__ import annotations
 
@@ -18,7 +22,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-LICENSE = Path.home() / "gurobi.lic"
 
 
 def default_cores(per_group: int = 2, group_size: int = 8, n_groups: int = 24, reserved_groups: tuple = (23,)) -> list[int]:
@@ -27,11 +30,17 @@ def default_cores(per_group: int = 2, group_size: int = 8, n_groups: int = 24, r
     return [g * group_size + k * step for g in range(n_groups) if g not in reserved_groups for k in range(per_group)]
 
 
+PYTHON_FOR_GUROBI = {
+    "11.0.1": REPO / ".venv-grb11" / "bin" / "python",
+    "13.0.2": REPO / ".venv" / "bin" / "python",
+}
+
+
 @dataclass
 class SolverPool:
-    image: str
+    gurobi_version: str
     cores: list[int] = field(default_factory=default_cores)
-    memory: str = "16g"
+    memory: str = "16G"
 
     def __post_init__(self):
         self._free: queue.Queue[int] = queue.Queue()
@@ -49,16 +58,13 @@ class SolverPool:
         core = self._free.get()
         try:
             cmd = [
-                "docker", "run", "--rm",
-                f"--cpuset-cpus={core}", "--cpus=1", f"--memory={self.memory}",
-                "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
-                "-e", f"PYTHONPATH={REPO / 'src'}",
-                "-v", f"{LICENSE}:/licenses/gurobi.lic:ro",
-                "-v", f"{REPO}:{REPO}:ro",
-                "-v", f"{result_file.parent}:{result_file.parent}",
-                self.image, "python", "-m", "gurobi_steer.worker", str(spec_file),
+                "systemd-run", "--user", "--scope", "--quiet",
+                "-p", f"MemoryMax={self.memory}", "-p", f"AllowedCPUs={core}",
+                "taskset", "-c", str(core),
+                str(PYTHON_FOR_GUROBI[self.gurobi_version]), "-m", "gurobi_steer.worker", str(spec_file),
             ]
-            proc = subprocess.run(cmd, capture_output=True, text=True)
+            env = {**os.environ, "PYTHONPATH": str(REPO / "src")}
+            proc = subprocess.run(cmd, capture_output=True, text=True, env=env)
             if proc.returncode != 0 or not result_file.exists():
                 raise RuntimeError(f"worker failed (core {core}): {proc.stderr[-2000:]}")
         finally:
