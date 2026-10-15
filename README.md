@@ -12,6 +12,7 @@ problem? The formal problem statement is in
 ```text
 research_direction.md   problem formulation (source of truth for the goal)
 docs/ROADMAP.md         design of the agent-solver interface and milestones
+docker/                 solver worker image (Python 3.12 + gurobipy)
 models/                 local LLM weights (git-ignored; Qwen3.8-27B)
 data/                   instances (git-ignored)
 runs/                   experiment outputs (git-ignored)
@@ -21,18 +22,19 @@ Code will live in `src/gurobi_steer/` with tests in `tests/` once milestone 1 st
 
 ## Setup
 
-The OS Python is now 3.14 and the old `--user` gurobipy install (3.12) is no
-longer importable. Create a project environment:
+The OS Python is 3.14 without `ensurepip`, so the project uses a `uv` venv
+on Python 3.12 (already created in `.venv/`):
 
 ```bash
-cd /users/staff/dmi-dmi/faro0000/or-opt
-python3 -m venv .venv && source .venv/bin/activate
-pip install gurobipy==13.0.2
-python -c "import gurobipy as gp; m = gp.Model(); m.optimize(); print(gp.gurobi.version())"
+~/.local/bin/uv venv --python 3.12 .venv
+~/.local/bin/uv pip install --python .venv/bin/python -r requirements.txt
+docker build -t or-opt-solver:13.0.2 docker/    # solver worker image
 ```
 
-The Gurobi license is read from `~/gurobi.lic`. API keys go in `.env`
-(see `.env.example`).
+The Gurobi license is the academic WLS license in `~/gurobi.lic`. It is
+mounted read-only into containers
+(`-v ~/gurobi.lic:/licenses/gurobi.lic:ro`). API keys go in `.env`. The LLM is
+the local Qwen3.8-27B in `models/`, served with vLLM (micromamba env `vllm`).
 
 ## Previous work
 

@@ -30,46 +30,70 @@ doesn't test `research_direction.md`, for five reasons:
   object that gets solved.
 - Every instance is calibrated before use (see Evaluation).
 
+### Interface principle
+
+The solver code is fixed. The harness builds the model from `C_I` and the
+agent never edits code or runs its own. Everything the agent does goes
+through a fixed set of typed tools. Each call is a structured action, which
+keeps the action space finite and analyzable. It also makes the traces usable
+later as RL training data.
+
+The difficulty is that a MIP start or a set of hints can mean thousands of
+values, which can't be typed into a tool call. The tools therefore refer to
+values *indirectly*, through two things:
+
+- **Variable groups,** derived from the variable names in `C_I`. For example,
+  `x[i,j]` becomes group `x` with its index set. Filters can narrow a group,
+  such as `x[3,*]`, or select by objective-coefficient rank.
+- **Stored solutions** that the harness itself produced: the LP relaxation,
+  and incumbents from earlier probe runs. Each gets a solution ID.
+
+### Tools
+
+Observation tools:
+
+| Tool | Returns |
+|---|---|
+| `read_description()` | `N_I` |
+| `read_reference_code()` | `C_I` source, read-only |
+| `model_stats()` | Size, variable types per group, coefficient ranges, presolve reductions |
+| `list_groups()` | Variable groups, index sets, and objective-coefficient summaries |
+| `search_docs(query)` | Passages from a local index of the Gurobi reference manual |
+| `solve_relaxation(time_limit)` | LP bound and a per-group summary of the fractional values. The solution is stored as `lp`. |
+| `probe(time_limit)` | A short solve under the current configuration. It returns the incumbent and bound trajectory, gap, nodes, start acceptance and log tail, and stores the incumbent as `probe_k`. |
+
+Action tools. These only change the current configuration; nothing runs.
+
+| Tool | Effect |
+|---|---|
+| `set_params({...})` | Gurobi parameters, validated against Gurobi's parameter table. The harness owns termination, tolerance, thread and seed parameters, which are denied. |
+| `set_start(solution_id, groups=all)` | Full or partial MIP start from a stored solution |
+| `set_hints(solution_id, groups, rule, priority)` | `VarHintVal`/`VarHintPri` from a stored solution. A rule such as "LP value ≥ 0.9 → hint 1" can transform it. |
+| `set_branch_priority(groups, priority \| rank_by)` | `BranchPriority` per group, or ranked by objective coefficient or LP fractionality |
+| `reset(component)` / `show_config()` | Undo and inspect |
+| `submit()` | Freeze the configuration for the final run |
+
+Every tool call, prompt, response and probe result is logged to `runs/`. All
+probe and relaxation time counts toward `T_agent`.
+
+Deliberately excluded for now:
+
+- **Fixing variables and adding constraints or cuts:** these change the feasible set.
+- **Callbacks:** they could come later as a tool such as
+  `set_heuristic_callback(solution_id, at_node=...)`.
+- **Problem-specific constructive heuristics,** such as a nearest-neighbor
+  tour: these would need code. A sandboxed `compute_values` tool can be added
+  later as an ablation that measures how much code-writing adds over the
+  fixed tools.
+
 ### Semantic guard
 
-After building the model and applying an intervention, compute a fingerprint
-over:
-
-- the constraint matrix, right-hand sides and senses;
-- variable bounds and types;
-- the objective;
-- SOS and general constraints.
-
-Any difference from the untouched model rejects the intervention. The final
-solution is also re-checked against a freshly built model. This replaces
-trust in whitelists with a mechanical check.
-
-### Intervention space (matches the research direction's three groups)
-
-| Group | Mechanism | Phase |
-|---|---|---|
-| config | Gurobi parameters. The denylist covers termination, tolerances, threads and seed, which the harness owns. | 1 |
-| primal | Agent-written `advise(model, data) -> {var: value}` that produces a MIP start, a partial start, or `VarHintVal`/`VarHintPri`. It runs in a subprocess with a timeout, and its time counts as agent cost. | 1 |
-| search | `BranchPriority` produced by the same advise mechanism. | 1 |
-| search | Callbacks restricted to `cbSetSolution` heuristics. No cuts and no lazy constraints, because those can change the feasible set. | 2 |
-
-The key change from the previous attempt: the agent **writes code** against
-the real model and data. It does not pick from a menu.
-
-### Agent tools
-
-- `read_description()`, `read_reference_code()`
-- `model_stats()`: size, variable types, coefficient ranges, presolve
-  reductions, and optionally the root LP relaxation.
-- `search_docs(query)`: retrieval over a local copy of the Gurobi reference
-  manual (parameters, starts, hints, callbacks).
-- `probe(intervention, time_limit)`: a short solve returning a structured
-  summary. That covers incumbent and bound trajectory, gap, nodes, root
-  information, whether the start was accepted, and the log tail. Probe time
-  counts toward `T_agent`.
-- `submit(intervention)`
-
-Every tool call, prompt, response and probe result is logged to `runs/`.
+Before each probe and the final run, the harness fingerprints the model:
+constraint matrix, right-hand sides and senses, bounds, variable types,
+objective, and SOS and general constraints. The fingerprint must match the
+untouched model. With tools only, this should never fail, so it serves as a
+regression test for the harness, not as protection against the agent. The
+final solution is re-checked against a freshly built model.
 
 ### Evaluation
 
@@ -92,8 +116,42 @@ Every tool call, prompt, response and probe result is logged to `runs/`.
     budget as the agent;
   - random search over the same parameter space with the same budget;
   - for the amortized setting, the best fixed configuration per family.
-- **Hardware:** fixed thread count (start with 1), with machine and Gurobi
-  version recorded per run.
+- **Hardware:** see Parallel execution. Machine, container resources and
+  Gurobi version are recorded per run.
+
+### Parallel execution
+
+Every Gurobi solve (baseline, probe, final) runs in its own container from
+`docker/Dockerfile` (image `or-opt-solver:13.0.2`). The WLS license is
+mounted read-only. Verified on 2026-10-15: 48 concurrent license sessions all
+succeeded, and pinned containers see only their own cores.
+
+Identical resources per container:
+
+- `--cpuset-cpus` set to physical cores only (0–191). SMT siblings 192–383
+  stay unused so that two containers never share a core.
+- Cores are allocated inside one CCD of 8 cores sharing an L3 cache, and
+  never across NUMA nodes.
+- A fixed `--memory` limit, and the same `Threads` value inside the container.
+
+Default: `Threads=4` on 4 physical cores, giving up to 2 containers per CCD.
+Part of the 24 CCDs stays free for the vLLM host process and for other users,
+because this machine is shared (about 40 users, load about 12).
+
+Contention can't be removed entirely, since memory bandwidth and other users'
+processes are shared. Two mitigations:
+
+1. **Constant load.** The scheduler keeps the number of running containers
+   fixed and interleaves methods randomly across slots, so contention affects
+   every method equally.
+2. **Deterministic effort.** Every run records Gurobi's `Work` (deterministic
+   work units) alongside wall time. Solver-only comparisons use `Work`.
+   End-to-end comparisons use wall time.
+
+The agent's LLM side is a single shared vLLM server for Qwen3.8-27B. Agent
+episodes run concurrently, and their latency depends on how many are
+batched. The number of concurrent episodes is therefore fixed per experiment
+and recorded.
 
 ### Instance sources
 
@@ -108,15 +166,15 @@ Every tool call, prompt, response and probe result is logged to `runs/`.
 
 Each milestone is small, tested, committed, and reviewed before the next.
 
-1. **Harness and calibration.** Instance format, default-solve runner with
-   seeds and trajectory logging, and 10–20 calibrated instances.
-2. **Intervention layer.** Semantic guard, sandboxed `advise()`, parameter
-   validation, and unit tests that check the guard rejects model-changing
-   code.
+1. **Harness and calibration.** Instance format, containerized solve runner
+   with seeds, trajectory and `Work` logging, a parallel scheduler, and 10–20
+   calibrated instances.
+2. **Tool layer.** Variable groups, the solution store, action tools,
+   parameter validation, and the semantic guard, with unit tests.
 3. **Baselines.** Tuning tool and random search under matched budgets.
-4. **Agent loop.** One-shot first, then iterative with `probe`. Use a strong
-   API model first to measure the ceiling, then the local Qwen3.8-27B.
-   Pilot on about 10 instances, solver-only speedup first.
+4. **Agent loop** with the local Qwen3.8-27B (vLLM). One-shot first, then
+   iterative with `probe`. Pilot on about 10 instances, solver-only speedup
+   first.
 5. **Full evaluation.** E2E and amortized evaluation on held-out instances.
 
 ## Working rules
