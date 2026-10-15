@@ -57,6 +57,20 @@ code.
 
 **The number of instances per set is never stated.**
 
+## Where the benchmarks come from (checked 2026-10-15)
+
+| Set | Source | Contents | Description/code? |
+|---|---|---|---|
+| MIK | atamturk.ieor.berkeley.edu (via the L2P-MIP README) | MPS | no |
+| "CORAL" | Almost certainly **CORLAT** (Gomes et al. 2008 corridor instances, coral.ise.lehigh.edu). L2P-MIP, which GRIMIP follows, names it CORLAT. | MPS | no |
+| MIRP | mirplib.scl.gatech.edu: 72 Group-2 instances (120/180/360 periods), MPS/LP plus underlying data and best bounds | MPS + data | paper describes the core model |
+| MIPLIB hard | miplib.zib.de, status tag "hard" (the tag changes over time; v29 is unspecified) | MPS, licensed per instance | short descriptions only |
+| Item Placement | ML4CO (github ds4dm/ml4co-competition, DATA.md; Google Drive): 9,900 / 100 / 100 instances | `.mps.gz` + `.json` of initial bounds | NL description and formulation in DATA.md |
+| Load Balancing | same: 9,900 / 100 / 100 | same | same |
+| Anonymous | same: 98 / 20 / 20. A curated MIRPLib subset. | same | none (anonymized) |
+
+GRIMIP doesn't state which subset or how many instances it used.
+
 ## Evaluation
 
 - Gurobi 11.0.1, single thread, AMD EPYC 9754 (a sibling of our 9654).
