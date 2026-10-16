@@ -104,7 +104,7 @@ class Episode:
         if handler is None or name not in {t["function"]["name"] for t in self.tool_schemas()}:
             return f"ERROR: unknown tool {name}"
         try:
-            return handler(**args)
+            return _cap_output(handler(**args))
         except TypeError as exc:
             return f"ERROR: bad arguments for {name}: {exc}"
         except ValueError as exc:
@@ -249,6 +249,15 @@ def log_excerpt(text: str, node_lines: int = 4) -> list[str]:
                 break
             cuts.append(l)
     return head + nodes[-node_lines:] + tail + cuts
+
+
+MAX_TOOL_CHARS = 30000  # ~8k tokens; keeps any single tool result well inside the context window
+
+
+def _cap_output(text: str) -> str:
+    if len(text) <= MAX_TOOL_CHARS:
+        return text
+    return text[:MAX_TOOL_CHARS] + f"\n... [output truncated: {len(text) - MAX_TOOL_CHARS} more characters]"
 
 
 def describe_params() -> str:

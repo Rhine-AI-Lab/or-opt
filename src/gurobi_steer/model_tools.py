@@ -90,6 +90,7 @@ class ModelInspector:
         return out
 
     def groups(self) -> dict:
+        """Name-template groups, largest first; at most MAX_GROUPS per kind (the rest summarized)."""
         var_groups: dict[str, list[int]] = defaultdict(list)
         for j, name in enumerate(self.var_names):
             var_groups[name_template(name)].append(j)
@@ -121,7 +122,7 @@ class ModelInspector:
                 "terms_per_row": [int(min(lengths)), round(float(np.mean(lengths)), 1), int(max(lengths))],
                 "rhs_range": [_fmt(min(self.rhs[i] for i in idx)), _fmt(max(self.rhs[i] for i in idx))],
             })
-        return {"variable_groups": variables, "constraint_groups": constraints}
+        return {"variable_groups": _cap_groups(variables), "constraint_groups": _cap_groups(constraints)}
 
     def show_rows(self, pattern: str, limit: int = 5, max_terms: int = 25) -> list[str]:
         out = []
@@ -150,3 +151,14 @@ class ModelInspector:
             if len(out) >= limit:
                 break
         return out
+
+
+MAX_GROUPS = 40
+
+
+def _cap_groups(groups: list[dict]) -> list[dict]:
+    if len(groups) <= MAX_GROUPS:
+        return groups
+    rest = groups[MAX_GROUPS:]
+    return groups[:MAX_GROUPS] + [{"template": f"... {len(rest)} smaller groups not shown",
+                                   "count": sum(g["count"] for g in rest)}]
