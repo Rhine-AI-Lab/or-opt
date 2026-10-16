@@ -71,8 +71,14 @@ def score(result: dict, objective: str, reference: dict | None = None) -> float:
     raise ValueError(f"unknown objective {objective}")
 
 
+def final_gap(result: dict) -> float:
+    """Gurobi's final MIPGap, capped at 1 like the PDI's gap; 1 without an incumbent."""
+    gap = result.get("gap")
+    return 1.0 if gap is None else min(float(gap), 1.0)
+
+
 def all_scores(result: dict, reference: dict | None) -> dict:
-    out = {"pdi": result["pdi"], "pdi_recorded": result["pdi_recorded"], "final_gap": result.get("gap"),
+    out = {"pdi": result["pdi"], "pdi_recorded": result["pdi_recorded"], "final_gap": final_gap(result),
            "runtime": time_to_optimality(result)}
     if reference is not None:
         out["ttb"] = score(result, "ttb", reference)
