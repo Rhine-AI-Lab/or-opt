@@ -76,7 +76,7 @@ def main() -> None:
     default = per_seed(Path(args.default), reference)
     methods = {label: per_seed(Path(path), reference) for label, path in (m.split("=", 1) for m in args.method)}
     rows = []
-    for metric in ("pdi", "pdi_recorded", "final_gap") + (("ttb", "quality") if reference else ()):
+    for metric in ("pdi", "pdi_recorded", "final_gap", "runtime") + (("ttb", "quality") if reference else ()):
         base = instance_means(default, metric, seeds)
         print(f"\n== {metric}  (seeds: {sorted(seeds) if seeds else 'all'}) ==")
         print(f"{'method':<14}{'n':>4}{'mean':>10}{'Imp.':>9}{'Better':>8}{'Worse':>7}   mean diff vs default [95% CI]")

@@ -28,6 +28,15 @@ from gurobi_steer.metrics import OBJECTIVES, all_scores  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 
 
+def expand_instances(spec: str) -> list[Path]:
+    """A glob, or @FILE with one model path per line (relative paths are relative to the repo)."""
+    if spec.startswith("@"):
+        root = Path(__file__).resolve().parents[1]
+        lines = [l.strip() for l in Path(spec[1:]).read_text().splitlines() if l.strip() and not l.startswith("#")]
+        return sorted((root / l).resolve() for l in lines)
+    return sorted(Path(p).resolve() for p in glob.glob(spec))
+
+
 def load_features(features_dir: Path, name: str) -> dict:
     result = json.loads((features_dir / "results" / f"{name}__s0.json").read_text())
     return {"static": result["static_features"], "dynamic_30s": result["dynamic_features"]}
@@ -40,6 +49,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["single", "iterative"], required=True)
     parser.add_argument("--objective", choices=OBJECTIVES, default="pdi")
     parser.add_argument("--reference", default=None, help="JSON of per-instance reference values (build_reference.py)")
+    parser.add_argument("--time-limit", type=float, default=300.0, help="probe and evaluation time limit (s)")
     parser.add_argument("--max-turns", type=int, default=None)
     parser.add_argument("--max-probes", type=int, default=50)
     parser.add_argument("--concurrency", type=int, default=8, help="episodes in parallel")
@@ -57,14 +67,15 @@ def main() -> None:
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
-    models = sorted(Path(p).resolve() for p in glob.glob(args.instances))[: args.limit]
+    models = expand_instances(args.instances)[: args.limit]
     pool = SolverPool(args.gurobi, cores=args.cores or default_cores(per_group=args.slots_per_group))
     budget = Budget(
         max_turns=args.max_turns or (15 if args.mode == "single" else 120),
         max_probes=0 if args.mode == "single" else args.max_probes,
+        probe_time=args.time_limit,
     )
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
-    if args.objective != "pdi" and reference is None:
+    if args.objective in ("ttb", "quality") and reference is None:
         parser.error(f"--objective {args.objective} needs --reference")
     llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens, base_url=args.base_url)
 
@@ -78,7 +89,7 @@ def main() -> None:
             (ep_dir / "events.jsonl").rename(ep_dir / f"events.aborted.{int(Path(ep_dir).stat().st_mtime)}.jsonl")
         instance = Instance(name=name, model_path=model, features=load_features(Path(args.features).resolve(), name))
         ep = Episode(instance=instance, budget=budget, pool=pool, out_dir=ep_dir, log=EventLog(ep_dir / "events.jsonl"),
-                     objective=args.objective, reference=reference[name] if reference else None)
+                     objective=args.objective, reference=reference.get(name) if reference else None)
         try:
             return run_episode(ep, llm)
         except Exception:
@@ -99,15 +110,15 @@ def main() -> None:
         name = model.name.split(".")[0]
         for seed in args.eval_seeds:
             stem = out / "eval" / f"{name}__s{seed}"
-            specs.append(dict(model=str(model), time_limit=300.0, threads=1, seed=seed, params=ep["submitted"]["params"],
+            specs.append(dict(model=str(model), time_limit=args.time_limit, threads=1, seed=seed, params=ep["submitted"]["params"],
                               result_file=f"{stem}.json", log_file=f"{stem}.log"))
     results = pool.run_all(specs, label=f"{out.name}-eval")
-    metrics = ["pdi", "pdi_recorded", "final_gap"] + (["ttb", "quality"] if reference else [])
+    metrics = ["pdi", "pdi_recorded", "final_gap", "runtime"] + (["ttb", "quality"] if reference else [])
     by_instance: dict[str, dict] = {}
     for spec, res in zip(specs, results):
         name = Path(spec["model"]).name.split(".")[0]
         by_instance.setdefault(name, {})[spec["seed"]] = (
-            None if isinstance(res, Exception) else all_scores(res, reference[name] if reference else None))
+            None if isinstance(res, Exception) else all_scores(res, reference.get(name) if reference else None))
     with open(out / "summary.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["instance", "params", "auto_submitted", "turns", "n_probes", "llm_s", "tool_s",

@@ -158,7 +158,7 @@ class Episode:
         if not self.probes:
             return "no probes yet"
         best = min(p["score"] for p in self.probes)
-        lines = [f"probe {p['probe_id']}: {SHORT[self.objective]} {fmt_score(self.objective, p['score'])}"
+        lines = [f"probe {p['probe_id']}: {SHORT[self.objective]} {fmt_score(self.objective, p['score'], self.budget.probe_time)}"
                  f"{'  <- best' if p['score'] == best else ''}  params {json.dumps(p['params'])}"
                  for p in self.probes]
         return "\n".join(lines)
@@ -185,28 +185,33 @@ class Episode:
 
 OBJECTIVE_LABELS = {
     "pdi": "primal-dual integral (PDI, lower is better)",
+    "runtime": "solve time to proven optimality (lower is better)",
     "ttb": "time to reach the target objective value (lower is better)",
-    "quality": "final solution quality: relative gap of the best solution to the target value (lower is better)",
+    "quality": "final solution quality: primal gap of the best solution to the target value (lower is better)",
 }
-SHORT = {"pdi": "PDI", "ttb": "time to target", "quality": "final primal gap"}
+SHORT = {"pdi": "PDI", "runtime": "solve time", "ttb": "time to target", "quality": "final primal gap"}
 
 
-def fmt_score(objective: str, value: float) -> str:
+def fmt_score(objective: str, value: float, limit: float) -> str:
     if objective == "pdi":
         return f"{value:.3f}"
-    if objective == "ttb":
-        return f"{value:.1f} s" if value <= 300 else f"{value:.0f} (target not reached; penalty)"
-    return f"{value:.4%}"
+    if objective in ("ttb", "runtime"):
+        return f"{value:.1f} s" if value <= limit else f"{value:.0f} (not reached; penalty)"
+    return f"{value:.6f}"
 
 
 def score_line(objective: str, value: float, result: dict) -> str:
     if objective == "pdi":
         return f"PDI = {value:.3f} (over {result['pdi_horizon']:.0f} s, lower is better)"
+    if objective == "runtime":
+        if value <= result["pdi_horizon"]:
+            return f"SOLVE TIME = {value:.2f} s (optimality proven; lower is better)"
+        return f"SOLVE TIME = not solved in {result['pdi_horizon']:.0f} s -> score {value:.0f} (lower is better)"
     if objective == "ttb":
         if value <= result["pdi_horizon"]:
             return f"TIME TO TARGET = {value:.2f} s (run stopped when the target was reached; lower is better)"
         return f"TIME TO TARGET = not reached in {result['pdi_horizon']:.0f} s -> score {value:.0f} (lower is better)"
-    return f"FINAL PRIMAL GAP TO TARGET = {value:.4%} (best objective {result['obj_val']}; lower is better)"
+    return f"FINAL PRIMAL GAP TO TARGET = {value:.6f} (best objective {result['obj_val']}; lower is better)"
 
 
 def probe_report(k: int, params: dict, result: dict, log_file: Path, probes_left: int,

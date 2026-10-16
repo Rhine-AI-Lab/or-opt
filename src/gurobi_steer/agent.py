@@ -44,8 +44,12 @@ def render_prompts(ep: Episode) -> tuple[str, str, dict]:
     if ep.reference is not None:
         objective = (objective.replace("{{TARGET}}", f"{ep.reference['target']:.10g}")
                               .replace("{{SENSE}}", "minimize" if ep.reference["sense"] == 1 else "maximize"))
+    if ep.reference is not None:
+        objective = objective.replace("{{TARGET_KIND}}", ep.reference.get("kind", "the best objective value known"))
+    limit = ep.budget.probe_time
     system = (system.replace("{{OBJECTIVE}}", objective).replace("{{PARAMETER_POOL}}", describe_params())
-                    .replace("{{MODE_SECTION}}", mode))
+                    .replace("{{MODE_SECTION}}", mode)
+                    .replace("{{TIME_LIMIT}}", f"{limit:g}").replace("{{PAR2}}", f"{2 * limit:g}"))
     description = ""
     if ep.show_description and ep.instance.description:
         description = f"Problem description:\n{ep.instance.description}\n\n"
