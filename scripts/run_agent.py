@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from gurobi_steer.agent import LLMConfig, run_episode  # noqa: E402
 from gurobi_steer.env import Budget, Episode, Instance  # noqa: E402
 from gurobi_steer.events import EventLog  # noqa: E402
+from gurobi_steer.metrics import OBJECTIVES, all_scores  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 
 
@@ -37,12 +38,15 @@ def main() -> None:
     parser.add_argument("--instances", required=True)
     parser.add_argument("--features", required=True, help="run_config output dir of the 30 s default runs")
     parser.add_argument("--mode", choices=["single", "iterative"], required=True)
+    parser.add_argument("--objective", choices=OBJECTIVES, default="pdi")
+    parser.add_argument("--reference", default=None, help="JSON of per-instance reference values (build_reference.py)")
     parser.add_argument("--max-turns", type=int, default=None)
     parser.add_argument("--max-probes", type=int, default=50)
     parser.add_argument("--concurrency", type=int, default=8, help="episodes in parallel")
     parser.add_argument("--eval-seeds", type=int, nargs="*", default=[0, 1, 2, 3, 4])
     parser.add_argument("--no-thinking", action="store_true")
     parser.add_argument("--max-tokens", type=int, default=8192, help="per LLM response, including thinking")
+    parser.add_argument("--base-url", default="http://127.0.0.1:8000/v1", help="OpenAI-compatible LLM endpoint")
     parser.add_argument("--gurobi", default="11.0.1")
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--cores", type=int, nargs="*", default=None, help="explicit solver cores (overrides slots)")
@@ -59,7 +63,10 @@ def main() -> None:
         max_turns=args.max_turns or (15 if args.mode == "single" else 120),
         max_probes=0 if args.mode == "single" else args.max_probes,
     )
-    llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens)
+    reference = json.loads(Path(args.reference).read_text()) if args.reference else None
+    if args.objective != "pdi" and reference is None:
+        parser.error(f"--objective {args.objective} needs --reference")
+    llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens, base_url=args.base_url)
 
     def episode(model: Path) -> dict:
         name = model.name.split(".")[0]
@@ -70,7 +77,8 @@ def main() -> None:
         if (ep_dir / "events.jsonl").exists():  # unfinished episode: restart cleanly
             (ep_dir / "events.jsonl").rename(ep_dir / f"events.aborted.{int(Path(ep_dir).stat().st_mtime)}.jsonl")
         instance = Instance(name=name, model_path=model, features=load_features(Path(args.features).resolve(), name))
-        ep = Episode(instance=instance, budget=budget, pool=pool, out_dir=ep_dir, log=EventLog(ep_dir / "events.jsonl"))
+        ep = Episode(instance=instance, budget=budget, pool=pool, out_dir=ep_dir, log=EventLog(ep_dir / "events.jsonl"),
+                     objective=args.objective, reference=reference[name] if reference else None)
         try:
             return run_episode(ep, llm)
         except Exception:
@@ -94,28 +102,27 @@ def main() -> None:
             specs.append(dict(model=str(model), time_limit=300.0, threads=1, seed=seed, params=ep["submitted"]["params"],
                               result_file=f"{stem}.json", log_file=f"{stem}.log"))
     results = pool.run_all(specs, label=f"{out.name}-eval")
+    metrics = ["pdi", "pdi_recorded", "final_gap"] + (["ttb", "quality"] if reference else [])
     by_instance: dict[str, dict] = {}
     for spec, res in zip(specs, results):
         name = Path(spec["model"]).name.split(".")[0]
-        by_instance.setdefault(name, {})[spec["seed"]] = None if isinstance(res, Exception) else (res["pdi"], res["pdi_recorded"])
+        by_instance.setdefault(name, {})[spec["seed"]] = (
+            None if isinstance(res, Exception) else all_scores(res, reference[name] if reference else None))
     with open(out / "summary.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["instance", "params", "auto_submitted", "turns", "n_probes", "llm_s", "tool_s",
-                         *[f"pdi_s{s}" for s in args.eval_seeds], "pdi_mean",
-                         *[f"pdi_recorded_s{s}" for s in args.eval_seeds], "pdi_recorded_mean"])
+                         *[f"{m}_{s}" for m in metrics for s in [*(f"s{x}" for x in args.eval_seeds), "mean"]]])
         for model, ep in zip(models, episodes):
             if not isinstance(ep, dict):
                 continue
             name = model.name.split(".")[0]
-            pairs = [by_instance.get(name, {}).get(s) for s in args.eval_seeds]
-            pdis = [p[0] if p else None for p in pairs]
-            recorded = [p[1] if p else None for p in pairs]
-            valid = [p for p in pdis if p is not None]
-            valid_rec = [p for p in recorded if p is not None]
-            writer.writerow([name, json.dumps(ep["submitted"]["params"]), ep["submitted"]["auto"], ep["turns"],
-                             len(ep["probes"]), round(ep["totals"]["llm_s"], 1), round(ep["totals"]["tool_s"], 1),
-                             *pdis, statistics.fmean(valid) if valid else None,
-                             *recorded, statistics.fmean(valid_rec) if valid_rec else None])
+            row = [name, json.dumps(ep["submitted"]["params"]), ep["submitted"]["auto"], ep["turns"],
+                   len(ep["probes"]), round(ep["totals"]["llm_s"], 1), round(ep["totals"]["tool_s"], 1)]
+            for m in metrics:
+                vals = [(by_instance.get(name, {}).get(s) or {}).get(m) for s in args.eval_seeds]
+                valid = [v for v in vals if v is not None]
+                row += [*vals, statistics.fmean(valid) if valid else None]
+            writer.writerow(row)
     print(f"summary -> {out / 'summary.csv'}", file=sys.stderr)
 
 

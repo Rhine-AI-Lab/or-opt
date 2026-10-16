@@ -38,14 +38,21 @@ def render_prompts(ep: Episode) -> tuple[str, str, dict]:
     mode, h_mode = _prompt(mode_file)
     task, h_task = _prompt("task.md")
     mode = mode.replace("{{MAX_TURNS}}", str(ep.budget.max_turns)).replace("{{MAX_PROBES}}", str(ep.budget.max_probes))
-    system = system.replace("{{PARAMETER_POOL}}", describe_params()).replace("{{MODE_SECTION}}", mode)
+    objective_file = f"objective_{ep.objective}.md"
+    objective, h_obj = _prompt(objective_file)
+    objective = objective.strip()
+    if ep.reference is not None:
+        objective = (objective.replace("{{TARGET}}", f"{ep.reference['target']:.10g}")
+                              .replace("{{SENSE}}", "minimize" if ep.reference["sense"] == 1 else "maximize"))
+    system = (system.replace("{{OBJECTIVE}}", objective).replace("{{PARAMETER_POOL}}", describe_params())
+                    .replace("{{MODE_SECTION}}", mode))
     description = ""
     if ep.show_description and ep.instance.description:
         description = f"Problem description:\n{ep.instance.description}\n\n"
     user = (task.replace("{{INSTANCE_NAME}}", ep.instance.name)
                 .replace("{{DESCRIPTION}}", description)
                 .replace("{{FEATURES}}", json.dumps(ep.instance.features, indent=1)))
-    hashes = {"system.md": h_sys, mode_file: h_mode, "task.md": h_task}
+    hashes = {"system.md": h_sys, objective_file: h_obj, mode_file: h_mode, "task.md": h_task}
     return system, user, hashes
 
 
@@ -64,7 +71,7 @@ def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
     messages: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     ep.log.write("episode_start", instance=ep.instance.name, model_path=str(ep.instance.model_path),
                  budget=asdict(ep.budget), llm=asdict(cfg), prompt_hashes=prompt_hashes, git_commit=_git_commit(),
-                 show_description=ep.show_description, system=system, user=user, tools=tools)
+                 show_description=ep.show_description, objective=ep.objective, reference=ep.reference, system=system, user=user, tools=tools)
 
     totals = {"llm_s": 0.0, "tool_s": 0.0, "prompt_tokens": 0, "completion_tokens": 0}
     turns = 0
@@ -125,6 +132,7 @@ def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
     summary = {
         "instance": ep.instance.name,
         "mode": "iterative" if ep.iterative else "single_shot",
+        "objective": ep.objective,
         "submitted": ep.submitted,
         "turns": turns,
         "probes": ep.probes,

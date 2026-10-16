@@ -18,6 +18,7 @@ from pathlib import Path
 import gurobipy as gp
 
 from .events import EventLog
+from .metrics import _tol, score
 from .model_tools import ModelInspector
 from .params import GRIMIP_POOL, describe_pool, validate_params
 from .runner import SolverPool
@@ -47,6 +48,8 @@ class Episode:
     out_dir: Path
     log: EventLog
     show_description: bool = False
+    objective: str = "pdi"  # see metrics.py
+    reference: dict | None = None  # {"target", "sense"} for ttb / quality
     pending: dict = field(default_factory=dict)
     probes: list = field(default_factory=list)
     submitted: dict | None = None
@@ -85,9 +88,9 @@ class Episode:
             tools.insert(0, tool("read_description", "Natural-language description of the problem."))
         if self.iterative:
             tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
-                              f"(1 thread) and report the primal-dual integral (PDI, lower is better), gap, bounds and a log excerpt. "
+                              f"(1 thread) and report the {OBJECTIVE_LABELS[self.objective]}, gap, bounds and a log excerpt. "
                               f"Uses one of {self.budget.max_probes} probes."))
-            tools.append(tool("history", "Table of all probes so far: configuration and PDI."))
+            tools.append(tool("history", f"Table of all probes so far: configuration and {SHORT[self.objective]}."))
             tools.append(tool("submit", "Submit the final configuration and end the episode. Give probe_id to submit a probed configuration, otherwise the pending configuration is submitted.",
                               {"probe_id": {"type": "integer", "minimum": 0}, "rationale": {"type": "string"}}, ["rationale"]))
         else:
@@ -140,16 +143,23 @@ class Episode:
         stem = self.out_dir / "probes" / f"probe_{k:02d}"
         spec = dict(model=str(self.instance.model_path), time_limit=self.budget.probe_time, threads=1,
                     seed=self.budget.probe_seed, params=self.pending, result_file=f"{stem}.json", log_file=f"{stem}.log")
+        if self.objective == "ttb":  # the score is fixed once the target is reached
+            target, sense = self.reference["target"], self.reference["sense"]
+            spec["best_obj_stop"] = target + sense * _tol(target)
         result = self.pool.run(spec)
-        self.probes.append({"probe_id": k, "params": dict(self.pending), "pdi": result["pdi"]})
-        self.log.write("probe", probe_id=k, params=self.pending, pdi=result["pdi"], result_file=spec["result_file"])
-        return probe_report(k, self.pending, result, Path(spec["log_file"]), self.budget.max_probes - len(self.probes))
+        value = score(result, self.objective, self.reference)
+        self.probes.append({"probe_id": k, "params": dict(self.pending), "score": value, "pdi": result["pdi"]})
+        self.log.write("probe", probe_id=k, params=self.pending, objective=self.objective, score=value, pdi=result["pdi"],
+                       result_file=spec["result_file"])
+        return probe_report(k, self.pending, result, Path(spec["log_file"]), self.budget.max_probes - len(self.probes),
+                            self.objective, value)
 
     def tool_history(self) -> str:
         if not self.probes:
             return "no probes yet"
-        best = min(p["pdi"] for p in self.probes)
-        lines = [f"probe {p['probe_id']}: PDI {p['pdi']:.3f}{'  <- best' if p['pdi'] == best else ''}  params {json.dumps(p['params'])}"
+        best = min(p["score"] for p in self.probes)
+        lines = [f"probe {p['probe_id']}: {SHORT[self.objective]} {fmt_score(self.objective, p['score'])}"
+                 f"{'  <- best' if p['score'] == best else ''}  params {json.dumps(p['params'])}"
                  for p in self.probes]
         return "\n".join(lines)
 
@@ -166,24 +176,51 @@ class Episode:
     def auto_submit(self, reason: str) -> None:
         """Budget ran out without submit: take the best probe, else the pending configuration."""
         if self.probes:
-            best = min(self.probes, key=lambda p: p["pdi"])
+            best = min(self.probes, key=lambda p: p["score"])
             params, probe_id = best["params"], best["probe_id"]
         else:
             params, probe_id = self.pending, None
         self.submitted = {"params": params, "probe_id": probe_id, "rationale": None, "auto": True, "reason": reason}
 
 
-def probe_report(k: int, params: dict, result: dict, log_file: Path, probes_left: int) -> str:
+OBJECTIVE_LABELS = {
+    "pdi": "primal-dual integral (PDI, lower is better)",
+    "ttb": "time to reach the target objective value (lower is better)",
+    "quality": "final solution quality: relative gap of the best solution to the target value (lower is better)",
+}
+SHORT = {"pdi": "PDI", "ttb": "time to target", "quality": "final primal gap"}
+
+
+def fmt_score(objective: str, value: float) -> str:
+    if objective == "pdi":
+        return f"{value:.3f}"
+    if objective == "ttb":
+        return f"{value:.1f} s" if value <= 300 else f"{value:.0f} (target not reached; penalty)"
+    return f"{value:.4%}"
+
+
+def score_line(objective: str, value: float, result: dict) -> str:
+    if objective == "pdi":
+        return f"PDI = {value:.3f} (over {result['pdi_horizon']:.0f} s, lower is better)"
+    if objective == "ttb":
+        if value <= result["pdi_horizon"]:
+            return f"TIME TO TARGET = {value:.2f} s (run stopped when the target was reached; lower is better)"
+        return f"TIME TO TARGET = not reached in {result['pdi_horizon']:.0f} s -> score {value:.0f} (lower is better)"
+    return f"FINAL PRIMAL GAP TO TARGET = {value:.4%} (best objective {result['obj_val']}; lower is better)"
+
+
+def probe_report(k: int, params: dict, result: dict, log_file: Path, probes_left: int,
+                 objective: str = "pdi", value: float | None = None) -> str:
     traj = result["trajectory"]
     first_inc = next((t for t, p, _ in traj if abs(p) < 1e100), None)
     # Up to 8 evenly spaced trajectory points keep the report short.
     step = max(1, len(traj) // 8)
     points = [f"t={t:.1f}s primal={p:.6g} dual={d:.6g}" for t, p, d in traj[::step] if abs(p) < 1e100 and abs(d) < 1e100][:8]
     excerpt = log_excerpt(log_file.read_text())
-    status = {2: "optimal", 9: "time limit"}.get(result["status"], str(result["status"]))
+    status = {2: "optimal", 9: "time limit", 15: "stopped: target reached"}.get(result["status"], str(result["status"]))
     return "\n".join([
         f"probe {k} with params {json.dumps(params) if params else '{} (defaults)'}",
-        f"PDI = {result['pdi']:.3f} (over {result['pdi_horizon']:.0f} s, lower is better)",
+        score_line(objective, result["pdi"] if value is None else value, result),
         f"status {status}, runtime {result['runtime']:.1f}s, best objective {result['obj_val']}, best bound {result['obj_bound']}, final gap {result['gap']}",
         f"first incumbent at {first_inc if first_inc is None else round(first_inc, 2)} s, nodes {result['node_count']:.0f}, simplex iterations {result['iter_count']:.0f}",
         "trajectory: " + "; ".join(points),

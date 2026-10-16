@@ -2,7 +2,7 @@ You are an expert in mixed-integer programming and the Gurobi optimizer. Your jo
 
 ## Objective
 
-The instance will be solved by Gurobi 11.0.1 with 1 thread and a 300-second time limit, using the parameter configuration you submit. Performance is measured by the primal-dual integral (PDI): the relative gap between the best solution and the best bound, min(1, |primal - dual| / |primal|), integrated over the 300 seconds. The gap counts as 1 until the first feasible solution and bound exist. Lower PDI is better: it rewards finding good solutions early and closing the bound quickly. Your submitted configuration will be evaluated on several solver seeds.
+{{OBJECTIVE}}
 
 ## Rules
 

@@ -104,6 +104,8 @@ def solve(spec: dict) -> dict:
     # Harness-owned settings first, then the agent configuration. The host
     # validates configurations; harness keys are re-applied last so they win.
     harness = {"TimeLimit": spec["time_limit"], "Threads": spec["threads"], "Seed": spec["seed"]}
+    if spec.get("best_obj_stop") is not None:  # time-to-target probes stop once the target is reached
+        harness["BestObjStop"] = spec["best_obj_stop"]
     for name, value in (spec.get("params") or {}).items():
         model.setParam(name, value)
     for name, value in harness.items():
@@ -157,6 +159,7 @@ def solve(spec: dict) -> dict:
         "fingerprint": fingerprint_before,
         "fingerprint_unchanged": fingerprint_before == fingerprint_after,
         "applied_values": applied,
+        "model_sense": model.ModelSense,
         "status": model.Status,
         "runtime": model.Runtime,
         "work": getattr(model, "Work", None),
