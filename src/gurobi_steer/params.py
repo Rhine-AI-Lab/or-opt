@@ -58,6 +58,7 @@ HARNESS_OWNED = {
     "TimeLimit", "NodeLimit", "IterationLimit", "SolutionLimit", "WorkLimit", "BestObjStop", "BestBdStop", "Cutoff",
     "MIPGap", "MIPGapAbs", "FeasibilityTol", "IntFeasTol", "OptimalityTol", "MarkowitzTol",
     "Threads", "Seed", "ConcurrentMIP", "OutputFlag", "LogFile", "LogToConsole", "LogTag",
+    "SoftMemLimit", "MemLimit",
 }
 
 

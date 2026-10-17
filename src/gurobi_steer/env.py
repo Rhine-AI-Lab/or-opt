@@ -146,7 +146,12 @@ class Episode:
         if self.objective == "ttb":  # the score is fixed once the target is reached
             target, sense = self.reference["target"], self.reference["sense"]
             spec["best_obj_stop"] = target + sense * _tol(target)
-        result = self.pool.run(spec)
+        try:
+            result = self.pool.run(spec)
+        except RuntimeError as exc:  # crashed or killed solve: report it, it does not count as a probe
+            self.log.write("probe_failed", params=self.pending, error=str(exc)[-500:])
+            return ("ERROR: the solve with this configuration failed (crashed, out of memory or killed by the "
+                    "wall-clock limit); it was not counted as a probe. Try a different configuration.")
         value = score(result, self.objective, self.reference)
         self.probes.append({"probe_id": k, "params": dict(self.pending), "score": value, "pdi": result["pdi"]})
         self.log.write("probe", probe_id=k, params=self.pending, objective=self.objective, score=value, pdi=result["pdi"],

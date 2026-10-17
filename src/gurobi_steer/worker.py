@@ -26,6 +26,9 @@ from .features import dynamic_features, static_features
 from .pdi import primal_dual_integral, recorded_points_integral
 
 
+SOFT_MEM_LIMIT_GB = 12.0
+
+
 def model_fingerprint(model) -> str:
     """Hash of everything that defines the optimization problem."""
     digest = hashlib.sha256()
@@ -103,7 +106,10 @@ def solve(spec: dict) -> dict:
 
     # Harness-owned settings first, then the agent configuration. The host
     # validates configurations; harness keys are re-applied last so they win.
-    harness = {"TimeLimit": spec["time_limit"], "Threads": spec["threads"], "Seed": spec["seed"]}
+    # SoftMemLimit (GB) ends the solve with status MEM_LIMIT (17) and keeps the incumbent, well below the
+    # cgroup's MemoryMax, so a memory-hungry configuration is scored instead of being killed.
+    harness = {"TimeLimit": spec["time_limit"], "Threads": spec["threads"], "Seed": spec["seed"],
+               "SoftMemLimit": spec.get("soft_mem_limit_gb", SOFT_MEM_LIMIT_GB)}
     if spec.get("best_obj_stop") is not None:  # time-to-target probes stop once the target is reached
         harness["BestObjStop"] = spec["best_obj_stop"]
     for name, value in (spec.get("params") or {}).items():

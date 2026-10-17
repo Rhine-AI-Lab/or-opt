@@ -34,6 +34,7 @@ PYTHON_FOR_GUROBI = {
     "11.0.1": REPO / ".venv-grb11" / "bin" / "python",
     "13.0.2": REPO / ".venv" / "bin" / "python",
 }
+WALL_FACTOR, WALL_GRACE_S = 2.0, 600.0  # kill a worker after 2 x time limit + 10 min (model reading included)
 
 
 @dataclass
@@ -59,12 +60,17 @@ class SolverPool:
         try:
             cmd = [
                 "systemd-run", "--user", "--scope", "--quiet",
-                "-p", f"MemoryMax={self.memory}", "-p", f"AllowedCPUs={core}",
+                "-p", f"MemoryMax={self.memory}", "-p", "MemorySwapMax=0", "-p", f"AllowedCPUs={core}",
                 "taskset", "-c", str(core),
                 str(PYTHON_FOR_GUROBI[self.gurobi_version]), "-m", "gurobi_steer.worker", str(spec_file),
             ]
             env = {**os.environ, "PYTHONPATH": str(REPO / "src")}
-            proc = subprocess.run(cmd, capture_output=True, text=True, env=env)
+            # Wall-clock backstop: a solve that ignores TimeLimit (e.g. stuck in memory reclaim) is killed.
+            timeout = WALL_FACTOR * spec["time_limit"] + WALL_GRACE_S
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=timeout)
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError(f"worker killed after {timeout:.0f}s wall clock (core {core})") from exc
             if proc.returncode != 0 or not result_file.exists():
                 raise RuntimeError(f"worker failed (core {core}): {proc.stderr[-2000:]}")
         finally:
