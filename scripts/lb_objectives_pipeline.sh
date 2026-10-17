@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # Load Balancing test split, objectives other than PDI (protocol A, Gurobi 11.0.1).
-# Two chains run side by side on disjoint solver cores and separate vLLM servers:
+# Two chains run side by side on disjoint solver cores and one shared vLLM server:
 #   quality: 30 slots, Qwen on :8000 (GPU 1)
-#   ttb:     16 slots, Qwen on :8001 (GPU 2; probes stop at the target, so it needs fewer cores)
+#   ttb:     16 slots, Qwen on :8000 too (one GPU only; probes stop at the target, so it needs fewer cores)
 # Each chain: single-shot (episodes + 5-seed eval) -> iterative (<=50 probes, episodes + 5-seed eval).
 set -ef  # -f: the instance glob is expanded by run_agent.py, not the shell
 cd "$(dirname "$0")/.."
@@ -22,7 +22,7 @@ chain() {  # objective port cores...
 
 chain quality 8000 $Q_CORES > runs/lb_objectives_quality.log 2>&1 &
 Q=$!
-chain ttb 8001 $T_CORES > runs/lb_objectives_ttb.log 2>&1 &
+chain ttb 8000 $T_CORES > runs/lb_objectives_ttb.log 2>&1 &
 T=$!
 wait $Q
 wait $T

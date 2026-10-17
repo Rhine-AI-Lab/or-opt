@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 # MIPLIB 2017 agent experiments (protocol A, Gurobi 11.0.1, 1 thread). Run after scripts/miplib_screen.sh.
-# Two chains side by side on disjoint solver cores and separate vLLM servers:
+# Two chains side by side on disjoint solver cores, sharing one vLLM server:
 #   hard (95 instances, 300 s; 30 slots, Qwen :8000): objective quality (primal gap to the published optimum),
 #        then pdi (GRIMIP's metric on GRIMIP's MIPLIB set); single-shot then iterative (<=50 probes)
-#   easy (100 instances solved by default in 10-300 s, 600 s limit; 16 slots, Qwen :8001): objective runtime
+#   easy (100 instances solved by default in 10-300 s, 600 s limit; 16 slots, Qwen :8000, shared with the hard chain: one GPU only): objective runtime
 set -ef  # -f: instance specs are expanded by the Python scripts
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
@@ -28,7 +28,7 @@ easy() {
   $PY scripts/run_config.py --instances $E --time-limit 30 --features --cores $E_CORES --out runs/miplib_easy_features30
   $PY scripts/run_config.py --instances $E --time-limit 600 --seeds 0 1 2 3 4 --cores $E_CORES --out runs/miplib_easy_default
   $PY scripts/miplib_reference.py --solu $SOLU --runs runs/miplib_easy_features30 --out benchmarks/miplib2017/easy_reference.json
-  common="--instances $E --features runs/miplib_easy_features30 --reference benchmarks/miplib2017/easy_reference.json --objective runtime --time-limit 600 --base-url http://127.0.0.1:8001/v1 --cores $E_CORES"
+  common="--instances $E --features runs/miplib_easy_features30 --reference benchmarks/miplib2017/easy_reference.json --objective runtime --time-limit 600 --base-url http://127.0.0.1:8000/v1 --cores $E_CORES"
   $PY scripts/run_agent.py $common --mode single --concurrency 16 --out runs/miplib_easy_single_runtime
   $PY scripts/run_agent.py $common --mode iterative --max-probes 50 --max-tokens 16384 --concurrency 46 --out runs/miplib_easy_iterative_runtime
 }
