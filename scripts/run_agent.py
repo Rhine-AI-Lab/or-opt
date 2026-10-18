@@ -86,7 +86,10 @@ def main() -> None:
         if done.exists():
             return json.loads(done.read_text())
         if (ep_dir / "events.jsonl").exists():  # unfinished episode: restart cleanly
-            (ep_dir / "events.jsonl").rename(ep_dir / f"events.aborted.{int(Path(ep_dir).stat().st_mtime)}.jsonl")
+            stamp = int((ep_dir / "events.jsonl").stat().st_mtime)
+            (ep_dir / "events.jsonl").rename(ep_dir / f"events.aborted.{stamp}.jsonl")
+            if (ep_dir / "probes").exists():  # probe results are cached by file name, so they must not be reused
+                (ep_dir / "probes").rename(ep_dir / f"probes.aborted.{stamp}")
         instance = Instance(name=name, model_path=model, features=load_features(Path(args.features).resolve(), name))
         ep = Episode(instance=instance, budget=budget, pool=pool, out_dir=ep_dir, log=EventLog(ep_dir / "events.jsonl"),
                      objective=args.objective, reference=reference.get(name) if reference else None)
