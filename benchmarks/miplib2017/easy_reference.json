@@ -1,0 +1,702 @@
+{
+ "acc-tight5": {
+  "target": 0.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 0.0
+ },
+ "aflow40b": {
+  "target": 1168.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 1188.0
+ },
+ "bc1": {
+  "target": 3.3383625476,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 3.338362548916943
+ },
+ "bc": {
+  "target": 7.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 7.0
+ },
+ "biella1": {
+  "target": 3065005.78,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 3097933.46
+ },
+ "bienst2": {
+  "target": 54.59999999999996,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 54.6
+ },
+ "blp-ic98": {
+  "target": 4491.44758395,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 4502.989414400001
+ },
+ "bmoipr2": {
+  "target": -46416168.2981393,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -46413283.42639997
+ },
+ "brazil3": {
+  "target": 24.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "co-100": {
+  "target": 2639942.06,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 2664221.32
+ },
+ "cod105": {
+  "target": -12.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -12.0
+ },
+ "csched008": {
+  "target": 173.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 174.0
+ },
+ "dano3_3": {
+  "target": 576.34463303,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 576.3446330306406
+ },
+ "dano3_5": {
+  "target": 576.9249159565619,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 576.9249161383934
+ },
+ "eilC76-2": {
+  "target": 762.514781999996,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 762.514782
+ },
+ "ex10": {
+  "target": 100.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 100.0
+ },
+ "fast0507": {
+  "target": 174.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 174.0
+ },
+ "gasprod2-1": {
+  "target": 1628548.2968,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 1628661.4375235273
+ },
+ "gasprod2-2": {
+  "target": 1375631.6625,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 1375631.6634233245
+ },
+ "gen-ip021": {
+  "target": 2361.45419519,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 2361.4541951916
+ },
+ "gen-ip036": {
+  "target": -4606.67961,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -4606.6796098376
+ },
+ "gfd-schedulen55f2d50m30k3i": {
+  "target": 6.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 6.0
+ },
+ "glass4": {
+  "target": 1200012599.972384,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 1480014360.0
+ },
+ "gmu-35-40": {
+  "target": -2406733.3688,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -2406540.1670000004
+ },
+ "gmu-35-50": {
+  "target": -2607958.33,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -2607668.3797
+ },
+ "graphdraw-domain": {
+  "target": 19685.99997550038,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 20293.0
+ },
+ "icir97_tension": {
+  "target": 6375.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 6385.0
+ },
+ "irish-electricity": {
+  "target": 3723497.591396,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 3726308.019093083
+ },
+ "k1mushroom": {
+  "target": -3288.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -3288.0
+ },
+ "lectsched-5-obj": {
+  "target": 24.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 24.0
+ },
+ "leo1": {
+  "target": 404227536.16,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 409953897.91999996
+ },
+ "lrn": {
+  "target": 44479255.12362,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 44480177.60099654
+ },
+ "map06": {
+  "target": -289.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -277.0
+ },
+ "map16715-04": {
+  "target": -111.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -111.0
+ },
+ "mappingmesh3x3mpeg2i": {
+  "target": 905.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 905.0
+ },
+ "mas76": {
+  "target": 40005.05398999999,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 40005.054141996385
+ },
+ "mcsched": {
+  "target": 211913.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 211913.0
+ },
+ "mine-90-10": {
+  "target": -784302337.6332,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -784302337.6331725
+ },
+ "mspsphard03i": {
+  "target": 30.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 30.0
+ },
+ "n3seq24": {
+  "target": 52200.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 52200.0
+ },
+ "neos-1442119": {
+  "target": -181.000000000003,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -181.00000098180095
+ },
+ "neos-2746589-doon": {
+  "target": 2008.199999999999,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "neos-3209519-ruhr": {
+  "target": 467.5,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 467.5
+ },
+ "neos-3216931-puriri": {
+  "target": 71320.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "neos-3226448-wkra": {
+  "target": 0.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 0.0
+ },
+ "neos-3354841-apure": {
+  "target": 48800.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 48800.0
+ },
+ "neos-3555904-turama": {
+  "target": -34.7,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -34.699999999999996
+ },
+ "neos-3660371-kurow": {
+  "target": 2270.85,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 2302.4700000000003
+ },
+ "neos-3665875-lesum": {
+  "target": 3274.81,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 3333.8199999999997
+ },
+ "neos-3762025-ognon": {
+  "target": 607171.5030499999,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 607171.5039871644
+ },
+ "neos-4306827-ravan": {
+  "target": 10186.57303874958,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 10254.574243557934
+ },
+ "neos-4322846-ryton": {
+  "target": 0.41984836,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "neos-4333596-skien": {
+  "target": -14610731.01,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -14610588.0
+ },
+ "neos-4393408-tinui": {
+  "target": 375.49807237,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 375.49809072784404
+ },
+ "neos-4408804-prosna": {
+  "target": 1306.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 1784.0
+ },
+ "neos-4736745-arroux": {
+  "target": 247345269.52,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 247345269.52214998
+ },
+ "neos-4738912-atrato": {
+  "target": 283627956.595,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 283627956.59535
+ },
+ "neos-4760493-puerua": {
+  "target": 2665.4577364,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 2665.4577366337735
+ },
+ "neos-4797081-pakoka": {
+  "target": 0.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "neos-4972461-bolong": {
+  "target": 534.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 536.0
+ },
+ "neos-5051588-culgoa": {
+  "target": 134.5,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 134.5
+ },
+ "neos-5052403-cygnet": {
+  "target": 182.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 184.0
+ },
+ "neos-5106984-jizera": {
+  "target": 821.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 821.0
+ },
+ "neos-5107597-kakapo": {
+  "target": 3644.99999999952,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 3690.0
+ },
+ "neos-5115478-kaveri": {
+  "target": 1233.99999999096,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 1436.0
+ },
+ "neos-5118851-kowhai": {
+  "target": 1376.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "neos-5129192-manaia": {
+  "target": 0.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 0.0
+ },
+ "neos-662469": {
+  "target": 184379.9999999999,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 184415.5
+ },
+ "neos-799711": {
+  "target": -11170211.734,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -11170211.733637776
+ },
+ "neos-827015": {
+  "target": 2.31958979,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 3.6119430660000003
+ },
+ "neos-831188": {
+  "target": 2.613774619999999,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": null
+ },
+ "neos-911970": {
+  "target": 54.76,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 54.76
+ },
+ "neos9": {
+  "target": 797.9999999999869,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 798.0
+ },
+ "ns2034125": {
+  "target": 190020.9999999982,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 190021.0
+ },
+ "nsrand-ipx": {
+  "target": 51200.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 51200.0
+ },
+ "nursesched-medium04": {
+  "target": 237.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 237.0
+ },
+ "opm2-z7-s8": {
+  "target": -11242.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -11242.0
+ },
+ "opm2-z8-s0": {
+  "target": -15775.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -15747.0
+ },
+ "pb-fit2d": {
+  "target": -20425.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -18488.0
+ },
+ "physiciansched5-3": {
+  "target": 21100.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 21200.0
+ },
+ "pk1": {
+  "target": 11.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 11.0
+ },
+ "rd-rplusc-21": {
+  "target": 165395.275295,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 173933.57353371388
+ },
+ "rmatr100-p10": {
+  "target": 423.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 423.0
+ },
+ "rmatr100-p5": {
+  "target": 976.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 976.0
+ },
+ "rococoC10-001000": {
+  "target": 11460.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 11460.0
+ },
+ "seymour1": {
+  "target": 410.76370139,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 410.76370139452484
+ },
+ "shiftreg1-4": {
+  "target": 132.66969396,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 132.66969385987124
+ },
+ "shipschedule8shipsmixuci": {
+  "target": -389100.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -389100.0
+ },
+ "sp98ar": {
+  "target": 529740623.2,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 532637553.12
+ },
+ "square23": {
+  "target": 13.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 13.0
+ },
+ "supportcase11": {
+  "target": -14.281996107,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -14.281996106836766
+ },
+ "supportcase12": {
+  "target": -7559.533053817,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -7519.918412419052
+ },
+ "supportcase25": {
+  "target": 0.04829280869043,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 0.04829279405533718
+ },
+ "supportcase28i": {
+  "target": 20.0,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 20.0
+ },
+ "supportcase37": {
+  "target": -1048.96,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": -1048.96
+ },
+ "supportcase42": {
+  "target": 7.75863072227,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 7.899604047842557
+ },
+ "supportcase6": {
+  "target": 51906.47737,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 51906.477370251785
+ },
+ "timtab1": {
+  "target": 764771.99999978,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 765999.99999986
+ },
+ "tr12-30": {
+  "target": 130595.9999999999,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 130599.0
+ },
+ "unitcal_7": {
+  "target": 19635558.244,
+  "sense": 1,
+  "rel_tol": 0.0001,
+  "kind": "the proven optimal objective value (published in MIPLIB 2017)",
+  "check_default_obj": 19635558.24401948
+ }
+}

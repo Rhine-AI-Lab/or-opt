@@ -1,0 +1,802 @@
+{
+ "load_balancing_10000": {
+  "target": 712.0,
+  "sense": 1,
+  "best_bound": 710.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10000__s0.json"
+ },
+ "load_balancing_10001": {
+  "target": 699.0,
+  "sense": 1,
+  "best_bound": 698.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10001__s1.json"
+ },
+ "load_balancing_10002": {
+  "target": 694.0,
+  "sense": 1,
+  "best_bound": 692.0,
+  "proven_optimal": false,
+  "n_runs": 38,
+  "source": "runs/lb_test_default/results/load_balancing_10002__s3.json"
+ },
+ "load_balancing_10003": {
+  "target": 719.0,
+  "sense": 1,
+  "best_bound": 717.0,
+  "proven_optimal": false,
+  "n_runs": 54,
+  "source": "runs/lb_test_default/results/load_balancing_10003__s2.json"
+ },
+ "load_balancing_10004": {
+  "target": 694.0,
+  "sense": 1,
+  "best_bound": 693.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10004__s2.json"
+ },
+ "load_balancing_10005": {
+  "target": 727.0,
+  "sense": 1,
+  "best_bound": 726.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_default/results/load_balancing_10005__s3.json"
+ },
+ "load_balancing_10006": {
+  "target": 720.0,
+  "sense": 1,
+  "best_bound": 719.0,
+  "proven_optimal": false,
+  "n_runs": 50,
+  "source": "runs/lb_test_default/results/load_balancing_10006__s1.json"
+ },
+ "load_balancing_10007": {
+  "target": 646.0,
+  "sense": 1,
+  "best_bound": 644.0,
+  "proven_optimal": false,
+  "n_runs": 47,
+  "source": "runs/lb_test_default/results/load_balancing_10007__s0.json"
+ },
+ "load_balancing_10008": {
+  "target": 748.0,
+  "sense": 1,
+  "best_bound": 745.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10008__s0.json"
+ },
+ "load_balancing_10009": {
+  "target": 708.0,
+  "sense": 1,
+  "best_bound": 706.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10009__s1.json"
+ },
+ "load_balancing_10010": {
+  "target": 758.0,
+  "sense": 1,
+  "best_bound": 757.0,
+  "proven_optimal": false,
+  "n_runs": 39,
+  "source": "runs/lb_test_default/results/load_balancing_10010__s0.json"
+ },
+ "load_balancing_10011": {
+  "target": 724.0,
+  "sense": 1,
+  "best_bound": 722.0,
+  "proven_optimal": false,
+  "n_runs": 58,
+  "source": "runs/lb_test_default/results/load_balancing_10011__s1.json"
+ },
+ "load_balancing_10012": {
+  "target": 678.0,
+  "sense": 1,
+  "best_bound": 677.0,
+  "proven_optimal": false,
+  "n_runs": 51,
+  "source": "runs/lb_test_default/results/load_balancing_10012__s2.json"
+ },
+ "load_balancing_10013": {
+  "target": 743.0,
+  "sense": 1,
+  "best_bound": 741.0,
+  "proven_optimal": false,
+  "n_runs": 59,
+  "source": "runs/lb_test_default/results/load_balancing_10013__s2.json"
+ },
+ "load_balancing_10014": {
+  "target": 741.0,
+  "sense": 1,
+  "best_bound": 739.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_default/results/load_balancing_10014__s2.json"
+ },
+ "load_balancing_10015": {
+  "target": 754.0,
+  "sense": 1,
+  "best_bound": 753.0,
+  "proven_optimal": false,
+  "n_runs": 53,
+  "source": "runs/lb_test_default/results/load_balancing_10015__s3.json"
+ },
+ "load_balancing_10016": {
+  "target": 703.9999993939348,
+  "sense": 1,
+  "best_bound": 701.0,
+  "proven_optimal": false,
+  "n_runs": 56,
+  "source": "runs/lb_test_agent_iterative/episodes/load_balancing_10016/probes/probe_38.json"
+ },
+ "load_balancing_10017": {
+  "target": 753.0,
+  "sense": 1,
+  "best_bound": 752.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_default/results/load_balancing_10017__s0.json"
+ },
+ "load_balancing_10018": {
+  "target": 653.0,
+  "sense": 1,
+  "best_bound": 652.0,
+  "proven_optimal": false,
+  "n_runs": 55,
+  "source": "runs/lb_test_default/results/load_balancing_10018__s0.json"
+ },
+ "load_balancing_10019": {
+  "target": 676.0,
+  "sense": 1,
+  "best_bound": 674.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10019__s1.json"
+ },
+ "load_balancing_10020": {
+  "target": 701.9999995266676,
+  "sense": 1,
+  "best_bound": 700.0,
+  "proven_optimal": false,
+  "n_runs": 42,
+  "source": "runs/lb_test_default/results/load_balancing_10020__s4.json"
+ },
+ "load_balancing_10021": {
+  "target": 671.9999914944652,
+  "sense": 1,
+  "best_bound": 670.0,
+  "proven_optimal": false,
+  "n_runs": 52,
+  "source": "runs/lb_test_default/results/load_balancing_10021__s1.json"
+ },
+ "load_balancing_10022": {
+  "target": 612.0,
+  "sense": 1,
+  "best_bound": 610.0,
+  "proven_optimal": false,
+  "n_runs": 48,
+  "source": "runs/lb_test_default/results/load_balancing_10022__s3.json"
+ },
+ "load_balancing_10023": {
+  "target": 725.999997103924,
+  "sense": 1,
+  "best_bound": 724.0,
+  "proven_optimal": false,
+  "n_runs": 42,
+  "source": "runs/lb_test_agent_iterative/episodes/load_balancing_10023/probes/probe_14.json"
+ },
+ "load_balancing_10024": {
+  "target": 670.0,
+  "sense": 1,
+  "best_bound": 669.0,
+  "proven_optimal": false,
+  "n_runs": 35,
+  "source": "runs/lb_test_default/results/load_balancing_10024__s2.json"
+ },
+ "load_balancing_10025": {
+  "target": 730.0,
+  "sense": 1,
+  "best_bound": 727.0,
+  "proven_optimal": false,
+  "n_runs": 48,
+  "source": "runs/lb_test_default/results/load_balancing_10025__s3.json"
+ },
+ "load_balancing_10026": {
+  "target": 801.0,
+  "sense": 1,
+  "best_bound": 801.0,
+  "proven_optimal": true,
+  "n_runs": 58,
+  "source": "runs/lb_test_default/results/load_balancing_10026__s1.json"
+ },
+ "load_balancing_10027": {
+  "target": 680.0,
+  "sense": 1,
+  "best_bound": 679.0,
+  "proven_optimal": false,
+  "n_runs": 32,
+  "source": "runs/lb_test_default/results/load_balancing_10027__s4.json"
+ },
+ "load_balancing_10028": {
+  "target": 672.9999996317765,
+  "sense": 1,
+  "best_bound": 671.0,
+  "proven_optimal": false,
+  "n_runs": 56,
+  "source": "runs/lb_test_agent_iterative/eval/load_balancing_10028__s3.json"
+ },
+ "load_balancing_10029": {
+  "target": 683.0,
+  "sense": 1,
+  "best_bound": 681.0,
+  "proven_optimal": false,
+  "n_runs": 42,
+  "source": "runs/lb_test_default/results/load_balancing_10029__s1.json"
+ },
+ "load_balancing_10030": {
+  "target": 712.9999994596275,
+  "sense": 1,
+  "best_bound": 711.0,
+  "proven_optimal": false,
+  "n_runs": 55,
+  "source": "runs/lb_test_agent_iterative/episodes/load_balancing_10030/probes/probe_16.json"
+ },
+ "load_balancing_10031": {
+  "target": 722.0,
+  "sense": 1,
+  "best_bound": 722.0,
+  "proven_optimal": true,
+  "n_runs": 55,
+  "source": "runs/lb_test_default/results/load_balancing_10031__s0.json"
+ },
+ "load_balancing_10032": {
+  "target": 641.0,
+  "sense": 1,
+  "best_bound": 639.0,
+  "proven_optimal": false,
+  "n_runs": 39,
+  "source": "runs/lb_test_default/results/load_balancing_10032__s3.json"
+ },
+ "load_balancing_10033": {
+  "target": 733.0,
+  "sense": 1,
+  "best_bound": 731.0,
+  "proven_optimal": false,
+  "n_runs": 46,
+  "source": "runs/lb_test_default/results/load_balancing_10033__s2.json"
+ },
+ "load_balancing_10034": {
+  "target": 690.0,
+  "sense": 1,
+  "best_bound": 688.0,
+  "proven_optimal": false,
+  "n_runs": 39,
+  "source": "runs/lb_test_default/results/load_balancing_10034__s2.json"
+ },
+ "load_balancing_10035": {
+  "target": 702.0,
+  "sense": 1,
+  "best_bound": 700.0,
+  "proven_optimal": false,
+  "n_runs": 32,
+  "source": "runs/lb_test_agent_single/eval/load_balancing_10035__s1.json"
+ },
+ "load_balancing_10036": {
+  "target": 665.0,
+  "sense": 1,
+  "best_bound": 663.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10036__s1.json"
+ },
+ "load_balancing_10037": {
+  "target": 685.0,
+  "sense": 1,
+  "best_bound": 685.0,
+  "proven_optimal": true,
+  "n_runs": 59,
+  "source": "runs/lb_test_default/results/load_balancing_10037__s4.json"
+ },
+ "load_balancing_10038": {
+  "target": 716.0,
+  "sense": 1,
+  "best_bound": 714.0,
+  "proven_optimal": false,
+  "n_runs": 51,
+  "source": "runs/lb_test_default/results/load_balancing_10038__s4.json"
+ },
+ "load_balancing_10039": {
+  "target": 738.0,
+  "sense": 1,
+  "best_bound": 736.0,
+  "proven_optimal": false,
+  "n_runs": 57,
+  "source": "runs/lb_test_default/results/load_balancing_10039__s1.json"
+ },
+ "load_balancing_10040": {
+  "target": 700.0,
+  "sense": 1,
+  "best_bound": 698.0,
+  "proven_optimal": false,
+  "n_runs": 58,
+  "source": "runs/lb_test_default/results/load_balancing_10040__s0.json"
+ },
+ "load_balancing_10041": {
+  "target": 727.0,
+  "sense": 1,
+  "best_bound": 725.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10041__s1.json"
+ },
+ "load_balancing_10042": {
+  "target": 709.0,
+  "sense": 1,
+  "best_bound": 709.0,
+  "proven_optimal": true,
+  "n_runs": 53,
+  "source": "runs/lb_test_default/results/load_balancing_10042__s3.json"
+ },
+ "load_balancing_10043": {
+  "target": 759.0,
+  "sense": 1,
+  "best_bound": 758.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10043__s2.json"
+ },
+ "load_balancing_10044": {
+  "target": 750.0,
+  "sense": 1,
+  "best_bound": 748.0,
+  "proven_optimal": false,
+  "n_runs": 57,
+  "source": "runs/lb_test_default/results/load_balancing_10044__s2.json"
+ },
+ "load_balancing_10045": {
+  "target": 688.0,
+  "sense": 1,
+  "best_bound": 687.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10045__s3.json"
+ },
+ "load_balancing_10046": {
+  "target": 719.0,
+  "sense": 1,
+  "best_bound": 719.0,
+  "proven_optimal": true,
+  "n_runs": 36,
+  "source": "runs/lb_test_default/results/load_balancing_10046__s2.json"
+ },
+ "load_balancing_10047": {
+  "target": 744.0,
+  "sense": 1,
+  "best_bound": 742.0,
+  "proven_optimal": false,
+  "n_runs": 37,
+  "source": "runs/lb_test_default/results/load_balancing_10047__s0.json"
+ },
+ "load_balancing_10048": {
+  "target": 683.0,
+  "sense": 1,
+  "best_bound": 681.0,
+  "proven_optimal": false,
+  "n_runs": 41,
+  "source": "runs/lb_test_default/results/load_balancing_10048__s0.json"
+ },
+ "load_balancing_10049": {
+  "target": 686.0,
+  "sense": 1,
+  "best_bound": 684.0,
+  "proven_optimal": false,
+  "n_runs": 57,
+  "source": "runs/lb_test_default/results/load_balancing_10049__s1.json"
+ },
+ "load_balancing_10050": {
+  "target": 722.0,
+  "sense": 1,
+  "best_bound": 720.0,
+  "proven_optimal": false,
+  "n_runs": 48,
+  "source": "runs/lb_test_default/results/load_balancing_10050__s0.json"
+ },
+ "load_balancing_10051": {
+  "target": 662.0,
+  "sense": 1,
+  "best_bound": 660.0,
+  "proven_optimal": false,
+  "n_runs": 51,
+  "source": "runs/lb_test_default/results/load_balancing_10051__s4.json"
+ },
+ "load_balancing_10052": {
+  "target": 688.0,
+  "sense": 1,
+  "best_bound": 687.0,
+  "proven_optimal": false,
+  "n_runs": 52,
+  "source": "runs/lb_test_default/results/load_balancing_10052__s3.json"
+ },
+ "load_balancing_10053": {
+  "target": 663.0,
+  "sense": 1,
+  "best_bound": 661.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10053__s2.json"
+ },
+ "load_balancing_10054": {
+  "target": 755.0,
+  "sense": 1,
+  "best_bound": 753.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_default/results/load_balancing_10054__s2.json"
+ },
+ "load_balancing_10055": {
+  "target": 714.0,
+  "sense": 1,
+  "best_bound": 712.0,
+  "proven_optimal": false,
+  "n_runs": 49,
+  "source": "runs/lb_test_default/results/load_balancing_10055__s3.json"
+ },
+ "load_balancing_10056": {
+  "target": 700.0,
+  "sense": 1,
+  "best_bound": 699.0,
+  "proven_optimal": false,
+  "n_runs": 57,
+  "source": "runs/lb_test_agent_iterative/eval/load_balancing_10056__s2.json"
+ },
+ "load_balancing_10057": {
+  "target": 698.0,
+  "sense": 1,
+  "best_bound": 697.0,
+  "proven_optimal": false,
+  "n_runs": 46,
+  "source": "runs/lb_test_default/results/load_balancing_10057__s0.json"
+ },
+ "load_balancing_10058": {
+  "target": 763.0,
+  "sense": 1,
+  "best_bound": 760.0,
+  "proven_optimal": false,
+  "n_runs": 36,
+  "source": "runs/lb_test_default/results/load_balancing_10058__s0.json"
+ },
+ "load_balancing_10059": {
+  "target": 677.0,
+  "sense": 1,
+  "best_bound": 676.0,
+  "proven_optimal": false,
+  "n_runs": 41,
+  "source": "runs/lb_test_default/results/load_balancing_10059__s1.json"
+ },
+ "load_balancing_10060": {
+  "target": 688.0,
+  "sense": 1,
+  "best_bound": 686.0,
+  "proven_optimal": false,
+  "n_runs": 42,
+  "source": "runs/lb_test_default/results/load_balancing_10060__s4.json"
+ },
+ "load_balancing_10061": {
+  "target": 792.0,
+  "sense": 1,
+  "best_bound": 790.0,
+  "proven_optimal": false,
+  "n_runs": 47,
+  "source": "runs/lb_test_default/results/load_balancing_10061__s1.json"
+ },
+ "load_balancing_10062": {
+  "target": 721.0,
+  "sense": 1,
+  "best_bound": 719.0,
+  "proven_optimal": false,
+  "n_runs": 54,
+  "source": "runs/lb_test_default/results/load_balancing_10062__s3.json"
+ },
+ "load_balancing_10063": {
+  "target": 668.9999994335717,
+  "sense": 1,
+  "best_bound": 667.0,
+  "proven_optimal": false,
+  "n_runs": 56,
+  "source": "runs/lb_test_agent_iterative/episodes/load_balancing_10063/probes/probe_11.json"
+ },
+ "load_balancing_10064": {
+  "target": 730.0,
+  "sense": 1,
+  "best_bound": 728.0,
+  "proven_optimal": false,
+  "n_runs": 52,
+  "source": "runs/lb_test_default/results/load_balancing_10064__s2.json"
+ },
+ "load_balancing_10065": {
+  "target": 709.0,
+  "sense": 1,
+  "best_bound": 707.0,
+  "proven_optimal": false,
+  "n_runs": 52,
+  "source": "runs/lb_test_default/results/load_balancing_10065__s3.json"
+ },
+ "load_balancing_10066": {
+  "target": 631.9999990834851,
+  "sense": 1,
+  "best_bound": 630.0,
+  "proven_optimal": false,
+  "n_runs": 49,
+  "source": "runs/lb_test_default/results/load_balancing_10066__s4.json"
+ },
+ "load_balancing_10067": {
+  "target": 649.0,
+  "sense": 1,
+  "best_bound": 647.0,
+  "proven_optimal": false,
+  "n_runs": 55,
+  "source": "runs/lb_test_default/results/load_balancing_10067__s4.json"
+ },
+ "load_balancing_10068": {
+  "target": 690.0,
+  "sense": 1,
+  "best_bound": 689.0,
+  "proven_optimal": false,
+  "n_runs": 35,
+  "source": "runs/lb_test_default/results/load_balancing_10068__s4.json"
+ },
+ "load_balancing_10069": {
+  "target": 756.0,
+  "sense": 1,
+  "best_bound": 755.0,
+  "proven_optimal": false,
+  "n_runs": 53,
+  "source": "runs/lb_test_default/results/load_balancing_10069__s1.json"
+ },
+ "load_balancing_10070": {
+  "target": 649.0,
+  "sense": 1,
+  "best_bound": 648.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_default/results/load_balancing_10070__s4.json"
+ },
+ "load_balancing_10071": {
+  "target": 803.0,
+  "sense": 1,
+  "best_bound": 801.0,
+  "proven_optimal": false,
+  "n_runs": 53,
+  "source": "runs/lb_test_default/results/load_balancing_10071__s1.json"
+ },
+ "load_balancing_10072": {
+  "target": 772.0,
+  "sense": 1,
+  "best_bound": 772.0,
+  "proven_optimal": true,
+  "n_runs": 38,
+  "source": "runs/lb_test_default/results/load_balancing_10072__s3.json"
+ },
+ "load_balancing_10073": {
+  "target": 649.0,
+  "sense": 1,
+  "best_bound": 647.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_default/results/load_balancing_10073__s2.json"
+ },
+ "load_balancing_10074": {
+  "target": 702.0,
+  "sense": 1,
+  "best_bound": 702.0,
+  "proven_optimal": true,
+  "n_runs": 47,
+  "source": "runs/lb_test_default/results/load_balancing_10074__s2.json"
+ },
+ "load_balancing_10075": {
+  "target": 682.0,
+  "sense": 1,
+  "best_bound": 680.0,
+  "proven_optimal": false,
+  "n_runs": 45,
+  "source": "runs/lb_test_default/results/load_balancing_10075__s3.json"
+ },
+ "load_balancing_10076": {
+  "target": 787.0,
+  "sense": 1,
+  "best_bound": 785.0,
+  "proven_optimal": false,
+  "n_runs": 41,
+  "source": "runs/lb_test_default/results/load_balancing_10076__s1.json"
+ },
+ "load_balancing_10077": {
+  "target": 680.0,
+  "sense": 1,
+  "best_bound": 678.0,
+  "proven_optimal": false,
+  "n_runs": 42,
+  "source": "runs/lb_test_default/results/load_balancing_10077__s4.json"
+ },
+ "load_balancing_10078": {
+  "target": 734.0,
+  "sense": 1,
+  "best_bound": 731.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10078__s4.json"
+ },
+ "load_balancing_10079": {
+  "target": 718.0,
+  "sense": 1,
+  "best_bound": 716.0,
+  "proven_optimal": false,
+  "n_runs": 51,
+  "source": "runs/lb_test_default/results/load_balancing_10079__s1.json"
+ },
+ "load_balancing_10080": {
+  "target": 635.0,
+  "sense": 1,
+  "best_bound": 634.0,
+  "proven_optimal": false,
+  "n_runs": 56,
+  "source": "runs/lb_test_default/results/load_balancing_10080__s1.json"
+ },
+ "load_balancing_10081": {
+  "target": 690.0,
+  "sense": 1,
+  "best_bound": 688.0,
+  "proven_optimal": false,
+  "n_runs": 51,
+  "source": "runs/lb_test_default/results/load_balancing_10081__s4.json"
+ },
+ "load_balancing_10082": {
+  "target": 730.0,
+  "sense": 1,
+  "best_bound": 728.0,
+  "proven_optimal": false,
+  "n_runs": 38,
+  "source": "runs/lb_test_default/results/load_balancing_10082__s2.json"
+ },
+ "load_balancing_10083": {
+  "target": 684.0,
+  "sense": 1,
+  "best_bound": 682.0,
+  "proven_optimal": false,
+  "n_runs": 46,
+  "source": "runs/lb_test_default/results/load_balancing_10083__s3.json"
+ },
+ "load_balancing_10084": {
+  "target": 719.0,
+  "sense": 1,
+  "best_bound": 717.0,
+  "proven_optimal": false,
+  "n_runs": 49,
+  "source": "runs/lb_test_default/results/load_balancing_10084__s3.json"
+ },
+ "load_balancing_10085": {
+  "target": 743.0,
+  "sense": 1,
+  "best_bound": 742.0,
+  "proven_optimal": false,
+  "n_runs": 38,
+  "source": "runs/lb_test_default/results/load_balancing_10085__s2.json"
+ },
+ "load_balancing_10086": {
+  "target": 715.0,
+  "sense": 1,
+  "best_bound": 714.0,
+  "proven_optimal": false,
+  "n_runs": 36,
+  "source": "runs/lb_test_default/results/load_balancing_10086__s4.json"
+ },
+ "load_balancing_10087": {
+  "target": 691.0,
+  "sense": 1,
+  "best_bound": 689.0,
+  "proven_optimal": false,
+  "n_runs": 45,
+  "source": "runs/lb_test_default/results/load_balancing_10087__s3.json"
+ },
+ "load_balancing_10088": {
+  "target": 684.0,
+  "sense": 1,
+  "best_bound": 682.0,
+  "proven_optimal": false,
+  "n_runs": 47,
+  "source": "runs/lb_test_default/results/load_balancing_10088__s1.json"
+ },
+ "load_balancing_10089": {
+  "target": 710.0,
+  "sense": 1,
+  "best_bound": 707.0,
+  "proven_optimal": false,
+  "n_runs": 61,
+  "source": "runs/lb_test_default/results/load_balancing_10089__s4.json"
+ },
+ "load_balancing_10090": {
+  "target": 678.0,
+  "sense": 1,
+  "best_bound": 676.0,
+  "proven_optimal": false,
+  "n_runs": 44,
+  "source": "runs/lb_test_default/results/load_balancing_10090__s1.json"
+ },
+ "load_balancing_10091": {
+  "target": 701.0,
+  "sense": 1,
+  "best_bound": 699.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10091__s4.json"
+ },
+ "load_balancing_10092": {
+  "target": 714.0,
+  "sense": 1,
+  "best_bound": 712.0,
+  "proven_optimal": false,
+  "n_runs": 41,
+  "source": "runs/lb_test_default/results/load_balancing_10092__s2.json"
+ },
+ "load_balancing_10093": {
+  "target": 763.999999593537,
+  "sense": 1,
+  "best_bound": 762.0,
+  "proven_optimal": false,
+  "n_runs": 43,
+  "source": "runs/lb_test_agent_single/eval/load_balancing_10093__s0.json"
+ },
+ "load_balancing_10094": {
+  "target": 732.0,
+  "sense": 1,
+  "best_bound": 730.0,
+  "proven_optimal": false,
+  "n_runs": 49,
+  "source": "runs/lb_test_default/results/load_balancing_10094__s3.json"
+ },
+ "load_balancing_10095": {
+  "target": 642.0,
+  "sense": 1,
+  "best_bound": 640.0,
+  "proven_optimal": false,
+  "n_runs": 39,
+  "source": "runs/lb_test_default/results/load_balancing_10095__s2.json"
+ },
+ "load_balancing_10096": {
+  "target": 708.0,
+  "sense": 1,
+  "best_bound": 708.0,
+  "proven_optimal": true,
+  "n_runs": 50,
+  "source": "runs/lb_test_default/results/load_balancing_10096__s4.json"
+ },
+ "load_balancing_10097": {
+  "target": 767.0,
+  "sense": 1,
+  "best_bound": 765.0,
+  "proven_optimal": false,
+  "n_runs": 38,
+  "source": "runs/lb_test_default/results/load_balancing_10097__s1.json"
+ },
+ "load_balancing_10098": {
+  "target": 734.0,
+  "sense": 1,
+  "best_bound": 732.0,
+  "proven_optimal": false,
+  "n_runs": 51,
+  "source": "runs/lb_test_default/results/load_balancing_10098__s1.json"
+ },
+ "load_balancing_10099": {
+  "target": 717.0,
+  "sense": 1,
+  "best_bound": 716.0,
+  "proven_optimal": false,
+  "n_runs": 40,
+  "source": "runs/lb_test_default/results/load_balancing_10099__s4.json"
+ }
+}
