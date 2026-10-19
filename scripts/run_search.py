@@ -1,0 +1,140 @@
+"""Same-budget search baselines for the iterative agent (protocol A).
+
+    python scripts/run_search.py --method random --instances @benchmarks/miplib2017/hard_candidates.txt \
+        --reference benchmarks/miplib2017/hard_reference.json \
+        --match quality=runs/miplib_hard_iterative_quality --match pdi=runs/miplib_hard_iterative_pdi \
+        --out runs/miplib_hard_random
+
+Each instance gets exactly as many probes as the agent used on it (`--match
+objective=agent_run`, read from the agent's episode.json). Probes are solves with
+the evaluation setting on seed 0, the first one with Gurobi defaults, like the
+agent's. For each objective the best probe (lowest score on seed 0) among the
+first n probes is selected and evaluated on `--eval-seeds`; the seed-0 result of
+the selected configuration is the probe itself and is copied as seed 0.
+
+Methods:
+- random: k ~ U{1..6} parameters drawn uniformly from GRIMIP's 15-parameter pool
+  (GRIMIP selects at most 6), each set to a uniform value in its range. The
+  probes do not depend on the objective, so one probe set serves every --match.
+
+Layout: OUT/probes/<instance>/probe_kk.{json,log}, OUT/<objective>/eval/<instance>__s<seed>.json
+(read by scripts/compare.py as a run dir: OUT/<objective>), OUT/<objective>/selection.csv.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import random
+import shutil
+import sys
+import zlib
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from gurobi_steer.metrics import score  # noqa: E402
+from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
+from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
+from run_config import expand_instances  # noqa: E402
+
+MAX_PARAMS = 6
+
+
+def random_config(rng: random.Random) -> dict:
+    names = rng.sample(sorted(GRIMIP_POOL), rng.randint(1, MAX_PARAMS))
+    config = {}
+    for name in names:
+        spec = GRIMIP_POOL[name]
+        config[name] = rng.randint(int(spec.low), int(spec.high)) if spec.kind is int else round(rng.uniform(spec.low, spec.high), 3)
+    return config
+
+
+def random_sequence(name: str, n: int, seed: int) -> list[dict]:
+    """Probe configurations for one instance: defaults first, then random ones (deterministic per instance)."""
+    rng = random.Random(zlib.crc32(name.encode()) + seed)
+    return [{}] + [random_config(rng) for _ in range(n - 1)]
+
+
+def agent_budget(agent_run: Path, name: str) -> int | None:
+    f = agent_run / "episodes" / name / "episode.json"
+    return len(json.loads(f.read_text())["probes"]) if f.exists() else None
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--method", choices=["random"], required=True)
+    parser.add_argument("--instances", required=True)
+    parser.add_argument("--match", action="append", required=True, help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--reference", default=None)
+    parser.add_argument("--time-limit", type=float, default=300.0)
+    parser.add_argument("--probe-seed", type=int, default=0)
+    parser.add_argument("--eval-seeds", type=int, nargs="+", default=[1, 2, 3, 4])
+    parser.add_argument("--search-seed", type=int, default=0, help="seed of the random configuration sampler")
+    parser.add_argument("--slots-per-group", type=int, default=2)
+    parser.add_argument("--cores", type=int, nargs="*", default=None)
+    parser.add_argument("--gurobi", default="11.0.1")
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+
+    out = Path(args.out).resolve()
+    reference = json.loads(Path(args.reference).read_text()) if args.reference else None
+    matches = {obj: Path(run).resolve() for obj, run in (m.split("=", 1) for m in args.match)}
+    pool = SolverPool(args.gurobi, cores=args.cores or default_cores(per_group=args.slots_per_group))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "config.json").write_text(json.dumps(vars(args), indent=1))
+
+    # 1. Probes: as many as the agent used on the instance, the maximum over the matched objectives.
+    budgets: dict[str, dict[str, int]] = {}
+    specs, models = [], {}
+    for model in expand_instances(args.instances):
+        name = model.name.split(".")[0]
+        per_obj = {obj: agent_budget(run, name) for obj, run in matches.items()}
+        if any(b is None for b in per_obj.values()):
+            print(f"skip {name}: no finished agent episode for {per_obj}", file=sys.stderr)
+            continue
+        budgets[name], models[name] = per_obj, model
+        for k, params in enumerate(random_sequence(name, max(per_obj.values()), args.search_seed)):
+            stem = out / "probes" / name / f"probe_{k:02d}"
+            specs.append(dict(model=str(model), time_limit=args.time_limit, threads=1, seed=args.probe_seed,
+                              params=params, result_file=f"{stem}.json", log_file=f"{stem}.log"))
+    print(f"{len(models)} instances, {len(specs)} probes on {len(pool.cores)} slots", file=sys.stderr)
+    results = pool.run_all(specs, label=f"{out.name}-probes")
+    probes: dict[str, list] = {}
+    for spec, res in zip(specs, results):
+        probes.setdefault(Path(spec["result_file"]).parent.name, []).append((spec, res))
+
+    # 2. Selection per objective among the first n probes, then evaluation on the other seeds.
+    eval_specs, selections = [], []
+    for obj in matches:
+        for name, plist in sorted(probes.items()):
+            n = budgets[name][obj]
+            scored = [(score(res, obj, reference.get(name) if reference else None), k, spec)
+                      for k, (spec, res) in enumerate(plist[:n]) if not isinstance(res, Exception)]
+            if not scored:
+                continue
+            best, k, spec = min(scored, key=lambda s: (s[0], s[1]))  # ties: earliest probe (defaults first)
+            selections.append(dict(objective=obj, instance=name, n_probes=n, probe_id=k, score_seed0=best,
+                                   params=json.dumps(spec["params"])))
+            eval_dir = out / obj / "eval"
+            eval_dir.mkdir(parents=True, exist_ok=True)
+            seed0 = eval_dir / f"{name}__s{args.probe_seed}.json"
+            if not seed0.exists():
+                shutil.copy(spec["result_file"], seed0)
+            for seed in args.eval_seeds:
+                stem = eval_dir / f"{name}__s{seed}"
+                eval_specs.append(dict(model=spec["model"], time_limit=args.time_limit, threads=1, seed=seed,
+                                       params=spec["params"], result_file=f"{stem}.json", log_file=f"{stem}.log"))
+    for obj in matches:
+        rows = [s for s in selections if s["objective"] == obj]
+        with open(out / obj / "selection.csv", "w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+    results = pool.run_all(eval_specs, label=f"{out.name}-eval")
+    failed = sum(isinstance(r, Exception) for r in results)
+    print(f"done: {len(eval_specs)} evaluations, {failed} failed -> {out}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
