@@ -180,8 +180,8 @@ These objectives are now studied on MIPLIB 2017, where published optima exist (�
 
 ## 7. Open items / next steps
 
-1. **Most important:** a same-machine baseline at the same probe budget (random search over the pool, or SMAC), to separate "LLM
-   reasoning" from "30 probes of search".
+1. Same-budget baselines on MIPLIB hard: random search done (section 8: the agent is significantly better on
+   both objectives); SMAC running.
 2. A GRIMIP reimplementation from the v2 prompts, if we want a head-to-head on our hardware.
 3. Other GRIMIP tasks: MIRP (their second-largest gain), Item Placement, Anonymous, MIPLIB.
 4. Protocol B: end-to-end, with LLM and probe time charged.
@@ -264,6 +264,28 @@ submitted default, 33 hit the probe budget and were auto-submitted.
 Seeds 1–4: pdi_recorded 161.0 vs default 179.9 (**+10.5%**, better 56% / worse 29%, CI −31.0..−8.5); pdi 174.7 vs
 193.0 (+9.4%, CI −27.1..−10.7); quality 0.352 vs 0.410 (CI −0.101..−0.021); final gap 0.512 vs 0.579. Seed 0
 (probed): pdi_recorded +19.8%. GRIMIP: 12.7%. Median 26 probes, 6,127 s LLM, 7,940 s probing; 7 submitted default.
+
+### Hard, same-budget random search (`scripts/run_search.py --method random`, `runs/miplib_hard_random`)
+
+Per instance, as many probes as the agent used (separately for each objective; one shared probe sequence, so the
+probes run are the maximum of the two budgets): probe 0 = default, then k ~ U{1..6} pool parameters at uniform
+values; all on seed 0. The best probe among the first n (ties: earliest) is evaluated on seeds 1–4. 2,797 probes
+(5.1 h) + 760 evaluations (1.4 h) on 46 slots, 0 failures.
+
+| Seeds 1–4, 95 instances | Default | RS quality-selected | Agent quality | RS pdi-selected | Agent pdi |
+|---|---|---|---|---|---|
+| quality | 0.434 | 0.413 (−5.0%, CI −0.046..−0.000) | **0.341 (−21.5%)** | 0.413 (−4.9%, n.s.) | 0.378 (−12.9%) |
+| pdi_recorded | 184.8 | 179.4 (−2.9%, n.s.) | 167.3 (−9.4%) | 175.7 (−4.9%, CI −17.3..−2.7) | **165.9 (−10.2%)** |
+| pdi | 197.5 | 195.1 (−1.2%, n.s.) | 185.0 (−6.3%) | 187.5 (−5.1%, CI −15.5..−5.2) | **180.0 (−8.8%)** |
+| final gap | 0.597 | 0.581 | 0.539 | 0.567 | 0.533 |
+
+Paired, agent vs random search on its own objective: quality 0.341 vs 0.413 (−17.4%, CI −0.110..−0.036); pdi
+180.0 vs 187.5 (CI −15.1..−1.0), pdi_recorded 165.9 vs 175.7 (CI −18.7..−1.8). Seed 0 (probed): RS quality −24.0%,
+pdi_recorded −12.9% (agent −42.1%, −20.0%). RS kept default on 37/95 (quality) and 31/95 (pdi) instances; the
+agent submitted default on 14 and 7.
+
+SMAC (SMAC3 2.4.1, HPO facade, one search per objective and instance with the agent's budget, defaults first;
+all 15 pool parameters may be set at once): running, `runs/miplib_hard_smac`.
 
 ### Easy, iterative (≤50 probes on seed 0, runtime objective)
 

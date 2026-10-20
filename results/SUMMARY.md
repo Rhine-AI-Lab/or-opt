@@ -1,4 +1,4 @@
-# Summary of experiments (as of 2026-10-19)
+# Summary of experiments (as of 2026-10-20)
 
 Details, per-experiment tables and caveats: `results/README.md`. Terms and formulas are defined in the
 [Glossary](#glossary) at the end; the first use of each is in *italics*.
@@ -117,6 +117,23 @@ Default within 300 s: on 22 instances it never finds a feasible solution, and it
 - *Seed overfitting*: on seed 0, the probed seed, the gains are about twice as large (quality −42%,
   `pdi_recorded` −20%).
 - Single-shot does nothing measurable.
+
+**Same-budget random search** (`scripts/run_search.py`, `runs/miplib_hard_random`): on each instance, as many
+probes as the agent used, the first one default, the others random configurations of 1–6 pool parameters at uniform
+values. The best on seed 0 is selected, then evaluated on seeds 1–4. Seeds 1–4:
+
+| Selected for → metric | Default | Random search | Agent (iterative) | Agent vs random search, 95% CI |
+|---|---|---|---|---|
+| quality → quality | 0.434 | 0.413 (−5.0%) | **0.341 (−21.5%)** | −17.4%, −0.110..−0.036 |
+| pdi → `pdi_recorded` | 184.8 | 175.7 (−4.9%) | **165.9 (−10.2%)** | −5.5%, −18.7..−1.8 |
+| pdi → `pdi` | 197.5 | 187.5 (−5.1%) | **180.0 (−8.8%)** | −4.0%, −15.1..−1.0 |
+
+- **The agent beats random search with the same number of probes** on both objectives, significantly. Its
+  advantage is larger for quality (4× the gain of random search) than for PDI (2×).
+- Random search overfits seed 0 even more: there it gains −24% quality and −13% `pdi_recorded`, but out of sample
+  only −5%. On 37 of 95 instances (quality) and 31 (PDI) no random probe beat default on seed 0, so it kept the
+  default; the agent did so on 14 and 7.
+- SMAC with the same budget is running (`scripts/run_smac.py`, `runs/miplib_hard_smac`).
 - Cost per instance (not charged): median 26–28 probes, 3,000–6,100 s of LLM time and ~8,000 s of probing, vs one
   300 s solve.
 
@@ -137,8 +154,9 @@ Default within 300 s: on 22 instances it never finds a feasible solution, and it
 1. **The LLM alone (single-shot) does not help** on any task or objective, and it often hurts. What it knows amounts
    to generic "aggressive" settings.
 2. **Gains come from search with probe solves.** They hold out of sample on MIPLIB hard (−21% primal gap, −10% PDI)
-   and for PDI on Load Balancing. Whether the LLM adds anything over plain random search or SMAC with the same
-   ~30 probes is **not yet tested**; this is the most important missing baseline.
+   and for PDI on Load Balancing. **The LLM's choices matter, not just the number of probes:** on MIPLIB hard,
+   random search with the same probes per instance gains only ~5%, and the agent is significantly better on both
+   objectives. SMAC with the same budget, a stronger baseline, is running.
 3. **The objective matters.** On Load Balancing, PDI improved at the expense of final quality; on MIPLIB hard
    the objectives agree.
 4. **Single-seed probes overfit**, badly for runtime. Probes need several seeds or a check on a held-out seed.
@@ -156,7 +174,7 @@ Default within 300 s: on 22 instances it never finds a feasible solution, and it
 
 ## Next steps (proposed)
 
-1. A random search / SMAC baseline on MIPLIB hard with the same budget (quality and PDI).
+1. Same-budget baselines on MIPLIB hard: random search done (the agent wins); SMAC running.
 2. Multi-seed probes (or a held-out seed), then rerun easy/runtime.
 3. Remaining GRIMIP tasks (MIRP, Item Placement, Anonymous); FrontierOR later.
 
