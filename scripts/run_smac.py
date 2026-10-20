@@ -20,8 +20,9 @@ default are not passed to Gurobi, so the default configuration is `{}`.
 
 Searches run in parallel threads sharing the solver pool, longest budgets first;
 probes within a search are sequential. A failed probe counts as a probe and is
-reported to SMAC as crashed. Rerunning resumes: probe results are cached by file
-name and SMAC replays the same sequence.
+reported to SMAC as crashed, with the worst possible score (quality 1, pdi =
+time limit). Rerunning resumes: probe results are cached by file name and SMAC
+replays the same sequence.
 
 Layout: OUT/<objective>/probes/<instance>/probe_kk.{json,log}, OUT/<objective>/eval/<instance>__s<seed>.json
 (read by scripts/compare.py as a run dir: OUT/<objective>), OUT/<objective>/selection.csv.
@@ -98,8 +99,9 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
         spec = dict(model=str(model), time_limit=args.time_limit, threads=1, seed=args.probe_seed,
                     params={}, result_file=f"{stem}.json", log_file=f"{stem}.log")
         return _evaluate(pool, obj, name, n, [(score(pool.run(spec), obj, reference.get(name) if reference else None), 0, spec)], args, out)
+    worst = {"quality": 1.0, "pdi": args.time_limit}[obj]  # SMAC's model cannot fit an infinite cost
     scenario = Scenario(config_space(args.search_seed), deterministic=True, n_trials=n, seed=args.search_seed,
-                        output_directory=out / obj / "smac" / name, name=name)
+                        crash_cost=worst, output_directory=out / obj / "smac" / name, name=name)
     default = scenario.configspace.get_default_configuration()
     initial = HyperparameterOptimizationFacade.get_initial_design(scenario, additional_configs=[default])
     select = initial.select_configurations  # SMAC appends additional configs after the Sobol points: default first
@@ -122,7 +124,7 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
             smac.tell(info, TrialValue(cost=value))
             probes.append((value, k, spec))
         except Exception as exc:  # crashed / out of memory / killed: counts as a probe
-            smac.tell(info, TrialValue(cost=float("inf"), status=StatusType.CRASHED))
+            smac.tell(info, TrialValue(cost=worst, status=StatusType.CRASHED))
             with log_lock:
                 print(f"{obj}/{name} probe {k} failed: {exc}", file=sys.stderr, flush=True)
     return _evaluate(pool, obj, name, n, probes, args, out)
