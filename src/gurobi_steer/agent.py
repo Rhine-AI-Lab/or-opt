@@ -1,8 +1,12 @@
-"""Tool-calling agent loop against an OpenAI-compatible endpoint (local vLLM)."""
+"""Tool-calling agent loop against an OpenAI-compatible endpoint (local vLLM).
+
+A hosted endpoint needs its key in the environment variable LLM_API_KEY (see .env.example).
+"""
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import time
 from dataclasses import asdict, dataclass
@@ -69,7 +73,7 @@ def _git_commit() -> str | None:
 
 
 def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
-    client = OpenAI(base_url=cfg.base_url, api_key="local", timeout=cfg.timeout, max_retries=2)
+    client = OpenAI(base_url=cfg.base_url, api_key=os.environ.get("LLM_API_KEY", "local"), timeout=cfg.timeout, max_retries=2)
     system, user, prompt_hashes = render_prompts(ep)
     tools = ep.tool_schemas()
     messages: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": user}]

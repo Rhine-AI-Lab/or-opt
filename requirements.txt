@@ -3,3 +3,5 @@ numpy
 scipy
 gdown
 openai
+matplotlib
+smac

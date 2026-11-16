@@ -57,6 +57,7 @@ def main() -> None:
     parser.add_argument("--no-thinking", action="store_true")
     parser.add_argument("--max-tokens", type=int, default=8192, help="per LLM response, including thinking")
     parser.add_argument("--base-url", default="http://127.0.0.1:8000/v1", help="OpenAI-compatible LLM endpoint")
+    parser.add_argument("--model", default=LLMConfig.model, help="model name at the endpoint")
     parser.add_argument("--gurobi", default="11.0.1")
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--cores", type=int, nargs="*", default=None, help="explicit solver cores (overrides slots)")
@@ -77,7 +78,7 @@ def main() -> None:
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     if args.objective in ("ttb", "quality") and reference is None:
         parser.error(f"--objective {args.objective} needs --reference")
-    llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens, base_url=args.base_url)
+    llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens, base_url=args.base_url, model=args.model)
 
     def episode(model: Path) -> dict:
         name = model.name.split(".")[0]

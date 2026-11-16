@@ -1,5 +1,8 @@
 # or-opt: LLM-guided Gurobi steering
 
+**New to the project? Start with [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md)**: setup, data, keys and
+licenses, the shared server, and how to run experiments. Results: [results/SUMMARY.md](results/SUMMARY.md).
+
 Can an LLM agent, given a natural-language problem description, a correct
 reference Gurobi model, and the Gurobi documentation, find instance-specific
 solver interventions that reduce time-to-solution without changing the
@@ -19,7 +22,9 @@ src/gurobi_steer/       worker (one solve), runner (parallel pinned solves), PDI
 prompts/                versioned agent prompts (hashes logged per episode)
 scripts/                run_config.py (fixed config), run_agent.py (agent),
                         compare.py (GRIMIP metrics), experiment chains (*.sh)
-tests/                  unit tests (python -m unittest discover -s tests)
+tests/                  unit tests (PYTHONPATH=src .venv/bin/python -m unittest discover -s tests)
+benchmarks/             instance lists and reference values (MIPLIB 2017 optima)
+results/                write-ups (SUMMARY.md, README.md) and figures
 docker/                 solver image (unused for parallel runs, see below)
 models/                 local LLM weights (git-ignored; Qwen3.8-27B)
 data/                   instances (git-ignored; ML4CO in data/raw/ml4co)
@@ -35,7 +40,7 @@ The OS Python is 3.14 without `ensurepip`, so the project uses `uv` venvs:
 ~/.local/bin/uv pip install --python .venv/bin/python -r requirements.txt
 ~/.local/bin/uv venv --python 3.11 .venv-grb11      # solver workers for the GRIMIP comparison
 ~/.local/bin/uv pip install --python .venv-grb11/bin/python gurobipy==11.0.1 numpy scipy
-GPU=1 scripts/serve_qwen.sh                         # Qwen3.8-27B on 127.0.0.1:8000
+VLLM_BIN=~/micromamba/envs/vllm/bin GPU=1 scripts/serve_qwen.sh                         # Qwen3.8-27B on 127.0.0.1:8000
 ```
 
 **Parallel solves run as host processes, not Docker containers.** The
