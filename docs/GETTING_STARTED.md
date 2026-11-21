@@ -226,6 +226,28 @@ $PY scripts/compare.py --default runs/hard_default --reference $R --seeds 1 2 3 
 Try anything new on 2–3 instances with `--time-limit 5` and a few `--cores`
 first.
 
+### Multi-seed probes and the held-out seed check
+
+Tuning on one seed overfits that seed (MIPLIB easy: the runtime gain on seed 0
+disappears on seeds 1–4). `run_agent.py`, `run_search.py` and `run_smac.py`
+take the same three options:
+
+- `--probe-seeds 5 6 7`: every probe solves the configuration on each seed, in
+  parallel, and is scored by the aggregate. A probe counts only if every seed
+  solved. The agent sees the mean and the score on each seed ("seed 1..3").
+- `--aggregate mean|gmean`: `gmean` is the shifted geometric mean (shift 10),
+  the usual choice for solve times.
+- `--holdout-seeds 8`: the chosen configuration and the defaults are solved on
+  the holdout seeds. The configuration is evaluated only if its aggregate is
+  strictly better, otherwise the defaults are (`holdout/holdout.json` records
+  the decision). The same rule applies to every method.
+
+Keep probe and holdout seeds out of the evaluation seeds (`--eval-seeds 1 2 3 4`).
+The scripts refuse a holdout seed that is also a probe or evaluation seed. A
+probe on 3 seeds costs 3 solves, so `--max-probes` stays a number of
+configurations. Matched baselines need the same `--probe-seeds`. Without these
+options, files, scores and prompts are those of the original protocol.
+
 ### Methodology rules we follow
 
 - **Report out-of-sample seeds.** Probes run on Gurobi seed 0, so seed 0 results
