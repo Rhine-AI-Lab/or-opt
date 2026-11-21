@@ -18,9 +18,10 @@ from pathlib import Path
 import gurobipy as gp
 
 from .events import EventLog
-from .metrics import _tol, score
+from .metrics import _tol
 from .model_tools import ModelInspector
 from .params import GRIMIP_POOL, describe_pool, validate_params
+from .probing import aggregate, probe_specs, run_specs, scores_of
 from .runner import SolverPool
 
 
@@ -37,7 +38,12 @@ class Budget:
     max_turns: int = 40
     max_probes: int = 0  # 0 = single-shot
     probe_time: float = 300.0
-    probe_seed: int = 0
+    probe_seeds: tuple[int, ...] = (0,)  # every probe solves the configuration on each of these seeds
+    aggregate: str = "mean"  # how per-seed probe scores combine (probing.AGGREGATES)
+
+    @property
+    def multi_seed(self) -> bool:
+        return len(self.probe_seeds) > 1
 
 
 @dataclass
@@ -87,10 +93,18 @@ class Episode:
         if self.show_description and self.instance.description:
             tools.insert(0, tool("read_description", "Natural-language description of the problem."))
         if self.iterative:
-            tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
-                              f"(1 thread) and report the {OBJECTIVE_LABELS[self.objective]}, gap, bounds and a log excerpt. "
-                              f"Uses one of {self.budget.max_probes} probes."))
-            tools.append(tool("history", f"Table of all probes so far: configuration and {SHORT[self.objective]}."))
+            if self.budget.multi_seed:
+                n, how = len(self.budget.probe_seeds), AGGREGATE_LABELS[self.budget.aggregate]
+                tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
+                                  f"(1 thread) on each of {n} solver seeds and report the {how} {OBJECTIVE_LABELS[self.objective]} "
+                                  f"over the seeds, the score on each seed, and the gap, bounds and a log excerpt of the first seed. "
+                                  f"Uses one of {self.budget.max_probes} probes."))
+                tools.append(tool("history", f"Table of all probes so far: configuration and {how} {SHORT[self.objective]} over the {n} seeds."))
+            else:
+                tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
+                                  f"(1 thread) and report the {OBJECTIVE_LABELS[self.objective]}, gap, bounds and a log excerpt. "
+                                  f"Uses one of {self.budget.max_probes} probes."))
+                tools.append(tool("history", f"Table of all probes so far: configuration and {SHORT[self.objective]}."))
             tools.append(tool("submit", "Submit the final configuration and end the episode. Give probe_id to submit a probed configuration, otherwise the pending configuration is submitted.",
                               {"probe_id": {"type": "integer", "minimum": 0}, "rationale": {"type": "string"}}, ["rationale"]))
         else:
@@ -140,24 +154,42 @@ class Episode:
         if len(self.probes) >= self.budget.max_probes:
             return "ERROR: probe budget exhausted; call submit."
         k = len(self.probes)
-        stem = self.out_dir / "probes" / f"probe_{k:02d}"
-        spec = dict(model=str(self.instance.model_path), time_limit=self.budget.probe_time, threads=1,
-                    seed=self.budget.probe_seed, params=self.pending, result_file=f"{stem}.json", log_file=f"{stem}.log")
+        extra = {}
         if self.objective == "ttb":  # the score is fixed once the target is reached
             target, sense = self.reference["target"], self.reference["sense"]
-            spec["best_obj_stop"] = target + sense * _tol(target)
-        try:
-            result = self.pool.run(spec)
-        except RuntimeError as exc:  # crashed or killed solve: report it, it does not count as a probe
-            self.log.write("probe_failed", params=self.pending, error=str(exc)[-500:])
+            extra["best_obj_stop"] = target + sense * _tol(target)
+        specs = probe_specs(self.instance.model_path, self.pending, self.out_dir / "probes" / f"probe_{k:02d}",
+                            list(self.budget.probe_seeds), self.budget.probe_time, **extra)
+        results = run_specs(self.pool, specs)
+        per_seed = scores_of(results, self.objective, self.reference)
+        if per_seed is None:  # crashed or killed solve: report it, it does not count as a probe
+            errors = [str(r)[-500:] for r in results if isinstance(r, Exception)]
+            self.log.write("probe_failed", params=self.pending, error=errors[0] if len(errors) == 1 else errors)
             return ("ERROR: the solve with this configuration failed (crashed, out of memory or killed by the "
                     "wall-clock limit); it was not counted as a probe. Try a different configuration.")
-        value = score(result, self.objective, self.reference)
-        self.probes.append({"probe_id": k, "params": dict(self.pending), "score": value, "pdi": result["pdi"]})
-        self.log.write("probe", probe_id=k, params=self.pending, objective=self.objective, score=value, pdi=result["pdi"],
-                       result_file=spec["result_file"])
-        return probe_report(k, self.pending, result, Path(spec["log_file"]), self.budget.max_probes - len(self.probes),
-                            self.objective, value)
+        value = aggregate(per_seed, self.budget.aggregate)
+        pdi = aggregate([r["pdi"] for r in results], self.budget.aggregate)
+        entry = {"probe_id": k, "params": dict(self.pending), "score": value, "pdi": pdi}
+        event = dict(probe_id=k, params=self.pending, objective=self.objective, score=value, pdi=pdi)
+        if self.budget.multi_seed:
+            seeds = list(self.budget.probe_seeds)
+            entry["seed_scores"] = dict(zip(map(str, seeds), per_seed))
+            event.update(seed_scores=entry["seed_scores"], result_files=[s["result_file"] for s in specs])
+        else:
+            event["result_file"] = specs[0]["result_file"]
+        self.probes.append(entry)
+        self.log.write("probe", **event)
+        report = probe_report(k, self.pending, results[0], Path(specs[0]["log_file"]),
+                              self.budget.max_probes - len(self.probes), self.objective, value if not self.budget.multi_seed else per_seed[0])
+        if not self.budget.multi_seed:
+            return report
+        lines = report.split("\n")
+        limit = self.budget.probe_time
+        summary = [f"{AGGREGATE_LABELS[self.budget.aggregate].upper()} OVER {len(per_seed)} SEEDS: {SHORT[self.objective]} "
+                   f"{fmt_score(self.objective, value, limit)} (lower is better)",
+                   "per seed: " + ", ".join(f"seed {i + 1}: {fmt_score(self.objective, v, limit)}" for i, v in enumerate(per_seed)),
+                   "details below are for seed 1:"]
+        return "\n".join(lines[:1] + summary + lines[1:])
 
     def tool_history(self) -> str:
         if not self.probes:
@@ -194,6 +226,7 @@ OBJECTIVE_LABELS = {
     "ttb": "time to reach the target objective value (lower is better)",
     "quality": "final solution quality: primal gap of the best solution to the target value (lower is better)",
 }
+AGGREGATE_LABELS = {"mean": "mean", "gmean": "shifted geometric mean"}
 SHORT = {"pdi": "PDI", "runtime": "solve time", "ttb": "time to target", "quality": "final primal gap"}
 
 

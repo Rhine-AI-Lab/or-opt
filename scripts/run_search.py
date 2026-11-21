@@ -17,6 +17,11 @@ Methods:
   (GRIMIP selects at most 6), each set to a uniform value in its range. The
   probes do not depend on the objective, so one probe set serves every --match.
 
+With `--probe-seeds 5 6 7` every probe solves on each seed (probe_kk__s<seed>.json) and
+its score is the `--aggregate` over them; `--holdout-seeds 8` keeps the selected
+configuration only if it beats the defaults there (OUT/<objective>/holdout/<instance>/),
+else the defaults are evaluated, exactly as for the agent (gurobi_steer/probing.py).
+
 Layout: OUT/probes/<instance>/probe_kk.{json,log}, OUT/<objective>/eval/<instance>__s<seed>.json
 (read by scripts/compare.py as a run dir: OUT/<objective>), OUT/<objective>/selection.csv.
 """
@@ -33,8 +38,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from gurobi_steer.metrics import score  # noqa: E402
 from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
+from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, scores_of  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 from run_config import expand_instances  # noqa: E402
 
@@ -68,7 +73,9 @@ def main() -> None:
     parser.add_argument("--match", action="append", required=True, help="objective=agent_run_dir (probe budget per instance)")
     parser.add_argument("--reference", default=None)
     parser.add_argument("--time-limit", type=float, default=300.0)
-    parser.add_argument("--probe-seed", type=int, default=0)
+    parser.add_argument("--probe-seeds", "--probe-seed", dest="probe_seeds", type=int, nargs="+", default=[0])
+    parser.add_argument("--aggregate", choices=AGGREGATES, default="mean")
+    parser.add_argument("--holdout-seeds", type=int, nargs="*", default=[])
     parser.add_argument("--eval-seeds", type=int, nargs="+", default=[1, 2, 3, 4])
     parser.add_argument("--search-seed", type=int, default=0, help="seed of the random configuration sampler")
     parser.add_argument("--slots-per-group", type=int, default=2)
@@ -77,6 +84,8 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
+    if errors := check_seeds(args.probe_seeds, args.holdout_seeds, args.eval_seeds):
+        parser.error("; ".join(errors))
     out = Path(args.out).resolve()
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     matches = {obj: Path(run).resolve() for obj, run in (m.split("=", 1) for m in args.match)}
@@ -95,36 +104,48 @@ def main() -> None:
             continue
         budgets[name], models[name] = per_obj, model
         for k, params in enumerate(random_sequence(name, max(per_obj.values()), args.search_seed)):
-            stem = out / "probes" / name / f"probe_{k:02d}"
-            specs.append(dict(model=str(model), time_limit=args.time_limit, threads=1, seed=args.probe_seed,
-                              params=params, result_file=f"{stem}.json", log_file=f"{stem}.log"))
-    print(f"{len(models)} instances, {len(specs)} probes on {len(pool.cores)} slots", file=sys.stderr)
+            specs += probe_specs(model, params, out / "probes" / name / f"probe_{k:02d}", args.probe_seeds, args.time_limit)
+    print(f"{len(models)} instances, {len(specs)} probe solves on {len(pool.cores)} slots", file=sys.stderr)
     results = pool.run_all(specs, label=f"{out.name}-probes")
+    # The solves of one probe are consecutive: group them as (specs, results) per probe, in probe order.
+    n_seeds = len(args.probe_seeds)
     probes: dict[str, list] = {}
-    for spec, res in zip(specs, results):
-        probes.setdefault(Path(spec["result_file"]).parent.name, []).append((spec, res))
+    for i in range(0, len(specs), n_seeds):
+        probes.setdefault(Path(specs[i]["result_file"]).parent.name, []).append((specs[i:i + n_seeds], results[i:i + n_seeds]))
 
     # 2. Selection per objective among the first n probes, then evaluation on the other seeds.
     eval_specs, selections = [], []
     for obj in matches:
         for name, plist in sorted(probes.items()):
             n = budgets[name][obj]
-            scored = [(score(res, obj, reference.get(name) if reference else None), k, spec)
-                      for k, (spec, res) in enumerate(plist[:n]) if not isinstance(res, Exception)]
+            ref = reference.get(name) if reference else None
+            scored = []
+            for k, (pspecs, pres) in enumerate(plist[:n]):
+                per_seed = scores_of(pres, obj, ref)
+                if per_seed is not None:  # a probe counts only if every seed solved
+                    scored.append((aggregate(per_seed, args.aggregate), k, pspecs))
             if not scored:
                 continue
-            best, k, spec = min(scored, key=lambda s: (s[0], s[1]))  # ties: earliest probe (defaults first)
-            selections.append(dict(objective=obj, instance=name, n_probes=n, probe_id=k, score_seed0=best,
-                                   params=json.dumps(spec["params"])))
+            best, k, pspecs = min(scored, key=lambda s: (s[0], s[1]))  # ties: earliest probe (defaults first)
+            params = pspecs[0]["params"]
+            row = dict(objective=obj, instance=name, n_probes=n, probe_id=k, score_seed0=best, params=json.dumps(params))
+            if args.holdout_seeds:
+                check = holdout_check(pool, pspecs[0]["model"], params, args.holdout_seeds, obj, ref, args.time_limit,
+                                      out / obj / "holdout" / name, args.aggregate)
+                params = check["params"]
+                row.update(holdout_kept=check["kept"], final_params=json.dumps(params))
+            selections.append(row)
             eval_dir = out / obj / "eval"
             eval_dir.mkdir(parents=True, exist_ok=True)
-            seed0 = eval_dir / f"{name}__s{args.probe_seed}.json"
-            if not seed0.exists():
-                shutil.copy(spec["result_file"], seed0)
+            if params == pspecs[0]["params"]:  # the probe solves are this configuration's results on the probe seeds
+                for spec in pspecs:
+                    dest = eval_dir / f"{name}__s{spec['seed']}.json"
+                    if not dest.exists():
+                        shutil.copy(spec["result_file"], dest)
             for seed in args.eval_seeds:
                 stem = eval_dir / f"{name}__s{seed}"
-                eval_specs.append(dict(model=spec["model"], time_limit=args.time_limit, threads=1, seed=seed,
-                                       params=spec["params"], result_file=f"{stem}.json", log_file=f"{stem}.log"))
+                eval_specs.append(dict(model=pspecs[0]["model"], time_limit=args.time_limit, threads=1, seed=seed,
+                                       params=params, result_file=f"{stem}.json", log_file=f"{stem}.log"))
     for obj in matches:
         rows = [s for s in selections if s["objective"] == obj]
         with open(out / obj / "selection.csv", "w", newline="") as handle:

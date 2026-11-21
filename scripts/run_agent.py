@@ -6,6 +6,13 @@
 Each episode writes OUT/episodes/<instance>/{events.jsonl, episode.json, probes/}.
 With --eval-seeds, every submitted configuration is then solved for 300 s on
 each seed (OUT/eval/), and OUT/summary.csv collects per-instance PDIs.
+
+Seed hygiene (see gurobi_steer/probing.py): `--probe-seeds 5 6 7` makes every probe
+solve on three seeds and report their aggregate (`--aggregate`); `--holdout-seeds 8`
+then evaluates the submitted configuration only if it beats the defaults on seed 8
+(OUT/episodes/<instance>/holdout/), else the defaults. Keep probe and holdout seeds
+disjoint from the evaluation seeds, e.g. `--eval-seeds 1 2 3 4`. The defaults
+(`--probe-seeds 0`, no holdout) reproduce the original protocol exactly.
 """
 from __future__ import annotations
 
@@ -24,7 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from gurobi_steer.agent import LLMConfig, run_episode  # noqa: E402
 from gurobi_steer.env import Budget, Episode, Instance  # noqa: E402
 from gurobi_steer.events import EventLog  # noqa: E402
-from gurobi_steer.metrics import OBJECTIVES, all_scores  # noqa: E402
+from gurobi_steer.metrics import OBJECTIVES, _tol, all_scores  # noqa: E402
+from gurobi_steer.probing import AGGREGATES, check_seeds, holdout_check  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 
 
@@ -54,6 +62,11 @@ def main() -> None:
     parser.add_argument("--max-probes", type=int, default=50)
     parser.add_argument("--concurrency", type=int, default=8, help="episodes in parallel")
     parser.add_argument("--eval-seeds", type=int, nargs="*", default=[0, 1, 2, 3, 4])
+    parser.add_argument("--probe-seeds", type=int, nargs="+", default=[0],
+                        help="each probe solves the configuration on all of these seeds (default: seed 0 only)")
+    parser.add_argument("--aggregate", choices=AGGREGATES, default="mean", help="how per-seed probe scores combine")
+    parser.add_argument("--holdout-seeds", type=int, nargs="*", default=[],
+                        help="before evaluation, keep the submitted configuration only if it beats the defaults on these seeds")
     parser.add_argument("--no-thinking", action="store_true")
     parser.add_argument("--max-tokens", type=int, default=8192, help="per LLM response, including thinking")
     parser.add_argument("--base-url", default="http://127.0.0.1:8000/v1", help="OpenAI-compatible LLM endpoint")
@@ -65,6 +78,8 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
+    if errors := check_seeds(args.probe_seeds, args.holdout_seeds, args.eval_seeds):
+        parser.error("; ".join(errors))
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
@@ -74,6 +89,8 @@ def main() -> None:
         max_turns=args.max_turns or (15 if args.mode == "single" else 120),
         max_probes=0 if args.mode == "single" else args.max_probes,
         probe_time=args.time_limit,
+        probe_seeds=tuple(args.probe_seeds),
+        aggregate=args.aggregate,
     )
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     if args.objective in ("ttb", "quality") and reference is None:
@@ -81,6 +98,21 @@ def main() -> None:
     llm = LLMConfig(thinking=not args.no_thinking, max_tokens=args.max_tokens, base_url=args.base_url, model=args.model)
 
     def episode(model: Path) -> dict:
+        summary = agent_episode(model)
+        if args.holdout_seeds:
+            summary["holdout"] = holdout(model, summary)
+        return summary
+
+    def holdout(model: Path, summary: dict) -> dict:
+        name = model.name.split(".")[0]
+        ref = reference.get(name) if reference else None
+        extra = {}
+        if args.objective == "ttb":  # as in the probes: the score is fixed once the target is reached
+            extra["best_obj_stop"] = ref["target"] + ref["sense"] * _tol(ref["target"])
+        return holdout_check(pool, str(model), summary["submitted"]["params"], args.holdout_seeds, args.objective, ref,
+                             args.time_limit, out / "episodes" / name / "holdout", args.aggregate, **extra)
+
+    def agent_episode(model: Path) -> dict:
         name = model.name.split(".")[0]
         ep_dir = out / "episodes" / name
         done = ep_dir / "episode.json"
@@ -114,7 +146,7 @@ def main() -> None:
         name = model.name.split(".")[0]
         for seed in args.eval_seeds:
             stem = out / "eval" / f"{name}__s{seed}"
-            specs.append(dict(model=str(model), time_limit=args.time_limit, threads=1, seed=seed, params=ep["submitted"]["params"],
+            specs.append(dict(model=str(model), time_limit=args.time_limit, threads=1, seed=seed, params=final_params(ep),
                               result_file=f"{stem}.json", log_file=f"{stem}.log"))
     results = pool.run_all(specs, label=f"{out.name}-eval")
     metrics = ["pdi", "pdi_recorded", "final_gap", "runtime"] + (["ttb", "quality"] if reference else [])
@@ -126,19 +158,27 @@ def main() -> None:
     with open(out / "summary.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["instance", "params", "auto_submitted", "turns", "n_probes", "llm_s", "tool_s",
-                         *[f"{m}_{s}" for m in metrics for s in [*(f"s{x}" for x in args.eval_seeds), "mean"]]])
+                         *[f"{m}_{s}" for m in metrics for s in [*(f"s{x}" for x in args.eval_seeds), "mean"]],
+                         *(["agent_params", "holdout_kept"] if args.holdout_seeds else [])])
         for model, ep in zip(models, episodes):
             if not isinstance(ep, dict):
                 continue
             name = model.name.split(".")[0]
-            row = [name, json.dumps(ep["submitted"]["params"]), ep["submitted"]["auto"], ep["turns"],
+            row = [name, json.dumps(final_params(ep)), ep["submitted"]["auto"], ep["turns"],
                    len(ep["probes"]), round(ep["totals"]["llm_s"], 1), round(ep["totals"]["tool_s"], 1)]
             for m in metrics:
                 vals = [(by_instance.get(name, {}).get(s) or {}).get(m) for s in args.eval_seeds]
                 valid = [v for v in vals if v is not None]
                 row += [*vals, statistics.fmean(valid) if valid else None]
+            if args.holdout_seeds:
+                row += [json.dumps(ep["submitted"]["params"]), ep["holdout"]["kept"]]
             writer.writerow(row)
     print(f"summary -> {out / 'summary.csv'}", file=sys.stderr)
+
+
+def final_params(ep: dict) -> dict:
+    """The configuration that is evaluated: the submitted one, unless the holdout check replaced it by the defaults."""
+    return ep["holdout"]["params"] if "holdout" in ep else ep["submitted"]["params"]
 
 
 def _safe(fn, arg):

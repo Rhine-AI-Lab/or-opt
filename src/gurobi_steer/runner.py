@@ -37,6 +37,18 @@ PYTHON_FOR_GUROBI = {
 WALL_FACTOR, WALL_GRACE_S = 2.0, 600.0  # kill a worker after 2 x time limit + 10 min (model reading included)
 
 
+CACHE_KEYS = ("seed", "params", "time_limit")
+
+
+def check_cached(cached: dict, wanted: dict, result_file: Path) -> None:
+    """A cached result is reused only for the same (configuration, seed, limit, model): file names alone are not a key."""
+    diff = [k for k in CACHE_KEYS if cached.get(k) != wanted.get(k)]
+    if Path(cached.get("model", "")).name != Path(wanted["model"]).name:
+        diff.append("model")
+    if diff:
+        raise RuntimeError(f"stale cached result {result_file}: {', '.join(diff)} differ from the requested solve")
+
+
 @dataclass
 class SolverPool:
     gurobi_version: str
@@ -52,7 +64,9 @@ class SolverPool:
         """Run one spec; returns the worker result (cached if the result file already exists)."""
         result_file = Path(spec["result_file"])
         if result_file.exists():
-            return json.loads(result_file.read_text())
+            cached = json.loads(result_file.read_text())
+            check_cached(cached.get("spec", {}), spec, result_file)
+            return cached
         result_file.parent.mkdir(parents=True, exist_ok=True)
         spec_file = result_file.with_suffix(".spec.json")
         spec_file.write_text(json.dumps(spec, indent=1))

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from openai import BadRequestError, OpenAI
 
-from .env import Episode, describe_params
+from .env import AGGREGATE_LABELS, Episode, describe_params
 
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
 
@@ -36,12 +36,25 @@ def _prompt(name: str) -> tuple[str, str]:
     return text, hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
+def probe_seed_texts(ep: Episode) -> tuple[str, str]:
+    """The two seed-dependent phrases of the iterative mode; single-seed wording is the original prompt's."""
+    if not ep.budget.multi_seed:
+        return "one fixed seed", "Each probe result comes from a single seed, so small differences in the score can be noise."
+    n, how = len(ep.budget.probe_seeds), AGGREGATE_LABELS[ep.budget.aggregate]
+    return (f"once on each of {n} fixed solver seeds",
+            f"The probe score is the {how} over the {n} seeds, and the score on each seed is shown too. "
+            f"Gurobi's performance varies from seed to seed, so prefer configurations that are good on all seeds, "
+            f"and treat small differences in the score as noise.")
+
+
 def render_prompts(ep: Episode) -> tuple[str, str, dict]:
     system, h_sys = _prompt("system.md")
     mode_file = "mode_iterative.md" if ep.iterative else "mode_single_shot.md"
     mode, h_mode = _prompt(mode_file)
     task, h_task = _prompt("task.md")
     mode = mode.replace("{{MAX_TURNS}}", str(ep.budget.max_turns)).replace("{{MAX_PROBES}}", str(ep.budget.max_probes))
+    seeds_text, noise_text = probe_seed_texts(ep)
+    mode = mode.replace("{{PROBE_SEEDS}}", seeds_text).replace("{{PROBE_NOISE}}", noise_text)
     objective_file = f"objective_{ep.objective}.md"
     objective, h_obj = _prompt(objective_file)
     objective = objective.strip()

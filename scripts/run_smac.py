@@ -24,6 +24,11 @@ reported to SMAC as crashed, with the worst possible score (quality 1, pdi =
 time limit). Rerunning resumes: probe results are cached by file name and SMAC
 replays the same sequence.
 
+With `--probe-seeds 5 6 7` every probe solves on each seed and SMAC is told the
+`--aggregate` of the per-seed scores (a crash on any seed is a crashed trial);
+`--holdout-seeds 8` applies the agent's held-out check to the selected configuration
+(gurobi_steer/probing.py).
+
 Layout: OUT/<objective>/probes/<instance>/probe_kk.{json,log}, OUT/<objective>/eval/<instance>__s<seed>.json
 (read by scripts/compare.py as a run dir: OUT/<objective>), OUT/<objective>/selection.csv.
 """
@@ -46,8 +51,8 @@ from smac.runhistory.enumerations import StatusType
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from gurobi_steer.metrics import score  # noqa: E402
 from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
+from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, run_specs, scores_of  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 from run_config import expand_instances  # noqa: E402
 from run_search import agent_budget  # noqa: E402
@@ -88,17 +93,25 @@ def to_params(config) -> dict:
 def search(pool, obj, name, model, n, args, out, reference, log_lock):
     probe_dir = out / obj / "probes" / name
     probe_dir.mkdir(parents=True, exist_ok=True)
-    if args.default_probes:  # the default probe on seed 0 is the same solve for every method
-        src = Path(args.default_probes) / name / "probe_00.json"
-        if src.exists() and not (probe_dir / "probe_00.json").exists():
-            spec = json.loads(src.with_suffix(".spec.json").read_text())
-            if spec["params"] == {} and spec["seed"] == args.probe_seed and spec["time_limit"] == args.time_limit:
-                shutil.copy(src, probe_dir / "probe_00.json")
+    ref = reference.get(name) if reference else None
+
+    def specs_for(k, params):
+        return probe_specs(model, params, probe_dir / f"probe_{k:02d}", args.probe_seeds, args.time_limit)
+
+    if args.default_probes:  # the default probe on the probe seeds is the same solve for every method
+        for spec in specs_for(0, {}):
+            dest = Path(spec["result_file"])
+            src = Path(args.default_probes) / name / dest.name
+            if src.exists() and not dest.exists():
+                other = json.loads(src.with_suffix(".spec.json").read_text())
+                if other["params"] == {} and other["seed"] == spec["seed"] and other["time_limit"] == args.time_limit:
+                    shutil.copy(src, dest)
     if n == 1:  # budget of one probe: the defaults (SMAC needs at least two trials)
-        stem = probe_dir / "probe_00"
-        spec = dict(model=str(model), time_limit=args.time_limit, threads=1, seed=args.probe_seed,
-                    params={}, result_file=f"{stem}.json", log_file=f"{stem}.log")
-        return _evaluate(pool, obj, name, n, [(score(pool.run(spec), obj, reference.get(name) if reference else None), 0, spec)], args, out)
+        pspecs = specs_for(0, {})
+        per_seed = scores_of(run_specs(pool, pspecs), obj, ref)
+        if per_seed is None:
+            raise RuntimeError(f"{obj}/{name}: the default probe failed")
+        return _evaluate(pool, obj, name, n, [(aggregate(per_seed, args.aggregate), 0, pspecs)], args, out, ref)
     worst = {"quality": 1.0, "pdi": args.time_limit}[obj]  # SMAC's model cannot fit an infinite cost
     scenario = Scenario(config_space(args.search_seed), deterministic=True, n_trials=n, seed=args.search_seed,
                         crash_cost=worst, output_directory=out / obj / "smac" / name, name=name)
@@ -108,48 +121,47 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
     initial.select_configurations = lambda: [default] + [c for c in select() if c != default]
     smac = HyperparameterOptimizationFacade(scenario, target_function=lambda config, seed=0: 0.0,
                                             initial_design=initial, overwrite=True, logging_level=40)
-    ref = reference.get(name) if reference else None
     probes = []
     for k in range(n):
         info = smac.ask()
         params = to_params(info.config)
         if k == 0 and params:
             raise RuntimeError(f"{obj}/{name}: SMAC's first configuration is not the default: {params}")
-        stem = probe_dir / f"probe_{k:02d}"
-        spec = dict(model=str(model), time_limit=args.time_limit, threads=1, seed=args.probe_seed,
-                    params=params, result_file=f"{stem}.json", log_file=f"{stem}.log")
-        try:
-            res = pool.run(spec)
-            value = score(res, obj, ref)
-            smac.tell(info, TrialValue(cost=value))
-            probes.append((value, k, spec))
-        except Exception as exc:  # crashed / out of memory / killed: counts as a probe
+        pspecs = specs_for(k, params)
+        results = run_specs(pool, pspecs)
+        per_seed = scores_of(results, obj, ref)
+        if per_seed is None:  # crashed / out of memory / killed on some seed: counts as a probe
             smac.tell(info, TrialValue(cost=worst, status=StatusType.CRASHED))
             with log_lock:
-                print(f"{obj}/{name} probe {k} failed: {exc}", file=sys.stderr, flush=True)
-    return _evaluate(pool, obj, name, n, probes, args, out)
+                errors = "; ".join(str(r)[-300:] for r in results if isinstance(r, Exception))
+                print(f"{obj}/{name} probe {k} failed: {errors}", file=sys.stderr, flush=True)
+            continue
+        value = aggregate(per_seed, args.aggregate)
+        smac.tell(info, TrialValue(cost=value))
+        probes.append((value, k, pspecs))
+    return _evaluate(pool, obj, name, n, probes, args, out, ref)
 
 
-def _evaluate(pool, obj, name, n, probes, args, out):
-    best, k, spec = min(probes, key=lambda p: (p[0], p[1]))
+def _evaluate(pool, obj, name, n, probes, args, out, ref):
+    best, k, pspecs = min(probes, key=lambda p: (p[0], p[1]))
+    params = pspecs[0]["params"]
+    row = dict(objective=obj, instance=name, n_probes=n, probe_id=k, score_seed0=best, params=json.dumps(params))
+    if args.holdout_seeds:
+        check = holdout_check(pool, pspecs[0]["model"], params, args.holdout_seeds, obj, ref, args.time_limit,
+                              out / obj / "holdout" / name, args.aggregate)
+        params = check["params"]
+        row.update(holdout_kept=check["kept"], final_params=json.dumps(params))
     eval_dir = out / obj / "eval"
     eval_dir.mkdir(parents=True, exist_ok=True)
-    seed0 = eval_dir / f"{name}__s{args.probe_seed}.json"
-    if not seed0.exists():
-        shutil.copy(spec["result_file"], seed0)
-    specs = [dict(spec, seed=seed, result_file=str(eval_dir / f"{name}__s{seed}.json"),
+    if params == pspecs[0]["params"]:  # the probe solves are this configuration's results on the probe seeds
+        for spec in pspecs:
+            dest = eval_dir / f"{name}__s{spec['seed']}.json"
+            if not dest.exists():
+                shutil.copy(spec["result_file"], dest)
+    specs = [dict(pspecs[0], seed=seed, params=params, result_file=str(eval_dir / f"{name}__s{seed}.json"),
                   log_file=str(eval_dir / f"{name}__s{seed}.log")) for seed in args.eval_seeds]
-    with ThreadPoolExecutor(max_workers=len(specs)) as ex:
-        failed = sum(isinstance(r, Exception) for r in ex.map(lambda s: _safe(pool.run, s), specs))
-    return dict(objective=obj, instance=name, n_probes=n, probe_id=k, score_seed0=best,
-                params=json.dumps(spec["params"]), eval_failed=failed)
-
-
-def _safe(fn, arg):
-    try:
-        return fn(arg)
-    except Exception as exc:
-        return exc
+    failed = sum(isinstance(r, Exception) for r in run_specs(pool, specs))
+    return dict(row, eval_failed=failed)
 
 
 def main() -> None:
@@ -159,7 +171,9 @@ def main() -> None:
     parser.add_argument("--reference", default=None)
     parser.add_argument("--default-probes", default=None, help="probes dir of a run whose probe_00 is the default on the probe seed")
     parser.add_argument("--time-limit", type=float, default=300.0)
-    parser.add_argument("--probe-seed", type=int, default=0)
+    parser.add_argument("--probe-seeds", "--probe-seed", dest="probe_seeds", type=int, nargs="+", default=[0])
+    parser.add_argument("--aggregate", choices=AGGREGATES, default="mean")
+    parser.add_argument("--holdout-seeds", type=int, nargs="*", default=[])
     parser.add_argument("--eval-seeds", type=int, nargs="+", default=[1, 2, 3, 4])
     parser.add_argument("--search-seed", type=int, default=0, help="SMAC's seed")
     parser.add_argument("--slots-per-group", type=int, default=2)
@@ -168,6 +182,8 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     logging.getLogger("smac").setLevel(logging.ERROR)
+    if errors := check_seeds(args.probe_seeds, args.holdout_seeds, args.eval_seeds):
+        parser.error("; ".join(errors))
 
     out = Path(args.out).resolve()
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
