@@ -48,6 +48,23 @@ def probe_specs(model: str, params: dict, stem: Path, seeds: list[int], time_lim
             for seed, f in zip(seeds, seed_files(stem, seeds))]
 
 
+def set_aside_stale(spec: dict) -> Path | None:
+    """Move a cached result that belongs to a different solve out of the way (for searches that do not replay exactly)."""
+    from .runner import check_cached
+    f = Path(spec["result_file"])
+    if not f.exists():
+        return None
+    try:
+        check_cached(json.loads(f.read_text()).get("spec", {}), spec, f)
+        return None
+    except RuntimeError:
+        k = 0
+        while (dest := f.with_name(f"{f.stem}.stale{k}.json")).exists():
+            k += 1
+        f.rename(dest)
+        return dest
+
+
 def run_specs(pool, specs: list[dict]) -> list:
     """Run specs in parallel on the pool; a failed solve is returned as its exception."""
     def one(spec):

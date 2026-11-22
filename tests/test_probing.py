@@ -128,6 +128,17 @@ def test_cache_rejects_a_different_solve(tmp_path):
             check_cached(spec, dict(spec, **change), tmp_path)
 
 
+def test_set_aside_stale(tmp_path):
+    from gurobi_steer.probing import set_aside_stale
+    spec = probe_specs("m.mps", {"Cuts": 3}, tmp_path / "probe_01", [5, 6], 100.0)[0]
+    assert set_aside_stale(spec) is None  # nothing cached
+    Path(spec["result_file"]).write_text(json.dumps({"spec": dict(spec, params={"Cuts": 3})}))
+    assert set_aside_stale(spec) is None  # cached result of this very solve: kept
+    Path(spec["result_file"]).write_text(json.dumps({"spec": dict(spec, params={"MIPFocus": 1})}))
+    moved = set_aside_stale(spec)
+    assert moved.name == "probe_01__s5.stale0.json" and not Path(spec["result_file"]).exists()
+
+
 def test_check_seeds():
     assert check_seeds([0], [], [0, 1, 2, 3, 4]) == []  # the original protocol
     assert check_seeds([5, 6, 7], [8], [1, 2, 3, 4]) == []

@@ -21,8 +21,10 @@ default are not passed to Gurobi, so the default configuration is `{}`.
 Searches run in parallel threads sharing the solver pool, longest budgets first;
 probes within a search are sequential. A failed probe counts as a probe and is
 reported to SMAC as crashed, with the worst possible score (quality 1, pdi =
-time limit). Rerunning resumes: probe results are cached by file name and SMAC
-replays the same sequence.
+time limit). Rerunning resumes from cached probe results, but SMAC does not always
+propose the same sequence again (seen 2026-11-22): a cached result whose
+configuration differs from the new proposal is moved aside (probe_kk.staleN.json)
+and the probe is solved again, so no score is attributed to the wrong configuration.
 
 With `--probe-seeds 5 6 7` every probe solves on each seed and SMAC is told the
 `--aggregate` of the per-seed scores (a crash on any seed is a crashed trial);
@@ -51,8 +53,9 @@ from smac.runhistory.enumerations import StatusType
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from gurobi_steer.metrics import PAR_FACTOR  # noqa: E402
 from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
-from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, run_specs, scores_of  # noqa: E402
+from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, run_specs, scores_of, set_aside_stale  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 from run_config import expand_instances  # noqa: E402
 from run_search import agent_budget  # noqa: E402
@@ -112,7 +115,8 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
         if per_seed is None:
             raise RuntimeError(f"{obj}/{name}: the default probe failed")
         return _evaluate(pool, obj, name, n, [(aggregate(per_seed, args.aggregate), 0, pspecs)], args, out, ref)
-    worst = {"quality": 1.0, "pdi": args.time_limit}[obj]  # SMAC's model cannot fit an infinite cost
+    # SMAC's model cannot fit an infinite cost; the time objectives score PAR2 when unsolved
+    worst = {"quality": 1.0, "pdi": args.time_limit, "runtime": PAR_FACTOR * args.time_limit, "ttb": PAR_FACTOR * args.time_limit}[obj]
     scenario = Scenario(config_space(args.search_seed), deterministic=True, n_trials=n, seed=args.search_seed,
                         crash_cost=worst, output_directory=out / obj / "smac" / name, name=name)
     default = scenario.configspace.get_default_configuration()
@@ -128,6 +132,10 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
         if k == 0 and params:
             raise RuntimeError(f"{obj}/{name}: SMAC's first configuration is not the default: {params}")
         pspecs = specs_for(k, params)
+        for spec in pspecs:
+            if (moved := set_aside_stale(spec)) is not None:
+                with log_lock:
+                    print(f"{obj}/{name} probe {k}: cached result was for another configuration, moved to {moved.name}", file=sys.stderr, flush=True)
         results = run_specs(pool, pspecs)
         per_seed = scores_of(results, obj, ref)
         if per_seed is None:  # crashed / out of memory / killed on some seed: counts as a probe
@@ -202,7 +210,7 @@ def main() -> None:
                 continue
             jobs.append((obj, name, model, n))
     jobs.sort(key=lambda j: -j[3])  # longest searches first, so they don't form the tail
-    total = sum(j[3] for j in jobs) + len(jobs) * len(args.eval_seeds)
+    total = sum(j[3] for j in jobs) * len(args.probe_seeds) + len(jobs) * (len(args.eval_seeds) + 2 * len(args.holdout_seeds))
     print(f"{len(jobs)} searches, {total} solves (incl. evaluation) on {len(pool.cores)} slots", file=sys.stderr, flush=True)
 
     log_lock, done, rows = threading.Lock(), [0], []
@@ -227,6 +235,9 @@ def main() -> None:
 
     for obj in matches:
         sel = sorted((r for r in rows if r["objective"] == obj), key=lambda r: r["instance"])
+        if not sel:
+            print(f"no finished search for {obj}", file=sys.stderr)
+            continue
         with open(out / obj / "selection.csv", "w", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(sel[0]))
             writer.writeheader()
