@@ -23,4 +23,18 @@ if [ -f .env ]; then
     . ./.env
     set +a
 fi
+
+# The WLS license allows 2 sessions, one per machine, and a session stays active for a while after a job
+# ends. Run at most 2 jobs at once, and wait here (up to 30 min) until this machine can get a session.
+for attempt in $(seq 1 30); do
+    if .venv-grb11/bin/python -c "import gurobipy as gp; e = gp.Env(empty=True); e.setParam('OutputFlag', 0); e.start()" 2>/dev/null; then
+        break
+    fi
+    if [ "$attempt" = 30 ]; then
+        echo "no Gurobi license session after 30 minutes" >&2
+        exit 1
+    fi
+    echo "Gurobi license busy, waiting (attempt $attempt)" >&2
+    sleep 60
+done
 "$@"
