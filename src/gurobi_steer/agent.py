@@ -85,6 +85,15 @@ def _git_commit() -> str | None:
         return None
 
 
+def default_probe_note(ep: Episode) -> str:
+    """Run a probe of Gurobi's defaults and return the text that tells the agent its result."""
+    ep.pending = {}
+    report = ep.tool_probe()
+    if not ep.probes:  # the defaults failed, so nothing was counted
+        return f"\n\nA probe of Gurobi's defaults was run for you but failed, so it was not counted:\n{report}"
+    return f"\n\nProbe 0, Gurobi's defaults, was run for you and counts as one of your probes:\n{report}"
+
+
 def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
     client = OpenAI(base_url=cfg.base_url, api_key=os.environ.get("LLM_API_KEY", "local"), timeout=cfg.timeout, max_retries=2)
     system, user, prompt_hashes = render_prompts(ep)
@@ -93,6 +102,11 @@ def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
     ep.log.write("episode_start", instance=ep.instance.name, model_path=str(ep.instance.model_path),
                  budget=asdict(ep.budget), llm=asdict(cfg), prompt_hashes=prompt_hashes, git_commit=_git_commit(),
                  show_description=ep.show_description, objective=ep.objective, reference=ep.reference, system=system, user=user, tools=tools)
+    if ep.iterative:
+        # Probe 0 is always the defaults, as for random search and SMAC, so the agent has a score to beat.
+        note = default_probe_note(ep)
+        ep.log.write("default_probe", note=note)
+        messages[1]["content"] += note
 
     totals = {"llm_s": 0.0, "tool_s": 0.0, "prompt_tokens": 0, "completion_tokens": 0}
     turns = 0

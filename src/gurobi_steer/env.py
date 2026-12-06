@@ -165,6 +165,12 @@ class Episode:
         if per_seed is None:  # crashed or killed solve: report it, it does not count as a probe
             errors = [str(r)[-500:] for r in results if isinstance(r, Exception)]
             self.log.write("probe_failed", params=self.pending, error=errors[0] if len(errors) == 1 else errors)
+            # The next probe gets the same number, so it must not find this one's results or logs.
+            probe_dir = self.out_dir / "probes"
+            failed_dir = probe_dir / f"failed_{len(list(probe_dir.glob('failed_*'))):02d}"
+            failed_dir.mkdir(parents=True)
+            for f in probe_dir.glob(f"probe_{k:02d}[_.]*"):
+                f.rename(failed_dir / f.name)
             return ("ERROR: the solve with this configuration failed (crashed, out of memory or killed by the "
                     "wall-clock limit); it was not counted as a probe. Try a different configuration.")
         value = aggregate(per_seed, self.budget.aggregate)
