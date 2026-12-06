@@ -153,6 +153,11 @@ class Episode:
     def tool_probe(self) -> str:
         if len(self.probes) >= self.budget.max_probes:
             return "ERROR: probe budget exhausted; call submit."
+        for p in self.probes:
+            if p["params"] == self.pending:
+                return (f"ERROR: this configuration was already probed as probe {p['probe_id']} (score "
+                        f"{fmt_score(self.objective, p['score'], self.budget.probe_time)}); it was not probed again "
+                        "and no probe was used. Try a different configuration.")
         k = len(self.probes)
         extra = {}
         if self.objective == "ttb":  # the score is fixed once the target is reached
