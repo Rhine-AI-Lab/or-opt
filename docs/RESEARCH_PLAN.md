@@ -49,19 +49,21 @@ without it), not to form groups.
 
 - **MIPLIB 2017, hard:** "hard" and "open" problems where the defaults find a solution within 300 s but do not
   prove it optimal. "Open" problems have no known optimum, which PDI does not need. Score: PDI over 300 s.
-- **MIPLIB 2017, easy:** from `easy_selected.txt` (not the 5 pilot problems), where the defaults take 30-600 s.
-  Score: solve time with a 600 s limit, PAR2.
+  A "hard" or "open" problem that the defaults solve to optimality in 30-300 s moves to the easy track; one
+  solved in under 30 s is left out.
+- **MIPLIB 2017, easy:** from `easy_selected.txt` (not the 5 pilot problems), where the defaults take 30-600 s,
+  plus the problems moved from the hard track. Score: solve time with a 600 s limit, PAR2.
 - **Distributional MIPLIB** (Huang et al., 2024; huggingface.co/datasets/weiminhu/D-MIPLIB): problems
   generated from 15 named applications, such as set covering, facility location, load balancing and course
   exam scheduling, with many similar problems per application and difficulty labels. Here the category is the
-  application. A few applications, with 3-5 problems each at a difficulty that fits our time limits. Not
-  downloaded yet.
+  application. Left out of this round (decided 2026-12-07): 50 hard + 50 easy MIPLIB problems already fill the
+  time. It can be added as an extra batch if time is left. Not downloaded.
 
 **How problems are picked.** At random within each category, among the problems that pass a calibration run
 (defaults, one seed), with at most 2 problems from the same MIPLIB group (one family of similar models).
 
 **Batches of 10, each with every category.** A hard MIPLIB batch has 3-4 problems of each variable type, so
-every finished batch adds to every category. Order: hard MIPLIB first, then Distributional MIPLIB, then easy.
+every finished batch adds to every category. Order: hard MIPLIB first, then easy.
 
 **How much a category comparison can show.** With about 10 problems per category, a difference between
 categories is a first sign, not a proof: the uncertainty only shrinks with the square root of the number of
@@ -110,14 +112,17 @@ those is its "retest choice". Comparing the two measures what the retest adds.
 ## 5. Speed
 
 - **Capping (easy problems only):** a probe stops once it runs 1.3 times longer than the best score so far. In a
-  replay on the pilot's results, this cut the probe time by about half.
+  replay on the pilot's results, this cut the probe time by about half. Hard problems are not capped: most of
+  the PDI adds up early, so only much worse probes would stop early, a capped probe hides the rest of its run
+  from the LLM, and the earlier hard run had no capping either.
 - **The screen runs in one round,** so "screen, then LLM" needs 7 rounds instead of 15.
 - **Many problems at once** keep the node busy while the LLM and SMAC probe one setting at a time.
 
 ## 6. Final test
 
 Every choice and the defaults are solved on **8 new seeds** (1-4 and 11-14), all in one job per batch, with a
-second run of the defaults to show the timing noise.
+second run of the defaults to show the timing noise. Time limits are the same as for the probes: 300 s for hard
+problems, 600 s for easy ones. Final solves are never capped.
 
 ## 7. Free checks on saved results
 
@@ -126,6 +131,8 @@ second run of the defaults to show the timing noise.
   chosen the same?
 - **Short probes for hard problems:** does the PDI over the first 60 or 120 s rank settings like the PDI over
   300 s? Every probe saves its full gap curve, so this needs no new solves.
+- **Capping hard probes:** when would each hard probe have passed the best PDI so far, and how much time would
+  stopping it there have saved? Uses the saved gap curves.
 - **Work instead of seconds:** Gurobi's deterministic `Work` count is recorded for every solve. How closely does
   it follow the solve time?
 
@@ -135,20 +142,18 @@ second run of the defaults to show the timing noise.
   only 2 machines at once, so we run 2 jobs at a time, 18 solves each.
 - **Estimated running time:** per problem, about 180 probe solves (the screen's 27 serve both screen methods),
   48 retest solves and 96 final solves. That is about 27 solve hours per hard problem (most hard solves use the
-  full 300 s) and about 9 per easy problem (with capping), so about 1,000 solve hours for 30 + 20 problems:
-  about 2 days on 2 nodes, including a margin for idle slots (estimate).
-- **LLM, two ways to run it; Codex was chosen on 2026-12-07.** Both use the same `Episode` code, so the probes, the refusal of repeated
-  settings and the output files are the same. `retest.py` and `evaluate_together.py` read both.
-  - `run_agent.py` on Jed with Qwen3.8-27B through OpenRouter, as in the pilot. The pilot cost $1.92 in total;
-    this plan should cost about $10-20 (estimate). The key's spending limit is now $25.
-  - Codex on a laptop with `qwen3.8-max` (Ilyass's setup on `main`, `scripts/jed_episode.sh` and
-    `scripts/codex_batch_laptop.sh`). Codex sends each probe through an SSH tunnel to a backend in a Jed job.
-    This costs nothing per token, but it uses a different and larger model than the pilot, needs the laptop
-    online for the whole run, and runs one 4-CPU job per problem. Jobs on different nodes run into the
-    2-machine limit of the WLS license (the setup's own notes report failed solves with about 10 jobs).
-- **The Alibaba Token Plan key** is for interactive coding tools. Its terms forbid "non-interactive batch
-  call scenarios", and `codex_batch_laptop.sh` runs Codex without a window (`codex exec`). Whether the batch
-  use is allowed is for the team and the lab to decide.
+  full 300 s) and about 9 per easy problem (with capping), so about 1,800 solve hours for 50 hard + 50 easy
+  problems: 3-4 days on 2 nodes, including a margin for idle slots (estimate). This fills Dec 9-12, so we stop
+  adding batches when time runs out.
+- **LLM: `run_agent.py` on Jed with Qwen3.8-27B through OpenRouter, as in the pilot** (chosen 2026-12-07,
+  replacing Codex chosen earlier that day). OpenRouter list price: $0.06 per million input tokens and $1.96 per
+  million output tokens. The pilot cost $1.92 in total, about $0.01 per probe at most, so 100 problems cost about
+  $25, at most about $50 (estimate). The key's spending limit is now $25.
+  - Why not Codex (Ilyass's setup on `main`, `qwen3.8-max`): in a 3-probe test it spent 4-15 min between
+    probes, against 17 s per probe for OpenRouter in the pilot, so a 15-probe hard episode takes about 2.5-3.5 h
+    instead of 1.3 h (estimate). It also needs the laptop online for the whole run.
+  - If the credit runs out, finished episodes are kept (`episode.json`); an episode that was running is started
+    again from zero when `run_agent.py` is run again. Random search, SMAC and the screen do not use the LLM.
 
 ## 9. Order
 
@@ -170,16 +175,14 @@ If time runs short, we stop adding batches; easy problems are cut first.
 
 ## 11. Open decisions
 
-1. When the LLM stops early, should random search and SMAC still get all 15 probes? With 15, all methods can run
-   at the same time, and the baselines get at least the LLM's budget.
-2. Our parameter list tells the LLM that `Cuts=2` is "moderate" and `3` is "aggressive". Gurobi's guidelines call
-   2 "Aggressive". Fix the description, at the cost of a small change from the earlier prompts?
+1. Decided 2026-12-07: random search and SMAC get all 15 probes even when the LLM stops early. All methods can
+   then run at the same time, and the baselines get at least the LLM's budget.
+2. Decided 2026-12-07: the parameter list now uses Gurobi's names for the cut levels (Gurobi 11 reference:
+   `Cuts` 1=moderate, 2=aggressive, 3=very aggressive; each cut type 1=moderate, 2=aggressive). It used to say
+   `Cuts` 1=conservative, 2=moderate, 3=aggressive. This is a small change from the earlier prompts.
 3. Ask whether we may use Jed's shared Gurobi license (versions 11.0.3 and 13.0.2), which may allow up to 8
    nodes at once instead of 2.
-4. The `cs-433` core-hour allowance was never confirmed. This plan reserves roughly 5,000-8,000 core-hours
-   (estimate: 2 full nodes for about 2 days).
-5. Decided 2026-12-07: the LLM methods run through Codex with `qwen3.8-max`. Still to do: pack the jobs onto
-   1-2 nodes (several problems per job) to stay within the license, and make the Codex backend run the defaults
-   (and the screen) itself, as `run_agent.py` does for probe 0, so that every episode starts the same way.
-6. Which Distributional MIPLIB applications, and at which difficulty? Their difficulty labels are the authors';
-   a calibration run on our setup must check that they fit 300 s (hard) or 30-600 s (easy).
+4. The `cs-433` core-hour allowance was never confirmed. This plan reserves roughly 10,000 core-hours
+   (estimate: 2 full nodes for 3-4 days).
+5. Decided 2026-12-07: the LLM methods run through OpenRouter with `run_agent.py`, not Codex (see section 8).
+6. Decided 2026-12-07: Distributional MIPLIB is left out of this round (see section 3).

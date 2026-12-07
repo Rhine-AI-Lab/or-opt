@@ -32,13 +32,13 @@ class ParamSpec:
         return value
 
 
-_LEVELS = "-1=auto, 0=off, 1=conservative, 2=aggressive"
+_LEVELS = "-1=auto, 0=off, 1=moderate, 2=aggressive"
 GRIMIP_POOL = {
     spec.name: spec
     for spec in [
         ParamSpec("MIPFocus", int, 0, 3, "MIP solution strategy (0=balance, 1=feasibility, 2=optimality, 3=bound)"),
         ParamSpec("Heuristics", float, 0.0, 1.0, "Fraction of time spent on MIP heuristics (default 0.05)"),
-        ParamSpec("Cuts", int, -1, 3, "Global cut aggressiveness (-1=auto, 0=off, 1=conservative, 2=moderate, 3=aggressive)"),
+        ParamSpec("Cuts", int, -1, 3, "Global cut aggressiveness (-1=auto, 0=off, 1=moderate, 2=aggressive, 3=very aggressive)"),
         ParamSpec("Presolve", int, -1, 2, "Presolve level (-1=auto, 0=off, 1=conservative, 2=aggressive)"),
         ParamSpec("Method", int, -1, 2, "Algorithm for LP/root relaxation (-1=auto, 0=primal simplex, 1=dual simplex, 2=barrier)"),
         ParamSpec("VarBranch", int, -1, 3, "Variable branching (-1=auto, 0=pseudo reduced-cost, 1=pseudo shadow price, 2=max infeasibility, 3=strong branching)"),
