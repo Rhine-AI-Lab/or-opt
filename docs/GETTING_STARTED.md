@@ -44,6 +44,8 @@ scripts/            run_config.py  fixed configuration (e.g. default) on many in
                     compare.py     paired comparison of methods vs default, with bootstrap CIs
                     plot_results.py  figures in results/figures/
                     *_pipeline.sh  the exact command chains of the experiments run so far
+                    orc_backend.py, orc_client.py  the agent's tools as shell commands, for Codex (section 7)
+                    jed_*.sh, codex_*_laptop.sh    Slurm jobs on Jed and the laptop side of a Codex run
 benchmarks/         instance lists and reference values (published MIPLIB optima)
 results/            write-ups and figures
 tests/              unit tests:  PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
@@ -264,7 +266,139 @@ options, files, scores and prompts are those of the original protocol.
   result (`runs/<run>/episodes/<instance>/events.jsonl`). Commit your code before
   a run you intend to report.
 
-## 7. Contributing
+## 7. Codex as the agent (`orc`), and runs on the Jed cluster
+
+### Why this setup
+
+- **The key.** The lab's Alibaba Token Plan key may only be used inside coding
+  tools such as Codex. Calling it from our own scripts (`agent.py`,
+  `run_agent.py`) breaks its terms. So with this key the LLM loop has to be
+  Codex's, not ours.
+- **Same episode, different driver.** Codex acts by running shell commands. `orc`
+  turns the episode's tools (`env.py`: summary, set, probe, submit, ...) into
+  commands. When Codex types `./orc probe`, orc sends the call over HTTP to a
+  backend, and the backend calls the same `Episode` methods that `run_agent.py`
+  uses. Prompts (`prompts/`), budget, logging and evaluation on held-out seeds
+  are the same. Only the program that decides the next tool call changes.
+- **Harness layout.** This follows the BenchTheWeights layout: the agent works
+  in its own folder and reaches the solver only through a narrow interface.
+  Containers are not built yet. Codex runs with its sandbox on and only sees
+  its work folder.
+- **Jed.** 300 s probes × 15 to 30 probes take 1.5 to 3 hours per instance.
+  Jed (SCITAS) gives each instance its own Slurm job, so instances run in
+  parallel and the shared server stays free.
+
+### The pieces
+
+```text
+scripts/orc_backend.py        serves one Episode over HTTP (POST /call, GET /status, GET /health);
+                              writes work/TASK.md (prompts + how to use orc) and work/orc, then on
+                              submit evaluates the configuration on --eval-seeds and writes summary.json
+scripts/orc_client.py         the `orc` command (standard library only); the backend copies it to work/orc
+scripts/jed_episode.sh        Slurm job for one instance: 30 s features, defaults baseline on seeds 1-4,
+                              then the backend waiting for Codex; prints a RESULT line at the end
+scripts/codex_from_laptop.sh  one instance: waits for the Jed job, opens an SSH tunnel, starts Codex
+scripts/codex_batch_laptop.sh many instances from one terminal, Codex without a window (codex exec)
+scripts/jed_screen.sh         Slurm job: 30 s default run on MIPLIB hard candidates, lists the ones
+                              worth an episode (a solution within 30 s, gap between 1% and 80%)
+```
+
+Codex runs on your laptop and Gurobi runs on Jed. Each `./orc` call goes
+through an SSH tunnel from the laptop to the job's compute node.
+
+### Codex with the Alibaba key (once, on your laptop)
+
+1. Install the Codex CLI (`npm install -g @openai/codex`).
+2. Keep this setup apart from any personal Codex config: use its own
+   `CODEX_HOME`, `~/.codex-alibaba/config.toml`:
+   ```toml
+   model_provider = "Token_Plan"
+   model = "qwen3.8-max"
+
+   [model_providers.Token_Plan]
+   name = "Token_Plan"
+   base_url = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+   env_key = "OPENAI_API_KEY"
+   wire_api = "responses"
+
+   [features]
+   apps = false
+
+   [agents]
+   enabled = false
+   ```
+3. Put the key in `~/.config/alibaba/token-plan.env` as
+   `ALIBABA_TOKEN_PLAN_KEY=...` and run `chmod 600` on it. Never put it in this
+   repository's `.env`.
+4. A launcher, `~/.codex-alibaba/codex-alibaba`, loads the key file, exports
+   `OPENAI_API_KEY` and `CODEX_HOME=~/.codex-alibaba`, and runs `codex "$@"`.
+   The scripts call it by that path.
+
+Models: the key is Personal Edition. `qwen3.8-max` works; `qwen3.6-plus` is
+refused (Team Edition only). `auto` rejects Codex's tool options, so name a
+model.
+
+### Jed (once)
+
+1. Turn on the EPFL VPN and add a `jed` host to `~/.ssh/config`.
+2. Copy the repository without `.venv*`, `runs/`, `models/` and `.env`, for
+   example `rsync -a --exclude '.venv*' --exclude runs --exclude models --exclude .env ./ jed:or-opt/`.
+3. On Jed, create the two venvs as in section 3, and put your own WLS
+   `gurobi.lic` in `~/gurobi.lic`.
+4. Jobs run on the `academic` partition and are billed to the account
+   `ee-452`.
+
+`runner.py` checks for `SLURM_JOB_ID` (or `OROPT_NO_SYSTEMD`). Inside a Slurm
+job it pins each solve with `taskset` only, because `systemd-run --user` has
+no user session there. Slurm's cgroup already caps the job's CPUs and memory.
+Outside Slurm nothing changes.
+
+### Running
+
+One instance:
+```bash
+# on Jed, from ~/or-opt
+sbatch scripts/jed_episode.sh bppc6-02 30 8765        # instance, probes, port
+# on the laptop, from the or-opt folder
+bash scripts/codex_from_laptop.sh bppc6-02
+```
+
+A batch (ports 8765, 8766, ... in the same order on both sides):
+```bash
+# on Jed
+i=0; for n in A B C; do sbatch scripts/jed_episode.sh $n 15 $((8765+i)); i=$((i+1)); done
+# on the laptop
+nohup bash scripts/codex_batch_laptop.sh A B C > runs/codex_batch.log 2>&1 &
+```
+
+Results, on Jed:
+- `grep -h RESULT runs/slurm-oropt-*.out`: defaults PDI and Codex PDI on seeds
+  1–4, plus the submitted parameters.
+- `runs/jed_defaults300_<N>/`: the defaults baseline.
+- `runs/jed30_<N>/`: the episode (`episodes/`, `eval/`, `summary.json`).
+
+The protocol is the one in section 6: 300 s solves, 1 thread, Gurobi 11.0.1,
+probe seeds 5 6 7, evaluation seeds 1–4, PDI.
+
+### Known issues
+
+- **Keep the laptop awake and online** while Codex runs, for example with
+  `systemd-inhibit --what=handle-lid-switch:sleep:idle sleep 4h &`. If the
+  tunnel drops, Codex sees "Connection refused". The backend on Jed keeps its
+  state, so reopen the tunnel and tell Codex to continue.
+  `codex_batch_laptop.sh` reconnects by itself.
+- **`/status` blocks while a probe runs.** The backend serves one request at a
+  time, so use `curl -m 5`.
+- **The WLS licence on several nodes.** Every Jed node is its own machine for
+  the licence. With about 10 jobs on different nodes, some solves failed within
+  1 s of starting. `jed_episode.sh` retries failed solves 5 times, 60 s apart,
+  and stops with `GAVE UP` instead of waiting for a backend that crashed.
+- **CPU cap.** The account runs about 7 jobs of 4 CPUs at once
+  (`QOSGrpCpuLimit`). Later jobs wait in the queue.
+- **The backend listens on `0.0.0.0`,** so other Jed users could reach its
+  port while a job runs.
+
+## 8. Contributing
 
 - Branch from `main`, open a pull request, keep commits small and described.
 - Run the unit tests before pushing (`PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`).

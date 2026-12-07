@@ -72,12 +72,17 @@ class SolverPool:
         spec_file.write_text(json.dumps(spec, indent=1))
         core = self._free.get()
         try:
-            cmd = [
-                "systemd-run", "--user", "--scope", "--quiet",
-                "-p", f"MemoryMax={self.memory}", "-p", "MemorySwapMax=0", "-p", f"AllowedCPUs={core}",
-                "taskset", "-c", str(core),
-                str(PYTHON_FOR_GUROBI[self.gurobi_version]), "-m", "gurobi_steer.worker", str(spec_file),
-            ]
+            if os.environ.get("SLURM_JOB_ID") or os.environ.get("OROPT_NO_SYSTEMD"):
+                # Inside a Slurm job there is no user systemd session ("Failed to connect to bus").
+                # Slurm's cgroup already caps the job's CPUs and memory; taskset still pins one core per solve.
+                prefix = ["taskset", "-c", str(core)]
+            else:
+                prefix = [
+                    "systemd-run", "--user", "--scope", "--quiet",
+                    "-p", f"MemoryMax={self.memory}", "-p", "MemorySwapMax=0", "-p", f"AllowedCPUs={core}",
+                    "taskset", "-c", str(core),
+                ]
+            cmd = [*prefix, str(PYTHON_FOR_GUROBI[self.gurobi_version]), "-m", "gurobi_steer.worker", str(spec_file)]
             env = {**os.environ, "PYTHONPATH": str(REPO / "src")}
             # Wall-clock backstop: a solve that ignores TimeLimit (e.g. stuck in memory reclaim) is killed.
             timeout = WALL_FACTOR * spec["time_limit"] + WALL_GRACE_S
@@ -86,6 +91,8 @@ class SolverPool:
             except subprocess.TimeoutExpired as exc:
                 raise RuntimeError(f"worker killed after {timeout:.0f}s wall clock (core {core})") from exc
             if proc.returncode != 0 or not result_file.exists():
+                # Full error to the log: summary.csv only keeps the first ~200 characters.
+                print(f"--- worker failed on core {core}, full error: ---\n{proc.stderr[-3000:]}", file=sys.stderr, flush=True)
                 raise RuntimeError(f"worker failed (core {core}): {proc.stderr[-2000:]}")
         finally:
             self._free.put(core)
