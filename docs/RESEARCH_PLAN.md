@@ -28,15 +28,44 @@ From the earlier experiments (`results/README.md`) and the pilot (`docs/PILOT_RE
 
 ## 3. Problems
 
-- **Hard:** 30 problems from `hard_candidates.txt` where the defaults find a solution within 300 s but do not
-  prove it optimal. Score: PDI over 300 s.
-- **Easy:** 20 problems from `easy_selected.txt` (not the 5 pilot problems) where the defaults take 30-600 s.
-  Score: solve time with a 600 s limit, PAR2.
-- Both are chosen at random among the problems that pass a calibration run (defaults, one seed).
-- **Batches of 10 problems, hard first.** Each finished batch has complete results, so we can stop at any time.
+The lab supervisor asked (2026-12-07) for a mixed set of problem kinds, to see which kinds of problems gain
+most from LLM tuning. There is no fixed total: problems run in batches, and each finished batch adds to the
+results.
 
-Why 30 hard: if the LLM's advantage over random search is as large as in the earlier run, and the spread
-between problems is the same, about 30 problems are needed for the 95% interval to exclude zero (estimate).
+**Kinds of problems.** Every problem gets one category, its variable type, read from MIPLIB's table of all
+1,065 problems (`benchmarks/miplib2017/collection_meta.csv`, built by `scripts/miplib_collection_table.py`):
+
+| Category | Hard: MIPLIB "hard" + "open" | Easy: `easy_selected.txt` |
+|---|---|---|
+| only yes/no variables (pure binary) | 21 + 31 | 18 |
+| yes/no plus continuous variables | 44 + 118 | 54 |
+| general integer variables | 24 + 57 | 28 |
+
+MIPLIB's constraint tags (`set_partitioning`, `knapsack`, `precedence`, ...) are kept for every problem too.
+A problem usually has several, so they are used in the analysis (gain on problems with a tag against problems
+without it), not to form groups.
+
+**Sources.**
+
+- **MIPLIB 2017, hard:** "hard" and "open" problems where the defaults find a solution within 300 s but do not
+  prove it optimal. "Open" problems have no known optimum, which PDI does not need. Score: PDI over 300 s.
+- **MIPLIB 2017, easy:** from `easy_selected.txt` (not the 5 pilot problems), where the defaults take 30-600 s.
+  Score: solve time with a 600 s limit, PAR2.
+- **Distributional MIPLIB** (Huang et al., 2024; huggingface.co/datasets/weiminhu/D-MIPLIB): problems
+  generated from 15 named applications, such as set covering, facility location, load balancing and course
+  exam scheduling, with many similar problems per application and difficulty labels. Here the category is the
+  application. A few applications, with 3-5 problems each at a difficulty that fits our time limits. Not
+  downloaded yet.
+
+**How problems are picked.** At random within each category, among the problems that pass a calibration run
+(defaults, one seed), with at most 2 problems from the same MIPLIB group (one family of similar models).
+
+**Batches of 10, each with every category.** A hard MIPLIB batch has 3-4 problems of each variable type, so
+every finished batch adds to every category. Order: hard MIPLIB first, then Distributional MIPLIB, then easy.
+
+**How much a category comparison can show.** With about 10 problems per category, a difference between
+categories is a first sign, not a proof: the uncertainty only shrinks with the square root of the number of
+problems. The pure binary category has the fewest candidates (52 hard, 18 easy before calibration).
 
 ## 4. Methods
 
@@ -108,7 +137,7 @@ second run of the defaults to show the timing noise.
   48 retest solves and 96 final solves. That is about 27 solve hours per hard problem (most hard solves use the
   full 300 s) and about 9 per easy problem (with capping), so about 1,000 solve hours for 30 + 20 problems:
   about 2 days on 2 nodes, including a margin for idle slots (estimate).
-- **LLM, two ways to run it.** Both use the same `Episode` code, so the probes, the refusal of repeated
+- **LLM, two ways to run it; Codex was chosen on 2026-12-07.** Both use the same `Episode` code, so the probes, the refusal of repeated
   settings and the output files are the same. `retest.py` and `evaluate_together.py` read both.
   - `run_agent.py` on Jed with Qwen3.8-27B through OpenRouter, as in the pilot. The pilot cost $1.92 in total;
     this plan should cost about $10-20 (estimate). The key's spending limit is now $25.
@@ -149,7 +178,8 @@ If time runs short, we stop adding batches; easy problems are cut first.
    nodes at once instead of 2.
 4. The `cs-433` core-hour allowance was never confirmed. This plan reserves roughly 5,000-8,000 core-hours
    (estimate: 2 full nodes for about 2 days).
-5. Which way runs the LLM methods: OpenRouter with the pilot's model, or Codex with `qwen3.8-max`? With Codex,
-   the methods are no longer compared with the pilot's model, and the jobs should be packed onto 1-2 nodes
-   (several problems per job) to stay within the license. The Codex backend also does not run the defaults as
-   probe 0, which `run_agent.py` does; it should, so that every method starts from the same probe.
+5. Decided 2026-12-07: the LLM methods run through Codex with `qwen3.8-max`. Still to do: pack the jobs onto
+   1-2 nodes (several problems per job) to stay within the license, and make the Codex backend run the defaults
+   (and the screen) itself, as `run_agent.py` does for probe 0, so that every episode starts the same way.
+6. Which Distributional MIPLIB applications, and at which difficulty? Their difficulty labels are the authors';
+   a calibration run on our setup must check that they fit 300 s (hard) or 30-600 s (easy).
