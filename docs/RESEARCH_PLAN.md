@@ -1,187 +1,155 @@
-# Research plan: faster and more accurate LLM parameter tuning
+# Research plan (revised after the pilot)
 
-Written 2026-12-06, while the pilot was still running. The report is due 2026-12-17, so about 10 working days are
-left. Every number below says where it comes from. "Measured" means it was computed from the pilot's saved
-results. "Estimate" means it is a guess that still needs to be checked.
+Revised 2026-12-07. Earlier versions are in the Git history. The report is due 2026-12-17. Pilot results:
+`docs/PILOT_REPORT.md`. Times and costs marked "estimate" are guesses that still need checking.
 
 ## 1. The question
 
-We tune Gurobi's parameters for each problem separately. A method tries some settings ("probes"), chooses one,
-and the chosen settings are then tested on new seeds ("final test"). We want to know two things:
+Can an LLM find better Gurobi parameters for one problem than simple or standard tuning methods, with the same
+number of test solves ("probes"), when the result is checked on new seeds? And does the LLM add anything beyond
+the settings Gurobi's own documentation recommends?
 
-- **Accuracy:** do the chosen settings really beat the defaults on new seeds, and by how much?
-- **Speed:** how much solve time and LLM time does the tuning itself cost?
+## 2. What we know now
 
-A method is better if it gets the same gain for less tuning time, or a larger gain for the same tuning time.
+From the earlier experiments (`results/README.md`) and the pilot (`docs/PILOT_REPORT.md`):
 
-## 2. What the pilot already shows (measured, seeds 5-10 only)
+1. **Probes on one seed mislead.** Settings chosen on one seed lose most of their gain on new seeds. With 3
+   seeds per probe, the probe score predicted the final score well in the pilot (median ratio 1.01). Gurobi's
+   own tuning page warns of "100X performance swings" from small changes in the search.
+2. **On easy problems, no method gave a reliable gain.** The earlier run (100 problems) found none. In the pilot,
+   one problem improved by about 80% for almost every method; the other four did not change much.
+3. **On hard problems, the LLM did clearly better than random search** in the earlier run (95 problems, 300 s,
+   one probe seed): final solution quality improved by 21.5% against 5%. This has not been checked with probes
+   on several seeds, and SMAC was never finished on it.
+4. **The LLM's probes are cheaper.** In the pilot they took 38-69% of the solve time of random search and SMAC
+   for the same number of probes.
+5. **The winning settings were often textbook settings** (`MIPFocus=2` or `3`, more cuts, barrier at the root).
+   So we must check whether the LLM adds anything beyond them.
 
-These numbers come from the probe and retest results of the `seed3` and `retest` versions on the 5 pilot
-problems (`~/claude-stuff/pilot_offline.py` on Jed). They are not the final test. The final test on seeds 1-4 is
-still to come.
+## 3. Problems
 
-1. **The seed changes the defaults' time a lot.** On `neos-4408804-prosna`, the defaults score about 585 s on
-   seeds 5-7 and about 245 s on seeds 8-10 (unsolved runs count as 1200 s). On `blp-ic98` it is 56 s against
-   39 s. So a gain measured on a few seeds can be mostly luck.
-2. **The retest often changes the choice.** In 8 of 15 retests (3 methods x 5 problems), the best probe on seeds
-   5-7 was not the best on seeds 8-10. In 6 of those 8, the defaults won the retest.
-3. **SMAC rarely finds anything with 10-15 probes.** In 7 of its 10 runs, its best probe was at most 2% better
-   than the defaults. The LLM found more than 30% on `blp-ic98` in both versions, and all methods found 73-84%
-   on `neos-4408804-prosna`, where the defaults often hit the 600 s limit. These are gains on the probe seeds,
-   so they are likely too optimistic (pilot point 2).
-4. **The LLM's probes cost less solve time.** With the same number of probes, the LLM's probes took 14.2 solve
-   hours in total, random search 22.4 and SMAC 32.0. The LLM proposes fewer settings that run to the limit.
-5. **Capping would have saved about half of the probe time.** Capping stops a probe once it has run 1.3 times
-   longer than the best score so far. Replayed on the saved results, it cuts the probe time from 68.6 to 32.4
-   solve hours (53%). Only 5 of the 366 probes would have been stopped although their true score was a new best.
-   This replay does not include how a method would react to the stopped probes, so it is an approximation.
-6. **A 60 s PDI does not rank settings like the full solve time.** The rank correlation between the PDI over the
-   first 60 s and the full runtime score was mostly between 0.3 and 0.7, and once -0.62. It was above 0.9 only
-   on `mappingmesh3x3mpeg2i`, which finishes in under 60 s anyway. On these easy problems, a short probe is not
-   a reliable stand-in for a full one.
-7. **On the very easy problem, tuning cannot pay off.** `mappingmesh3x3mpeg2i` solves in about 15 s with the
-   defaults. Tuning it costs 0.7 to 1.7 solve hours to save a few seconds per solve.
+- **Hard:** 30 problems from `hard_candidates.txt` where the defaults find a solution within 300 s but do not
+  prove it optimal. Score: PDI over 300 s.
+- **Easy:** 20 problems from `easy_selected.txt` (not the 5 pilot problems) where the defaults take 30-600 s.
+  Score: solve time with a 600 s limit, PAR2.
+- Both are chosen at random among the problems that pass a calibration run (defaults, one seed).
+- **Batches of 10 problems, hard first.** Each finished batch has complete results, so we can stop at any time.
 
-## 3. Strategies and how to test each one
+Why 30 hard: if the LLM's advantage over random search is as large as in the earlier run, and the spread
+between problems is the same, about 30 problems are needed for the 95% interval to exclude zero (estimate).
 
-Each strategy has a claim, the reason we think it might hold, and a test that can confirm or deny it. "Offline"
-means the test reuses saved results and needs no new solves.
+## 4. Methods
 
-### Making tuning faster
+Every method gets **15 probes, each on seeds 5, 6 and 7** (45 solves per problem), except the screen alone.
 
-**S1. Capping (runtime objective only).**
-- Claim: stopping probes at 1.3 x the best score so far cuts the probe time by about half and does not change
-  the final gain.
-- Reason: a stopped probe could not have become the best one, so nothing useful is lost (pilot point 5).
-- Test: offline replay is done. Next, run the main experiment with capping and compare its final gain with the
-  pilot's uncapped versions on the 5 pilot problems.
-- Denied if the capped runs choose clearly worse settings, or save much less than 40%.
+| Method | How it chooses | Probes |
+|---|---|---|
+| LLM alone | probe 0 = defaults, then the LLM chooses each next setting | 15 |
+| Screen, then LLM | the screen (below), then the LLM chooses with all its results | 9 + 6 |
+| Screen alone | the best of the screen's 9 settings; no LLM | 9 |
+| Random search | random settings of 1-6 parameters | 15 |
+| SMAC | model-based search over all 15 parameters | 15 |
 
-**S2. Adaptive seeds ("racing").**
-- Claim: run a probe on one seed first, and add the other two seeds only if the first result is close to the
-  best. This saves solves without losing accuracy.
-- Reason: most probes are clearly worse than the best already on their first seed.
-- Test: offline replay on the `seed3` and `retest` probes, which have all three seeds saved. Count the solves
-  saved and how often the chosen settings change.
-- Denied if the choice changes often, because one seed is too noisy to reject settings (pilot point 1 suggests
-  this is a real risk).
+**The screen** is the defaults plus 8 single-parameter tweaks, each one recommended for a stated situation in
+Gurobi's MIP parameter guidelines (docs.gurobi.com, "Parameter Guidelines"). In each tweak, all other parameters
+stay at their defaults. All 9 run at the same time.
 
-**S3. Fewer probes.**
-- Claim: most of the gain is found in the first few probes, so a budget of 8-10 probes is enough.
-- Reason: in 24 of the pilot's 30 runs, a probe within 5% of the best one was among the first 7. But in many
-  of those runs the best probe was the defaults themselves (probe 0), so this needs the retest or final
-  scores to be sure.
-- Test: offline. For each budget k, take the best of the first k probes and look up its retest or final score.
-- Denied if the score keeps improving up to the full budget.
+| Tweak | Gurobi's stated reason |
+|---|---|
+| `MIPFocus=1` | more interested in good feasible solutions |
+| `MIPFocus=2` | the optimal solution is found easily; focus on the proof |
+| `MIPFocus=3` | the objective bound moves very slowly |
+| `Method=2` | the root relaxation is slow |
+| `Heuristics=0.2` | find more solutions, at the cost of bound progress (the value 0.2 is our choice) |
+| `Cuts=0` | very easy models can benefit from turning cuts off |
+| `Cuts=2` | very difficult models can benefit from the "Aggressive" setting |
+| `Presolve=2` | more presolve time can give a much tighter model |
 
-**S4. Short probes for hard problems.**
-- Claim: on problems the defaults cannot solve in 600 s, the PDI over the first 120 s ranks settings like the
-  PDI over 600 s, so probes can be 5 times shorter.
-- Reason: on hard problems, early progress may be what separates good and bad settings. Pilot point 6 says
-  this does not hold for easy problems.
-- Test: offline, once the hard-problem runs exist. Each 600 s probe saves its full gap curve, so the PDI at
-  60, 120 and 300 s can be computed from the same run.
-- Denied if the rank correlation is low (below about 0.8).
+Left out because Gurobi says their defaults are usually best: `NodeMethod`, `Symmetry`, `VarBranch`.
 
-### Making tuning more accurate
+**Two choices per method from the same probes.** After the probes, each method's best setting is its "3-seed
+choice". Then its 3 best settings and the defaults are solved on seeds 8, 9 and 10 (12 solves), and the best of
+those is its "retest choice". Comparing the two measures what the retest adds.
 
-**S5. Retest before choosing.**
-- Claim: checking the top 3 settings on new seeds avoids choosing settings that were only lucky.
-- Reason: pilot point 2.
-- Test: already in the pilot. The final test compares `retest` with `seed1` and `seed3` at the same budget.
-- Denied if `retest` is not better than `seed3` in the final test.
+**What the comparisons answer:**
 
-**S6. Tell the LLM how noisy the measurements are.**
-- Claim: if the prompt says that the same settings can vary by 30% or more between seeds, the LLM will stop
-  chasing small differences and will try more different settings.
-- Reason: pilot point 1. The LLM currently sees each score as if it were exact.
-- Test: one prompt change, run on the main easy set with the same budget. Compare the final gain, and how
-  often the LLM repeats near-identical settings.
-- Denied if the final gain and the choice of settings do not change.
+- LLM alone against random search and SMAC: does the LLM search better? (repeats the earlier hard result with 3
+  seeds)
+- Screen then LLM against screen alone: does the LLM add anything beyond Gurobi's recommended settings?
+- Retest choice against 3-seed choice: does the retest help?
 
-**S7. The LLM picks the parameters, a search method picks the values.**
-- Claim: the LLM's main value is knowing which 3-6 parameters matter for a problem. Random search or SMAC
-  then searches only those, and does better than both alone.
-- Reason: the related paper GRIMIP found that its gain came mostly from this step (see
-  `docs/related/GRIMIP.md`, critical point 2). SMAC is weak in our pilot because 15 parameters is too many for
-  10-15 probes (pilot point 3).
-- Test: new condition "LLM space + random search" (simplest version). The LLM sees the features and names up
-  to 6 parameters, then random search uses only those. Same budget as the others.
-- Denied if it does not beat plain random search in the final test.
+## 5. Speed
 
-**S8. The LLM gives SMAC its starting points.**
-- Claim: SMAC starts from the defaults and random settings. Starting from 3 LLM proposals instead gives SMAC
-  a better start.
-- Reason: pilot point 3.
-- Test: new condition "SMAC with LLM start". Lower priority than S7, because it needs changes inside SMAC's
-  setup.
+- **Capping (easy problems only):** a probe stops once it runs 1.3 times longer than the best score so far. In a
+  replay on the pilot's results, this cut the probe time by about half.
+- **The screen runs in one round,** so "screen, then LLM" needs 7 rounds instead of 15.
+- **Many problems at once** keep the node busy while the LLM and SMAC probe one setting at a time.
 
-**S9. Does the LLM read the log?**
-- Claim: the LLM uses the gap, bounds and log in each probe report, not only the score.
-- Reason: unknown. We have not read the LLM's reasoning yet.
-- Test: first, read the reasoning in the pilot's `episode.json` files (free). Only if it looks useful, run an
-  ablation where the probe report shows the score only.
-- Denied if the score-only version does as well.
+## 6. Final test
 
-## 4. Easy and hard problems
+Every choice and the defaults are solved on **8 new seeds** (1-4 and 11-14), all in one job per batch, with a
+second run of the defaults to show the timing noise.
 
-The objective depends on the problem.
+## 7. Free checks on saved results
 
-| Kind | Rule (defaults, 1 seed, 600 s) | Objective | Capping |
-|---|---|---|---|
-| Easy | solved in 30-600 s | runtime (PAR2) | yes (S1) |
-| Hard | not solved in 600 s, but a solution is found | PDI over 600 s | no |
-| Skip | solved in under 30 s, or no solution at all | none | none |
+- **Fewer probes:** would the best of the first 8-10 probes have been as good as the best of 15?
+- **Adaptive seeds:** would probing seed 5 first, and adding seeds 6 and 7 only for promising settings, have
+  chosen the same?
+- **Short probes for hard problems:** does the PDI over the first 60 or 120 s rank settings like the PDI over
+  300 s? Every probe saves its full gap curve, so this needs no new solves.
+- **Work instead of seconds:** Gurobi's deterministic `Work` count is recorded for every solve. How closely does
+  it follow the solve time?
 
-The 30 s lower bound comes from pilot point 7 and from `docs/ROADMAP.md`. Problems with no solution at all
-give every setting the same score, so they cannot be tuned with these objectives.
+## 8. Resources
 
-To choose the problems, we first run the defaults once for 600 s on the 100 easy candidates
-(`easy_selected.txt`) and the 95 hard candidates (`hard_candidates.txt`). Estimate: about 1 hour on two full
-nodes.
+- **Jed:** our account can use the `academic` partition (92 nodes of 72 cores). Our WLS Gurobi license allows
+  only 2 machines at once, so we run 2 jobs at a time, 18 solves each.
+- **Estimated running time:** per problem, about 180 probe solves (the screen's 27 serve both screen methods),
+  48 retest solves and 96 final solves. That is about 27 solve hours per hard problem (most hard solves use the
+  full 300 s) and about 9 per easy problem (with capping), so about 1,000 solve hours for 30 + 20 problems:
+  about 2 days on 2 nodes, including a margin for idle slots (estimate).
+- **LLM, two ways to run it.** Both use the same `Episode` code, so the probes, the refusal of repeated
+  settings and the output files are the same. `retest.py` and `evaluate_together.py` read both.
+  - `run_agent.py` on Jed with Qwen3.8-27B through OpenRouter, as in the pilot. The pilot cost $1.92 in total;
+    this plan should cost about $10-20 (estimate). The key's spending limit is now $25.
+  - Codex on a laptop with `qwen3.8-max` (Ilyass's setup on `main`, `scripts/jed_episode.sh` and
+    `scripts/codex_batch_laptop.sh`). Codex sends each probe through an SSH tunnel to a backend in a Jed job.
+    This costs nothing per token, but it uses a different and larger model than the pilot, needs the laptop
+    online for the whole run, and runs one 4-CPU job per problem. Jobs on different nodes run into the
+    2-machine limit of the WLS license (the setup's own notes report failed solves with about 10 jobs).
+- **The Alibaba Token Plan key** is for interactive coding tools. Its terms forbid "non-interactive batch
+  call scenarios", and `codex_batch_laptop.sh` runs Codex without a window (`codex exec`). Whether the batch
+  use is allowed is for the team and the lab to decide.
 
-## 5. Experiments and order
+## 9. Order
 
-The license allows 2 Jed jobs at a time. Every step lists its rough cost; all costs are estimates.
+| Days | Work |
+|---|---|
+| Dec 7-8 | Code: the screen, capping, 8 final seeds, batch pipeline. Calibration run. Free checks on pilot data. |
+| Dec 9-11 | Batches of hard and easy problems, side by side. Start the methods section of the report. |
+| Dec 12 | Last final tests. |
+| Dec 13-16 | Analysis and report. |
 
-| # | Experiment | Problems | Cost | Strategies |
-|---|---|---|---|---|
-| E0 | Offline checks on pilot data | 5 pilot | none | S2, S3, S9 |
-| E1 | Pilot final test (already queued) | 5 pilot | ~1 h | S5 |
-| E2 | Calibration: defaults, 600 s, 1 seed | 195 candidates | ~1 h | selection |
-| E3 | Main easy run, runtime, capping | ~15 easy | ~1-2 days | S1, S6, S7 |
-| E4 | Main hard run, PDI | ~8 hard | ~1 day | S4, S7 |
-| E5 | Final test of E3 and E4, together | all | ~0.5 day | all |
+If time runs short, we stop adding batches; easy problems are cut first.
 
-Conditions in E3 and E4: defaults, random search, SMAC, LLM, LLM with the noise note (S6), and LLM space +
-random search (S7). The version (`seed1`, `seed3` or `retest`) is the one that wins E1. Each method gets the
-same number of probe solves.
+## 10. Not in this round
 
-Timeline:
+- A second LLM run whose prompt states how much times vary between seeds (only if the main runs finish early).
+- The LLM proposing several settings per round.
+- The LLM choosing which parameters to tune and random search choosing their values.
+- The LLM giving SMAC its starting points.
 
-- Days 1-2: E0, implement capping (S1), the noise note (S6) and the LLM-space condition (S7); run E2.
-- Day 2: E1 results decide the version.
-- Days 3-6: E3 and E4 (one job each, so both fit within the license).
-- Day 7: E5.
-- Days 8-10: analysis and report. The methods section can be written during days 3-6.
+## 11. Open decisions
 
-## 6. What we report
-
-- **Final gain per problem:** each method's mean score on the final seeds against the defaults, with a 95%
-  bootstrap interval, plus a second default run to show the noise level.
-- **Wins and losses:** on how many problems each method is better or worse than the defaults.
-- **Tuning cost:** probe solve hours, retest solve hours, LLM time and LLM tokens per problem.
-- **End-to-end view:** the tuning cost compared with the time saved per solve, i.e. how many solves of the
-  same problem are needed before tuning pays off.
-
-## 7. Open decisions
-
-These belong to the team and are not settled here.
-
-1. The number of final seeds. The pilot uses 4. Pilot point 1 suggests 8 would be safer; this doubles the
-   final test's cost.
-2. Whether to keep all three versions in E3, or only the E1 winner.
-3. Whether to add Gurobi's own tuning tool as a baseline. `docs/ROADMAP.md` lists it, but it is not built.
-4. Whether S7 and S8 fit the report's story. They test the LLM as a helper to a search method, not as the
-   tuner itself.
-5. Whether 10 days is enough for both E3 and E4. If not, E3 (easy) comes first, because it builds on the pilot.
+1. When the LLM stops early, should random search and SMAC still get all 15 probes? With 15, all methods can run
+   at the same time, and the baselines get at least the LLM's budget.
+2. Our parameter list tells the LLM that `Cuts=2` is "moderate" and `3` is "aggressive". Gurobi's guidelines call
+   2 "Aggressive". Fix the description, at the cost of a small change from the earlier prompts?
+3. Ask whether we may use Jed's shared Gurobi license (versions 11.0.3 and 13.0.2), which may allow up to 8
+   nodes at once instead of 2.
+4. The `cs-433` core-hour allowance was never confirmed. This plan reserves roughly 5,000-8,000 core-hours
+   (estimate: 2 full nodes for about 2 days).
+5. Which way runs the LLM methods: OpenRouter with the pilot's model, or Codex with `qwen3.8-max`? With Codex,
+   the methods are no longer compared with the pilot's model, and the jobs should be packed onto 1-2 nodes
+   (several problems per job) to stay within the license. The Codex backend also does not run the defaults as
+   probe 0, which `run_agent.py` does; it should, so that every method starts from the same probe.

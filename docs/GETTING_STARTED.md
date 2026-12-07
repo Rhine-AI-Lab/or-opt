@@ -348,10 +348,13 @@ model.
 4. Jobs run on the `academic` partition and are billed to the account
    `ee-452`.
 
-`runner.py` checks for `SLURM_JOB_ID` (or `OROPT_NO_SYSTEMD`). Inside a Slurm
-job it pins each solve with `taskset` only, because `systemd-run --user` has
-no user session there. Slurm's cgroup already caps the job's CPUs and memory.
-Outside Slurm nothing changes.
+`runner.py` checks for `SLURM_JOB_ID`. Inside a Slurm job, `systemd-run --user`
+has no user session, so each solve runs as its own Slurm step
+(`srun --overlap ... taskset -c <core>`). The step has a memory cap of 16G, or
+the job's whole memory if the job has less, and a time limit, so Slurm itself
+ends a solve that runs too long. Outside Slurm, `OROPT_NO_SYSTEMD=1` pins each
+solve with `taskset` only, with no memory cap, on machines without a user
+systemd session.
 
 ### Running
 
