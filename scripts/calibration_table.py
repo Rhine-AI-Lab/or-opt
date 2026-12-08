@@ -1,0 +1,59 @@
+"""Sort calibration runs (defaults, one seed, 300 s) into tracks and count them per variable type.
+
+    python scripts/calibration_table.py runs/calibration_hard/summary.csv
+
+Tracks: "hard" (a solution, not proven optimal in 300 s), "easy" (proven optimal in 30-300 s),
+"too easy" (under 30 s), "no solution" and "failed". Writes OUT/hard_track.txt and OUT/easy_track.txt
+next to the summary, one model path per line, so they can be passed as --instances @FILE.
+"""
+import csv
+import sys
+from collections import Counter
+from pathlib import Path
+
+OPTIMAL = "2"
+
+
+def variable_type(row: dict) -> str:
+    if float(row["integers"]) > 0:
+        return "general integer"
+    if float(row["continuous"]) > 0:
+        return "binary + continuous"
+    return "pure binary"
+
+
+def track(run: dict) -> str:
+    if run["error"] or not run["status"]:
+        return "failed"
+    if run["status"] == OPTIMAL:
+        runtime = float(run["runtime"])
+        return "too easy" if runtime < 30 else "easy" if runtime <= 300 else "hard"
+    if not run["obj_val"]:
+        return "no solution"
+    return "hard"
+
+
+summary = Path(sys.argv[1])
+meta_file = Path(__file__).resolve().parents[1] / "benchmarks/miplib2017/collection_meta.csv"
+meta = {row["instance"]: row for row in csv.DictReader(open(meta_file))}
+runs = list(csv.DictReader(open(summary)))
+
+counts = Counter()
+lists = {"hard": [], "easy": []}
+for run in runs:
+    t = track(run)
+    counts[(t, variable_type(meta[run["instance"]]))] += 1
+    if t in lists:
+        lists[t].append(f"data/raw/miplib2017/instances/{run['instance']}.mps.gz")
+    if t == "failed":
+        print(f"failed: {run['instance']}: {run['error'][:120]}")
+
+types = ["pure binary", "binary + continuous", "general integer"]
+print(f"\n{'track':12}" + "".join(f"{t:>22}" for t in types) + f"{'total':>8}")
+for t in ["hard", "easy", "too easy", "no solution", "failed"]:
+    row = [counts[(t, v)] for v in types]
+    print(f"{t:12}" + "".join(f"{n:>22}" for n in row) + f"{sum(row):>8}")
+
+for name, paths in lists.items():
+    (summary.parent / f"{name}_track.txt").write_text("".join(p + "\n" for p in sorted(paths)))
+print(f"\nwrote {summary.parent / 'hard_track.txt'} and {summary.parent / 'easy_track.txt'}")
