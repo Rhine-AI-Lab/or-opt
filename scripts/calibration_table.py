@@ -3,15 +3,15 @@
     python scripts/calibration_table.py runs/calibration_hard/summary.csv
 
 Tracks: "hard" (a solution, not proven optimal in 300 s), "easy" (proven optimal in 30-300 s),
-"too easy" (under 30 s), "no solution" and "failed". Writes OUT/hard_track.txt and OUT/easy_track.txt
-next to the summary, one model path per line, so they can be passed as --instances @FILE.
+"too easy" (under 30 s), "no solution" and "failed" (a crash or any other Gurobi status). Writes
+hard_track.txt and easy_track.txt next to the summary, one model path per line, for --instances @FILE.
 """
 import csv
 import sys
 from collections import Counter
 from pathlib import Path
 
-OPTIMAL = "2"
+OPTIMAL, TIME_LIMIT = "2", "9"  # Gurobi status codes
 
 
 def variable_type(row: dict) -> str:
@@ -28,6 +28,8 @@ def track(run: dict) -> str:
     if run["status"] == OPTIMAL:
         runtime = float(run["runtime"])
         return "too easy" if runtime < 30 else "easy" if runtime <= 300 else "hard"
+    if run["status"] != TIME_LIMIT:
+        return "failed"  # e.g. bley_xs1: status 5 (unbounded) after 0.1 s, though it has a solution
     if not run["obj_val"]:
         return "no solution"
     return "hard"

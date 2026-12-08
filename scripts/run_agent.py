@@ -60,6 +60,8 @@ def main() -> None:
     parser.add_argument("--time-limit", type=float, default=300.0, help="probe and evaluation time limit (s)")
     parser.add_argument("--max-turns", type=int, default=None)
     parser.add_argument("--max-probes", type=int, default=50)
+    parser.add_argument("--screen", default=None,
+                        help="run_search.py --method screen output: its 9 probes are the episode's first probes")
     parser.add_argument("--concurrency", type=int, default=8, help="episodes in parallel")
     parser.add_argument("--eval-seeds", type=int, nargs="*", default=[0, 1, 2, 3, 4])
     parser.add_argument("--probe-seeds", type=int, nargs="+", default=[0],
@@ -127,7 +129,8 @@ def main() -> None:
         ep = Episode(instance=instance, budget=budget, pool=pool, out_dir=ep_dir, log=EventLog(ep_dir / "events.jsonl"),
                      objective=args.objective, reference=reference.get(name) if reference else None)
         try:
-            return run_episode(ep, llm)
+            screen_dir = Path(args.screen).resolve() / "probes" / name if args.screen else None
+            return run_episode(ep, llm, screen_dir)
         except Exception:
             ep.log.write("error", traceback=traceback.format_exc())
             raise

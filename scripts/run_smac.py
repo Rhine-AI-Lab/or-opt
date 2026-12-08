@@ -7,7 +7,7 @@
 
 One SMAC3 search (HPO facade: random forest + EI, deterministic, seed 0) per
 objective and instance, with exactly as many probes as the agent used on it
-(`--match objective=agent_run`). Probes are solves with the evaluation setting
+(`--match objective=agent_run`), or `--probes 15 --objective pdi` for a fixed budget. Probes are solves with the evaluation setting
 on seed 0; the first one is Gurobi's defaults (SMAC's initial design starts with
 the default configuration), like the agent's and random search's. The best probe
 (lowest score on seed 0, ties: earliest) is evaluated on `--eval-seeds`; its
@@ -175,14 +175,16 @@ def _evaluate(pool, obj, name, n, probes, args, out, ref):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--instances", required=True)
-    parser.add_argument("--match", action="append", required=True, help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--match", action="append", default=[], help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--probes", type=int, default=None, help="fixed probe budget per instance, instead of --match")
+    parser.add_argument("--objective", default=None, help="objective of a fixed budget")
     parser.add_argument("--reference", default=None)
     parser.add_argument("--default-probes", default=None, help="probes dir of a run whose probe_00 is the default on the probe seed")
     parser.add_argument("--time-limit", type=float, default=300.0)
     parser.add_argument("--probe-seeds", "--probe-seed", dest="probe_seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--aggregate", choices=AGGREGATES, default="mean")
     parser.add_argument("--holdout-seeds", type=int, nargs="*", default=[])
-    parser.add_argument("--eval-seeds", type=int, nargs="+", default=[1, 2, 3, 4])
+    parser.add_argument("--eval-seeds", type=int, nargs="*", default=[1, 2, 3, 4])
     parser.add_argument("--search-seed", type=int, default=0, help="SMAC's seed")
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--cores", type=int, nargs="*", default=None)
@@ -196,6 +198,12 @@ def main() -> None:
     out = Path(args.out).resolve()
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     matches = {obj: Path(run).resolve() for obj, run in (m.split("=", 1) for m in args.match)}
+    if args.probes is not None:
+        if matches or not args.objective:
+            parser.error("--probes needs --objective and no --match")
+        matches = {args.objective: None}
+    elif not matches:
+        parser.error("give --match or --probes")
     pool = SolverPool(args.gurobi, cores=args.cores or default_cores(per_group=args.slots_per_group))
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
@@ -204,7 +212,7 @@ def main() -> None:
     for model in expand_instances(args.instances):
         name = model.name.split(".")[0]
         for obj, run in matches.items():
-            n = agent_budget(run, name)
+            n = args.probes if run is None else agent_budget(run, name)
             if n is None:
                 print(f"skip {obj}/{name}: no finished agent episode", file=sys.stderr)
                 continue

@@ -1,0 +1,11 @@
+# hard batch 2, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/ns930473.mps.gz
+data/raw/miplib2017/instances/adult-max5features.mps.gz
+data/raw/miplib2017/instances/scpj4scip.mps.gz
+data/raw/miplib2017/instances/gasprod1-1.mps.gz
+data/raw/miplib2017/instances/snp-04-052-052.mps.gz
+data/raw/miplib2017/instances/t1722.mps.gz
+data/raw/miplib2017/instances/neos-848198.mps.gz
+data/raw/miplib2017/instances/icir97_potential.mps.gz
+data/raw/miplib2017/instances/scpl4.mps.gz
+data/raw/miplib2017/instances/neos-2629914-sudost.mps.gz

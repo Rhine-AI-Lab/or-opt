@@ -54,6 +54,11 @@ GRIMIP_POOL = {
     ]
 }
 
+# The screen: Gurobi's defaults, then 8 one-parameter changes that Gurobi's MIP "Parameter Guidelines"
+# recommend for a stated situation. Heuristics=0.2 is our choice of value.
+SCREEN = [{}, {"MIPFocus": 1}, {"MIPFocus": 2}, {"MIPFocus": 3}, {"Method": 2}, {"Heuristics": 0.2},
+          {"Cuts": 0}, {"Cuts": 2}, {"Presolve": 2}]
+
 HARNESS_OWNED = {
     "TimeLimit", "NodeLimit", "IterationLimit", "SolutionLimit", "WorkLimit", "BestObjStop", "BestBdStop", "Cutoff",
     "MIPGap", "MIPGapAbs", "FeasibilityTol", "IntFeasTol", "OptimalityTol", "MarkowitzTol",

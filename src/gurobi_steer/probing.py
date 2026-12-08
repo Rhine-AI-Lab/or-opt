@@ -72,6 +72,8 @@ def run_specs(pool, specs: list[dict]) -> list:
             return pool.run(spec)
         except Exception as exc:  # noqa: BLE001 - the caller decides what a failure means
             return exc
+    if not specs:
+        return []
     if len(specs) == 1:
         return [one(specs[0])]
     with ThreadPoolExecutor(max_workers=len(specs)) as ex:

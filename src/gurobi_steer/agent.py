@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import time
 from dataclasses import asdict, dataclass
@@ -15,6 +16,8 @@ from pathlib import Path
 from openai import BadRequestError, OpenAI
 
 from .env import AGGREGATE_LABELS, Episode, describe_params
+from .params import SCREEN
+from .probing import seed_files
 
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
 
@@ -94,7 +97,30 @@ def default_probe_note(ep: Episode) -> str:
     return f"\n\nProbe 0, Gurobi's defaults, was run for you and counts as one of your probes:\n{report}"
 
 
-def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
+def screen_probe_note(ep: Episode, screen_dir: Path) -> str:
+    """Probe the screen's configurations for the agent and return the text that tells it their results.
+
+    The screen's solves in screen_dir (run_search.py --method screen) are copied in first, so nothing is solved
+    twice; a configuration whose solves are missing there is solved now.
+    """
+    probe_dir = ep.out_dir / "probes"
+    probe_dir.mkdir(parents=True, exist_ok=True)
+    reports = []
+    for i, params in enumerate(SCREEN):
+        k = len(ep.probes)  # a failed probe is not counted, so later ones move up a number
+        sources = seed_files(screen_dir / f"probe_{i:02d}", list(ep.budget.probe_seeds))
+        for src, dest in zip(sources, seed_files(probe_dir / f"probe_{k:02d}", list(ep.budget.probe_seeds))):
+            if src.exists() and not dest.exists():
+                shutil.copy(src, dest)
+                shutil.copy(src.with_suffix(".log"), dest.with_suffix(".log"))
+        ep.pending = dict(params)
+        reports.append(ep.tool_probe())
+    ep.pending = {}
+    return (f"\n\nThese {len(SCREEN)} probes were run for you and count as probes: Gurobi's defaults, then {len(SCREEN) - 1} "
+            f"one-parameter changes that Gurobi's parameter guidelines recommend for common situations.\n\n" + "\n\n".join(reports))
+
+
+def run_episode(ep: Episode, cfg: LLMConfig, screen_dir: Path | None = None) -> dict:
     client = OpenAI(base_url=cfg.base_url, api_key=os.environ.get("LLM_API_KEY", "local"), timeout=cfg.timeout, max_retries=2)
     system, user, prompt_hashes = render_prompts(ep)
     tools = ep.tool_schemas()
@@ -104,8 +130,8 @@ def run_episode(ep: Episode, cfg: LLMConfig) -> dict:
                  show_description=ep.show_description, objective=ep.objective, reference=ep.reference, system=system, user=user, tools=tools)
     if ep.iterative:
         # Probe 0 is always the defaults, as for random search and SMAC, so the agent has a score to beat.
-        note = default_probe_note(ep)
-        ep.log.write("default_probe", note=note)
+        note = screen_probe_note(ep, screen_dir) if screen_dir else default_probe_note(ep)
+        ep.log.write("screen_probes" if screen_dir else "default_probe", note=note)
         messages[1]["content"] += note
 
     totals = {"llm_s": 0.0, "tool_s": 0.0, "prompt_tokens": 0, "completion_tokens": 0}

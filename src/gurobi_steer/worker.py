@@ -29,6 +29,14 @@ from .pdi import primal_dual_integral, recorded_points_integral
 SOFT_MEM_LIMIT_GB = 12.0
 
 
+
+def attr_or_none(model, name: str):
+    """A result attribute, or None when Gurobi has no value for it (seen: a solution but no MIPGap on bley_xs1)."""
+    try:
+        return getattr(model, name)
+    except (AttributeError, gp.GurobiError):
+        return None
+
 def model_fingerprint(model) -> str:
     """Hash of everything that defines the optimization problem."""
     digest = hashlib.sha256()
@@ -152,7 +160,7 @@ def solve(spec: dict) -> dict:
 
     has_solution = model.SolCount > 0
     obj_val = model.ObjVal if has_solution else None
-    obj_bound = model.ObjBound if model.Status != GRB.LOADED else None
+    obj_bound = attr_or_none(model, "ObjBound") if model.Status != GRB.LOADED else None
     if has_solution and obj_bound is not None:
         trajectory.append([model.Runtime, obj_val, obj_bound])
     horizon = spec.get("pdi_horizon", spec["time_limit"])
@@ -171,7 +179,7 @@ def solve(spec: dict) -> dict:
         "work": getattr(model, "Work", None),
         "obj_val": obj_val,
         "obj_bound": obj_bound,
-        "gap": model.MIPGap if has_solution else None,
+        "gap": attr_or_none(model, "MIPGap") if has_solution else None,
         "node_count": model.NodeCount,
         "open_nodes": state["open_nodes"],
         "iter_count": model.IterCount,
