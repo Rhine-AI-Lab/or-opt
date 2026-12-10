@@ -50,6 +50,13 @@ def probe_seed_texts(ep: Episode) -> tuple[str, str]:
             f"and treat small differences in the score as noise.")
 
 
+def model_structure(ep: Episode) -> str:
+    """The outputs of model_summary and list_groups, given up front: almost every agent called both first."""
+    return (f"The model's structure, as the `model_summary` and `list_groups` tools report it "
+            f"(you do not need to call them):\n\n```json\n{ep.call('model_summary', {})}\n```\n\n"
+            f"```json\n{ep.call('list_groups', {})}\n```\n\n")
+
+
 def render_prompts(ep: Episode) -> tuple[str, str, dict]:
     system, h_sys = _prompt("system.md")
     mode_file = "mode_iterative.md" if ep.iterative else "mode_single_shot.md"
@@ -75,7 +82,8 @@ def render_prompts(ep: Episode) -> tuple[str, str, dict]:
         description = f"Problem description:\n{ep.instance.description}\n\n"
     user = (task.replace("{{INSTANCE_NAME}}", ep.instance.name)
                 .replace("{{DESCRIPTION}}", description)
-                .replace("{{FEATURES}}", json.dumps(ep.instance.features, indent=1)))
+                .replace("{{FEATURES}}", json.dumps(ep.instance.features, indent=1))
+                .replace("{{STRUCTURE}}", model_structure(ep)))
     hashes = {"system.md": h_sys, objective_file: h_obj, mode_file: h_mode, "task.md": h_task}
     return system, user, hashes
 
@@ -120,6 +128,17 @@ def screen_probe_note(ep: Episode, screen_dir: Path) -> str:
             f"one-parameter changes that Gurobi's parameter guidelines recommend for common situations.\n\n" + "\n\n".join(reports))
 
 
+NUDGE = "Please continue by calling one of the tools. Call `submit` when you are done."
+NOTES_CHARS = 30000  # about 8k tokens: the end of a cut-off reply's reasoning, where its latest conclusions are
+
+
+def cut_off_nudge(reasoning: str) -> str:
+    notes = reasoning if len(reasoning) <= NOTES_CHARS else "[...] " + reasoning[-NOTES_CHARS:]
+    return ("Your last reply reached the length limit while you were still thinking, before you called a tool, so it "
+            "had no effect. These are your notes from that reply:\n\n<notes>\n" + notes + "\n</notes>\n\n"
+            "Continue from these notes instead of starting the analysis again, and call a tool in this reply.")
+
+
 def run_episode(ep: Episode, cfg: LLMConfig, screen_dir: Path | None = None) -> dict:
     client = OpenAI(base_url=cfg.base_url, api_key=os.environ.get("LLM_API_KEY", "local"), timeout=cfg.timeout, max_retries=2)
     system, user, prompt_hashes = render_prompts(ep)
@@ -136,6 +155,7 @@ def run_episode(ep: Episode, cfg: LLMConfig, screen_dir: Path | None = None) -> 
 
     totals = {"llm_s": 0.0, "tool_s": 0.0, "prompt_tokens": 0, "completion_tokens": 0}
     turns = 0
+    notes_at = None  # index in messages of the nudge that carries a cut-off reply's notes
     while ep.submitted is None and turns < ep.budget.max_turns:
         turns += 1
         start = time.time()
@@ -168,7 +188,14 @@ def run_episode(ep: Episode, cfg: LLMConfig, screen_dir: Path | None = None) -> 
         messages.append(assistant)
 
         if not tool_calls:
-            nudge = "Please continue by calling one of the tools. Call `submit` when you are done."
+            nudge = NUDGE
+            if response.choices[0].finish_reason == "length" and reasoning:
+                # The reply ran out of tokens while thinking. Without its notes the next reply starts the analysis
+                # again, so pass them back; only the latest notes stay in the context.
+                nudge = cut_off_nudge(reasoning)
+                if notes_at is not None:
+                    messages[notes_at]["content"] = NUDGE
+                notes_at = len(messages)
             messages.append({"role": "user", "content": nudge})
             ep.log.write("nudge", turn=turns, content=nudge)
             continue

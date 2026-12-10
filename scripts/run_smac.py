@@ -54,17 +54,12 @@ from smac.runhistory.enumerations import StatusType
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from gurobi_steer.metrics import PAR_FACTOR  # noqa: E402
-from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
+from gurobi_steer.params import GRIMIP_POOL, GUROBI_DEFAULTS  # noqa: E402
 from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, run_specs, scores_of, set_aside_stale  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 from run_config import expand_instances  # noqa: E402
 from run_search import agent_budget  # noqa: E402
 
-# Gurobi 11 defaults of the pool parameters.
-GUROBI_DEFAULTS = {"MIPFocus": 0, "Heuristics": 0.05, "Cuts": -1, "Presolve": -1, "Method": -1, "VarBranch": -1,
-                   "GomoryPasses": -1, "CoverCuts": -1, "FlowCoverCuts": -1, "MIRCuts": -1, "CliqueCuts": -1,
-                   "ZeroHalfCuts": -1, "BranchDir": 0, "Symmetry": -1, "NodeMethod": -1}
-assert set(GUROBI_DEFAULTS) == set(GRIMIP_POOL)
 
 
 def config_space(seed: int) -> ConfigurationSpace:

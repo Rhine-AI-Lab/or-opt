@@ -79,7 +79,8 @@ class Episode:
                 "parameters": {"type": "object", "properties": properties or {}, "required": list(required),
                                "additionalProperties": False}}}
 
-        pattern = {"pattern": {"type": "string", "description": "Shell-style name pattern, e.g. 'worker_used_*' or 'x_3_*'"},
+        pattern = {"pattern": {"type": "string", "description": "Name pattern: * matches any characters and ? one character; brackets match themselves. "
+                                                "E.g. 'worker_used_*', 'x_3_*' or 'x[r,*]'"},
                    "limit": {"type": "integer", "minimum": 1, "maximum": 20}}
         tools = [
             tool("model_summary", "Size, variable types, coefficient statistics and constraint classes of the model."),
@@ -93,17 +94,19 @@ class Episode:
         if self.show_description and self.instance.description:
             tools.insert(0, tool("read_description", "Natural-language description of the problem."))
         if self.iterative:
+            probe_params = {"params": {"type": "object", "description": "Parameter name -> value, from the allowed pool. "
+                                       "Replaces the pending configuration before solving."}}
             if self.budget.multi_seed:
                 n, how = len(self.budget.probe_seeds), AGGREGATE_LABELS[self.budget.aggregate]
-                tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
-                                  f"(1 thread) on each of {n} solver seeds and report the {how} {OBJECTIVE_LABELS[self.objective]} "
-                                  f"over the seeds, the score on each seed, and the gap, bounds and a log excerpt of the first seed. "
-                                  f"Uses one of {self.budget.max_probes} probes."))
+                tools.append(tool("probe", f"Solve this instance for {self.budget.probe_time:.0f} s (1 thread) on each of {n} solver "
+                                  f"seeds and report the {how} {OBJECTIVE_LABELS[self.objective]} over the seeds, the score on each "
+                                  f"seed, and the gap, bounds and a log excerpt of the first seed. {PROBE_PARAMS_TEXT} "
+                                  f"Uses one of {self.budget.max_probes} probes.", probe_params))
                 tools.append(tool("history", f"Table of all probes so far: configuration and {how} {SHORT[self.objective]} over the {n} seeds."))
             else:
-                tools.append(tool("probe", f"Solve this instance with the pending configuration for {self.budget.probe_time:.0f} s "
-                                  f"(1 thread) and report the {OBJECTIVE_LABELS[self.objective]}, gap, bounds and a log excerpt. "
-                                  f"Uses one of {self.budget.max_probes} probes."))
+                tools.append(tool("probe", f"Solve this instance for {self.budget.probe_time:.0f} s (1 thread) and report the "
+                                  f"{OBJECTIVE_LABELS[self.objective]}, gap, bounds and a log excerpt. {PROBE_PARAMS_TEXT} "
+                                  f"Uses one of {self.budget.max_probes} probes.", probe_params))
                 tools.append(tool("history", f"Table of all probes so far: configuration and {SHORT[self.objective]}."))
             tools.append(tool("submit", "Submit the final configuration and end the episode. Give probe_id to submit a probed configuration, otherwise the pending configuration is submitted.",
                               {"probe_id": {"type": "integer", "minimum": 0}, "rationale": {"type": "string"}}, ["rationale"]))
@@ -150,7 +153,9 @@ class Episode:
     def tool_show_config(self) -> str:
         return json.dumps(self.pending) if self.pending else "{} (Gurobi defaults)"
 
-    def tool_probe(self) -> str:
+    def tool_probe(self, params: dict | None = None) -> str:
+        if params is not None:  # set and probe in one call, which saves the agent one reply per probe
+            self.tool_set_params(params)
         if len(self.probes) >= self.budget.max_probes:
             return "ERROR: probe budget exhausted; call submit."
         for p in self.probes:
@@ -198,9 +203,25 @@ class Episode:
         limit = self.budget.probe_time
         summary = [f"{AGGREGATE_LABELS[self.budget.aggregate].upper()} OVER {len(per_seed)} SEEDS: {SHORT[self.objective]} "
                    f"{fmt_score(self.objective, value, limit)} (lower is better)",
-                   "per seed: " + ", ".join(f"seed {i + 1}: {fmt_score(self.objective, v, limit)}" for i, v in enumerate(per_seed)),
-                   "details below are for seed 1:"]
+                   "per seed: " + ", ".join(f"seed {i + 1}: {fmt_score(self.objective, v, limit)}" for i, v in enumerate(per_seed))]
+        summary += self.seed_comparisons(entry) + ["details below are for seed 1:"]
         return "\n".join(lines[:1] + summary + lines[1:])
+
+    def seed_comparisons(self, entry: dict) -> list[str]:
+        """Per-seed facts against the defaults and the best earlier probe, so the agent need not compare by eye."""
+        earlier = self.probes[:-1]
+        refs = [p for p in earlier if p["params"] == {}][:1]
+        if earlier:
+            best = min(earlier, key=lambda p: p["score"])
+            if best not in refs:
+                refs.append(best)
+        lines = []
+        for ref in refs:
+            label = "the defaults" if ref["params"] == {} else "the best earlier probe"
+            facts = [f"seed {i + 1}: {compare_text(self.objective, entry['seed_scores'][k], ref['seed_scores'][k], self.budget.probe_time)}"
+                     for i, k in enumerate(entry["seed_scores"])]
+            lines.append(f"compared with probe {ref['probe_id']} ({label}): " + ", ".join(facts))
+        return lines
 
     def tool_history(self) -> str:
         if not self.probes:
@@ -247,6 +268,18 @@ def fmt_score(objective: str, value: float, limit: float) -> str:
     if objective in ("ttb", "runtime"):
         return f"{value:.1f} s" if value <= limit else f"{value:.0f} (not reached; penalty)"
     return f"{value:.6f}"
+
+
+def compare_text(objective: str, new: float, ref: float, limit: float) -> str:
+    """'28.5% faster (143.1 s vs 200.3 s)': lower is better for every objective."""
+    better, worse = ("faster", "slower") if objective in ("runtime", "ttb") else ("better", "worse")
+    values = f"({fmt_score(objective, new, limit)} vs {fmt_score(objective, ref, limit)})"
+    if new == ref:
+        return f"the same {values}"
+    if ref == 0:
+        return f"{worse} {values}"
+    change = (ref - new) / abs(ref) * 100
+    return f"{abs(change):.1f}% {better if change > 0 else worse} {values}"
 
 
 def score_line(objective: str, value: float, result: dict) -> str:
@@ -301,6 +334,10 @@ def log_excerpt(text: str, node_lines: int = 4) -> list[str]:
 
 
 MAX_TOOL_CHARS = 30000  # ~8k tokens; keeps any single tool result well inside the context window
+
+
+PROBE_PARAMS_TEXT = ("Pass `params` to set the configuration and solve it in one call (it replaces the pending "
+                     "configuration); without `params`, the pending configuration is solved.")
 
 
 def _cap_output(text: str) -> str:

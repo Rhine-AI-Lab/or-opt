@@ -6,4 +6,4 @@ Instance: {{INSTANCE_NAME}}
 {{FEATURES}}
 ```
 
-Configure Gurobi for this instance.
+{{STRUCTURE}}Configure Gurobi for this instance.

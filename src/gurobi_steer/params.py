@@ -85,9 +85,23 @@ def validate_params(params: dict, pool: dict[str, ParamSpec] = GRIMIP_POOL) -> d
     return clean
 
 
+# Gurobi 11 defaults of the pool parameters.
+GUROBI_DEFAULTS = {"MIPFocus": 0, "Heuristics": 0.05, "Cuts": -1, "Presolve": -1, "Method": -1, "VarBranch": -1,
+                   "GomoryPasses": -1, "CoverCuts": -1, "FlowCoverCuts": -1, "MIRCuts": -1, "CliqueCuts": -1,
+                   "ZeroHalfCuts": -1, "BranchDir": 0, "Symmetry": -1, "NodeMethod": -1}
+assert set(GUROBI_DEFAULTS) == set(GRIMIP_POOL)
+
+
 def describe_pool(pool: dict[str, ParamSpec] = GRIMIP_POOL) -> str:
     lines = []
     for spec in pool.values():
         rng = f"integer in [{int(spec.low)}, {int(spec.high)}]" if spec.kind is int else f"float in [{spec.low}, {spec.high}]"
-        lines.append(f"- {spec.name}: {rng}. {spec.description}")
+        default = GUROBI_DEFAULTS.get(spec.name)
+        if default is None:
+            note = ""
+        elif spec.low <= default <= spec.high:
+            note = f". Gurobi default: {default}."
+        else:  # e.g. NodeMethod: automatic, which is not one of the values that can be set
+            note = f". Gurobi default: {default} (automatic choice; leave the parameter unset to keep it)."
+        lines.append(f"- {spec.name}: {rng}. {spec.description}{note}")
     return "\n".join(lines)
