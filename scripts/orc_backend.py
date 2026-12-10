@@ -8,8 +8,12 @@ rules (parameter pool, probe budget, probe seeds, logging) are unchanged.
     python scripts/orc_backend.py --instance data/.../bc1.mps.gz --features runs/debug_features30 \
         --mode iterative --max-probes 5 --time-limit 10 --cores 0 1 --out runs/orc_bc1 --eval-seeds 1 2 3 4
 
-It writes OUT/work/ (the agent's folder: TASK.md and an `orc` executable), then
-waits for commands on http://127.0.0.1:PORT. Start the agent in OUT/work and
+Before serving, the backend runs the harness probes itself, as run_agent.py does: probe 0 with
+Gurobi's defaults, or with --screen DIR the screen's 9 probes (solves copied from DIR, a
+run_search.py --method screen output). Their results go into TASK.md. It then writes
+OUT/episodes/<instance>/work/ (the agent's folder: TASK.md and an `orc` executable) and
+waits for commands on http://127.0.0.1:PORT. A finished episode is not run again; an
+unfinished one is set aside and started from zero. Start the agent in OUT/work and
 tell it to follow TASK.md. When the agent submits, or the command budget runs
 out, the backend writes OUT/episodes/<instance>/episode.json in run_agent.py's
 format, evaluates the configuration on --eval-seeds if given (OUT/eval/,
@@ -32,7 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from gurobi_steer.agent import _git_commit, render_prompts  # noqa: E402
+from gurobi_steer.agent import _git_commit, default_probe_note, render_prompts, screen_probe_note  # noqa: E402
 from gurobi_steer.env import Budget, Episode, Instance  # noqa: E402
 from gurobi_steer.events import EventLog  # noqa: E402
 from gurobi_steer.metrics import OBJECTIVES, all_scores  # noqa: E402
@@ -95,6 +99,8 @@ def main() -> None:
     parser.add_argument("--reference", default=None, help="JSON of per-instance reference values (build_reference.py)")
     parser.add_argument("--time-limit", type=float, default=300.0, help="probe and evaluation time limit (s)")
     parser.add_argument("--max-probes", type=int, default=50)
+    parser.add_argument("--screen", default=None,
+                        help="run_search.py --method screen output: its 9 probes are the episode's first probes")
     parser.add_argument("--max-calls", type=int, default=None, help="orc commands allowed (default 15 single, 120 iterative)")
     parser.add_argument("--probe-seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--aggregate", choices=AGGREGATES, default="mean")
@@ -113,14 +119,18 @@ def main() -> None:
     out = Path(args.out).resolve()
     ep_dir = out / "episodes" / name
     if (ep_dir / "episode.json").exists():
-        parser.error(f"{ep_dir / 'episode.json'} exists: this episode is finished; use another --out")
-    if (ep_dir / "events.jsonl").exists():
-        parser.error(f"{ep_dir} holds an unfinished episode; delete it or use another --out")
+        print(f"{ep_dir / 'episode.json'} exists: this episode is finished", file=sys.stderr)
+        return
+    if (ep_dir / "events.jsonl").exists():  # unfinished episode: set it aside and start again, as run_agent.py does
+        stamp = int((ep_dir / "events.jsonl").stat().st_mtime)
+        for part in ("events.jsonl", "probes", "work"):
+            if (ep_dir / part).exists():
+                (ep_dir / part).rename(ep_dir / f"{part}.aborted.{stamp}")
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     if args.objective in ("ttb", "quality") and reference is None:
         parser.error(f"--objective {args.objective} needs --reference")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps({**vars(args), "harness": "orc"}, indent=1))
+    ep_dir.mkdir(parents=True, exist_ok=True)
+    (ep_dir / "config.json").write_text(json.dumps({**vars(args), "harness": "orc"}, indent=1))
 
     budget = Budget(max_turns=args.max_calls or (15 if args.mode == "single" else 120),
                     max_probes=0 if args.mode == "single" else args.max_probes, probe_time=args.time_limit,
@@ -131,9 +141,14 @@ def main() -> None:
                  objective=args.objective, reference=reference.get(name) if reference else None)
 
     system, user, hashes = render_prompts(ep)
-    work = out / "work"
+    note = ""
+    if ep.iterative:  # the harness probes, before the agent starts
+        screen_dir = Path(args.screen).resolve() / "probes" / name if args.screen else None
+        note = screen_probe_note(ep, screen_dir) if screen_dir else default_probe_note(ep)
+        ep.log.write("screen_probes" if screen_dir else "default_probe", note=note)
+    work = ep_dir / "work"
     work.mkdir(parents=True, exist_ok=True)
-    task = task_text(ep, system, user)
+    task = task_text(ep, system, user + note)
     (work / "TASK.md").write_text(task)
     url = f"http://{args.host}:{args.port}"
     client = (HERE / "orc_client.py").read_text().replace("__ORC_BACKEND__", url)
