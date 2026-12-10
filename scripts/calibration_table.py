@@ -1,8 +1,8 @@
-"""Sort calibration runs (defaults, one seed, 300 s) into tracks and count them per variable type.
+"""Sort calibration runs (defaults, one seed, 300 s for hard or 600 s for easy) into tracks, per variable type.
 
     python scripts/calibration_table.py runs/calibration_hard/summary.csv
 
-Tracks: "hard" (a solution, not proven optimal in 300 s), "easy" (proven optimal in 30-300 s),
+Tracks: "hard" (a solution, not proven optimal in the limit), "easy" (proven optimal in 30 s to the limit),
 "too easy" (under 30 s), "no solution" and "failed" (a crash or any other Gurobi status). Writes
 hard_track.txt and easy_track.txt next to the summary, one model path per line, for --instances @FILE.
 """
@@ -27,7 +27,7 @@ def track(run: dict) -> str:
         return "failed"
     if run["status"] == OPTIMAL:
         runtime = float(run["runtime"])
-        return "too easy" if runtime < 30 else "easy" if runtime <= 300 else "hard"
+        return "too easy" if runtime < 30 else "easy"  # optimal within the run's limit (300 s hard, 600 s easy)
     if run["status"] != TIME_LIMIT:
         return "failed"  # e.g. bley_xs1: status 5 (unbounded) after 0.1 s, though it has a solution
     if not run["obj_val"]:
