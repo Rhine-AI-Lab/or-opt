@@ -243,11 +243,11 @@ the rest. It ran on EPFL's own GPUs, which are free but slower than a commercial
 
 ### 4.8 How the LLM behaved
 
-- **Early stops.** 79 of the 200 LLM runs stopped before 15 probes (smallest: 10 probes).
+- **Early stops.** 115 of the 200 LLM runs stopped before 15 probes (smallest: 9 probes).
 - **Replies cut off.** A reply may use at most 8192 tokens, reasoning included. 3.8% of the replies reached this
   limit before the LLM decided anything; such a reply is discarded and the LLM is asked again. On hard problems,
-  this is linked to stopping early: 23 of the 47 hard runs that stopped early had a cut-off reply, against 4 of
-  the 53 that used all 15 probes. The link is weaker on easy problems (2 of 32 against 2 of 68).
+  this is linked to stopping early: 25 of the 62 hard runs that stopped early had a cut-off reply, against 4 of
+  the 38 that used all 15 probes. There is no such link on easy problems (3 of 53 against 3 of 47).
 
 ## 5. Interpretation
 
@@ -316,7 +316,7 @@ gives an informative score, so SMAC's model learns from all 15. On easy problems
 
 - 50 problems per track, and 10-24 per category. Many intervals are wide.
 - One LLM (Qwen3.8-27B), one prompt, and at most 8192 tokens per reply.
-- 79 of 200 LLM runs stopped early, so the LLM had less budget than random search and SMAC.
+- 115 of 200 LLM runs stopped early, so the LLM had less budget than random search and SMAC.
 - 10 LLM runs failed because the LLM server was too busy, and were restarted later. This changes only when they
   ran, not how they were scored.
 
