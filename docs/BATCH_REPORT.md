@@ -87,6 +87,25 @@ Gurobi 11.0.1 runs with 1 thread. The parameter space has the same 15 parameters
 
 The LLM may stop before 15 probes. Random search and SMAC always get all 15 (decided 2026-12-07).
 
+**The screen** tries Gurobi's own advice. Gurobi's documentation recommends a few single parameter changes, each
+for a stated situation. The screen tests the defaults and 8 of those changes. Each change touches one parameter
+and leaves the others at their defaults:
+
+| Setting | Gurobi's stated reason |
+|---|---|
+| `MIPFocus=1` | more interested in good feasible solutions |
+| `MIPFocus=2` | the optimal solution is found easily; focus on the proof |
+| `MIPFocus=3` | the objective bound moves very slowly |
+| `Method=2` | the root relaxation is slow |
+| `Heuristics=0.2` | find more solutions, at the cost of bound progress (the value 0.2 is our choice) |
+| `Cuts=0` | very easy models can benefit from turning cuts off |
+| `Cuts=2` | very difficult models can benefit from the "Aggressive" setting |
+| `Presolve=2` | more presolve time can give a much tighter model |
+
+All 9 settings run at the same time, and the screen alone keeps the best one. It uses no feedback and knows
+nothing about the problem, so it shows how far the textbook advice gets without any search. "Screen, then LLM"
+gives these 9 results to the LLM as its first 9 probes.
+
 ### Two choices per method
 
 - **3-seed choice:** the setting with the best mean on the probe seeds 5, 6 and 7. For the LLM, it is the
