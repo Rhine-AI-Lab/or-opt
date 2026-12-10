@@ -31,7 +31,7 @@ class LLMConfig:
     max_tokens: int = 8192
     thinking: bool = True
     seed: int = 0
-    timeout: float = 900.0
+    timeout: float = 3600.0  # a shared vLLM server can queue a request for over 15 minutes
 
 
 def _prompt(name: str) -> tuple[str, str]:
