@@ -12,6 +12,7 @@ module records probes (with full worker results) and configuration changes.
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from .events import EventLog
 from .metrics import _tol
 from .model_tools import ModelInspector
 from .params import GRIMIP_POOL, describe_pool, validate_params
-from .probing import aggregate, probe_specs, run_specs, scores_of
+from .probing import aggregate, probe_specs, run_specs, scores_of, seed_files
 from .runner import SolverPool
 
 
@@ -40,6 +41,7 @@ class Budget:
     probe_time: float = 300.0
     probe_seeds: tuple[int, ...] = (0,)  # every probe solves the configuration on each of these seeds
     aggregate: str = "mean"  # how per-seed probe scores combine (probing.AGGREGATES)
+    parallel: int = 1  # > 1: the agent may probe up to this many configurations at once (probe_batch)
 
     @property
     def multi_seed(self) -> bool:
@@ -108,6 +110,14 @@ class Episode:
                                   f"{OBJECTIVE_LABELS[self.objective]}, gap, bounds and a log excerpt. {PROBE_PARAMS_TEXT} "
                                   f"Uses one of {self.budget.max_probes} probes.", probe_params))
                 tools.append(tool("history", f"Table of all probes so far: configuration and {SHORT[self.objective]}."))
+            if self.budget.parallel > 1:
+                tools.append(tool("probe_batch", f"Probe up to {self.budget.parallel} configurations at once: they are solved "
+                                  f"at the same time, so the call takes about as long as one probe. Each configuration "
+                                  f"counts as one probe, and each gets the same report as `probe`.",
+                                  {"configs": {"type": "array", "maxItems": self.budget.parallel, "minItems": 1,
+                                               "items": {"type": "object"},
+                                               "description": "Configurations: parameter name -> value, from the allowed pool."}},
+                                  ["configs"]))
             tools.append(tool("submit", "Submit the final configuration and end the episode. Give probe_id to submit a probed configuration, otherwise the pending configuration is submitted.",
                               {"probe_id": {"type": "integer", "minimum": 0}, "rationale": {"type": "string"}}, ["rationale"]))
         else:
@@ -164,12 +174,8 @@ class Episode:
                         f"{fmt_score(self.objective, p['score'], self.budget.probe_time)}); it was not probed again "
                         "and no probe was used. Try a different configuration.")
         k = len(self.probes)
-        extra = {}
-        if self.objective == "ttb":  # the score is fixed once the target is reached
-            target, sense = self.reference["target"], self.reference["sense"]
-            extra["best_obj_stop"] = target + sense * _tol(target)
         specs = probe_specs(self.instance.model_path, self.pending, self.out_dir / "probes" / f"probe_{k:02d}",
-                            list(self.budget.probe_seeds), self.budget.probe_time, **extra)
+                            list(self.budget.probe_seeds), self.budget.probe_time, **self.probe_extra())
         results = run_specs(self.pool, specs)
         per_seed = scores_of(results, self.objective, self.reference)
         if per_seed is None:  # crashed or killed solve: report it, it does not count as a probe
@@ -206,6 +212,42 @@ class Episode:
                    "per seed: " + ", ".join(f"seed {i + 1}: {fmt_score(self.objective, v, limit)}" for i, v in enumerate(per_seed))]
         summary += self.seed_comparisons(entry) + ["details below are for seed 1:"]
         return "\n".join(lines[:1] + summary + lines[1:])
+
+    def probe_extra(self) -> dict:
+        if self.objective == "ttb":  # the score is fixed once the target is reached
+            target, sense = self.reference["target"], self.reference["sense"]
+            return {"best_obj_stop": target + sense * _tol(target)}
+        return {}
+
+    def tool_probe_batch(self, configs: list) -> str:
+        """Solve the new configurations at the same time in a staging folder, then record each as a normal probe."""
+        if not isinstance(configs, list) or not configs:
+            return "ERROR: configs must be a non-empty list of configurations."
+        if len(configs) > self.budget.parallel:
+            return f"ERROR: at most {self.budget.parallel} configurations per call; nothing was probed."
+        clean = [validate_params(c, GRIMIP_POOL) for c in configs]
+        todo = []
+        for c in clean:
+            if c not in todo and all(p["params"] != c for p in self.probes):
+                todo.append(c)
+        todo = todo[:max(self.budget.max_probes - len(self.probes), 0)]
+        staging = self.out_dir / "probes" / f"batch_{len(self.probes):02d}"
+        seeds = list(self.budget.probe_seeds)
+        specs = [spec for i, c in enumerate(todo)
+                 for spec in probe_specs(self.instance.model_path, c, staging / f"config_{i}", seeds, self.budget.probe_time,
+                                         **self.probe_extra())]
+        run_specs(self.pool, specs)
+        reports = []
+        for c in clean:
+            if c in todo:  # put the staged results where tool_probe looks, so it does not solve them again
+                dest_prefix = self.out_dir / "probes" / f"probe_{len(self.probes):02d}"
+                for src, dest in zip(seed_files(staging / f"config_{todo.index(c)}", seeds), seed_files(dest_prefix, seeds)):
+                    if src.exists() and not dest.exists():
+                        shutil.copy(src, dest)
+                        if src.with_suffix(".log").exists():
+                            shutil.copy(src.with_suffix(".log"), dest.with_suffix(".log"))
+            reports.append(self.tool_probe(params=c))
+        return "\n\n".join(f"=== configuration {i + 1} of {len(clean)} ===\n{r}" for i, r in enumerate(reports))
 
     def seed_comparisons(self, entry: dict) -> list[str]:
         """Per-seed facts against the defaults and the best earlier probe, so the agent need not compare by eye."""

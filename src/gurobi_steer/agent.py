@@ -65,6 +65,10 @@ def render_prompts(ep: Episode) -> tuple[str, str, dict]:
     mode = mode.replace("{{MAX_TURNS}}", str(ep.budget.max_turns)).replace("{{MAX_PROBES}}", str(ep.budget.max_probes))
     seeds_text, noise_text = probe_seed_texts(ep)
     mode = mode.replace("{{PROBE_SEEDS}}", seeds_text).replace("{{PROBE_NOISE}}", noise_text)
+    if ep.iterative and ep.budget.parallel > 1:
+        mode += (f"\nIn this run, test up to {ep.budget.parallel} configurations at once with `probe_batch`: they are solved at "
+                 f"the same time, so a call with {ep.budget.parallel} configurations takes about as long as one probe. Each "
+                 f"configuration counts as one probe.\n")
     objective_file = f"objective_{ep.objective}.md"
     objective, h_obj = _prompt(objective_file)
     objective = objective.strip()

@@ -63,6 +63,7 @@ def main() -> None:
     parser.add_argument("--screen", default=None,
                         help="run_search.py --method screen output: its 9 probes are the episode's first probes")
     parser.add_argument("--concurrency", type=int, default=8, help="episodes in parallel")
+    parser.add_argument("--parallel-probes", type=int, default=1, help="> 1: the agent may probe this many configurations at once")
     parser.add_argument("--eval-seeds", type=int, nargs="*", default=[0, 1, 2, 3, 4])
     parser.add_argument("--probe-seeds", type=int, nargs="+", default=[0],
                         help="each probe solves the configuration on all of these seeds (default: seed 0 only)")
@@ -93,6 +94,7 @@ def main() -> None:
         probe_time=args.time_limit,
         probe_seeds=tuple(args.probe_seeds),
         aggregate=args.aggregate,
+        parallel=args.parallel_probes,
     )
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     if args.objective in ("ttb", "quality") and reference is None:

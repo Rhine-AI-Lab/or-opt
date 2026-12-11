@@ -62,8 +62,14 @@ from run_search import agent_budget  # noqa: E402
 
 
 
-def config_space(seed: int) -> ConfigurationSpace:
+def config_space(seed: int, space: dict | None = None) -> ConfigurationSpace:
+    """The full 15-parameter space, or with `space` (run_narrow.py) only those parameters and values."""
     cs = ConfigurationSpace(seed=seed)
+    if space:
+        for name, values in space.items():
+            default = GUROBI_DEFAULTS[name]
+            cs.add(Categorical(name, sorted(set(values) | {default}), default=default))
+        return cs
     for name, spec in sorted(GRIMIP_POOL.items()):
         default = GUROBI_DEFAULTS[name]
         if spec.kind is float:
@@ -74,6 +80,14 @@ def config_space(seed: int) -> ConfigurationSpace:
             choices = sorted(set(range(int(spec.low), int(spec.high) + 1)) | {default})
             cs.add(Categorical(name, choices, default=default))
     return cs
+
+
+def narrowed_space(args, name: str) -> dict | None:
+    """The LLM's space for this instance (run_narrow.py), or None for the full space."""
+    if not args.space:
+        return None
+    f = Path(args.space) / f"{name}.json"
+    return json.loads(f.read_text()).get("params") if f.exists() else None
 
 
 def to_params(config) -> dict:
@@ -112,7 +126,7 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
         return _evaluate(pool, obj, name, n, [(aggregate(per_seed, args.aggregate), 0, pspecs)], args, out, ref)
     # SMAC's model cannot fit an infinite cost; the time objectives score PAR2 when unsolved
     worst = {"quality": 1.0, "pdi": args.time_limit, "runtime": PAR_FACTOR * args.time_limit, "ttb": PAR_FACTOR * args.time_limit}[obj]
-    scenario = Scenario(config_space(args.search_seed), deterministic=True, n_trials=n, seed=args.search_seed,
+    scenario = Scenario(config_space(args.search_seed, narrowed_space(args, name)), deterministic=True, n_trials=n, seed=args.search_seed,
                         crash_cost=worst, output_directory=out / obj / "smac" / name, name=name)
     default = scenario.configspace.get_default_configuration()
     initial = HyperparameterOptimizationFacade.get_initial_design(scenario, additional_configs=[default])
@@ -184,6 +198,7 @@ def main() -> None:
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--cores", type=int, nargs="*", default=None)
     parser.add_argument("--gurobi", default="11.0.1")
+    parser.add_argument("--space", default=None, help="run_narrow.py output: search only the LLM's space per instance")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     logging.getLogger("smac").setLevel(logging.ERROR)

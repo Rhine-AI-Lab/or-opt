@@ -86,3 +86,41 @@ def test_name_patterns_match_brackets():
     assert fnmatch.fnmatchcase("x[r,Client]", literal_brackets("x[r,Client]"))
     assert fnmatch.fnmatchcase("x[r,Client]", literal_brackets("x[r,*]"))
     assert not fnmatch.fnmatchcase("xr", literal_brackets("x[r]"))
+
+
+def test_probe_batch_records_each_configuration(tmp_path):
+    D, C1, C2 = "{}", json.dumps({"MIPFocus": 1}), json.dumps({"Cuts": 2})
+    pool = FakePool({(D, 0): 10.0, (C1, 0): 5.0, (C2, 0): 7.0})
+    with mock.patch.object(Episode, "__post_init__", lambda self: None):
+        ep = Episode(instance=Instance("x", tmp_path / "x.mps", {}), budget=Budget(max_probes=3, probe_time=100.0, parallel=3),
+                     pool=pool, out_dir=tmp_path, log=Log(), objective="runtime")
+    assert "probe_batch" in {t["function"]["name"] for t in ep.tool_schemas()}
+    assert ep.tool_probe_batch([{}, {}, {}, {}]).startswith("ERROR: at most 3")
+    text = ep.tool_probe_batch([{}, {"MIPFocus": 1}, {"MIPFocus": 1}])  # a repeat is refused like in probe
+    assert [p["params"] for p in ep.probes] == [{}, {"MIPFocus": 1}]
+    assert "configuration 3 of 3" in text and "already probed" in text
+    assert "budget exhausted" in ep.tool_probe_batch([{"Cuts": 2}, {"Cuts": 3}]).split("configuration 2 of 2")[1]
+    assert (tmp_path / "probes" / "probe_02.json").exists() and len(ep.probes) == 3
+
+
+def test_narrow_space_check():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from run_narrow import check_space
+    space, why = check_space({"MIPFocus": [1, 2], "Method": [2], "Heuristics": [0.2, 0.5, 0.8]})
+    assert space == {"MIPFocus": [0, 1, 2], "Method": [-1, 2], "Heuristics": [0.05, 0.2, 0.5, 0.8]} and why == ""
+    assert check_space({"MIPFocus": [1], "Method": [2]})[0] is None  # 2 x 2 = 4 combinations: too few
+    assert "not in the allowed pool" in check_space({"Threads": [1], "Method": [2]})[1]
+    assert check_space({"MIPFocus": [7], "Method": [2]})[0] is None  # value outside the allowed range
+
+
+def test_smac_space_is_restricted():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from run_smac import config_space
+    cs = config_space(0, {"MIPFocus": [0, 1, 2], "Method": [-1, 2]})
+    assert sorted(cs.keys()) == ["MIPFocus", "Method"]
+    assert dict(cs.get_default_configuration()) == {"MIPFocus": 0, "Method": -1}
+    assert len(list(config_space(0).keys())) == 15

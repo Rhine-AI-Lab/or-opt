@@ -17,6 +17,8 @@
 # search: random search and SMAC, 15 probes each.
 # llm:        the LLM alone (probe 0 = defaults), 15 probes, all problems at once.
 # screen_llm: the screen's 9 probes first, then the LLM up to 15 probes.
+# llm_batch:  the LLM alone, but it may probe up to 3 configurations at once (15 probes in about 5 rounds).
+# narrow:     the LLM picks 2-5 parameters and their values once (run_narrow.py), then SMAC searches only those.
 # retest: each method's 3 best settings and the defaults on seeds 8 9 10.
 # final:  every method's two choices (best probe, retest) and the defaults twice, on seeds 1-4 and 11-14, all in
 #         this one job so that the times are comparable.
@@ -42,18 +44,35 @@ SEARCH="--probe-seeds 5 6 7 --eval-seeds"  # no evaluation inside the methods: t
 LLM="--model qwen/qwen3.8-27b --mode iterative --objective $OBJ
      --max-probes $PROBES --max-tokens 16384 --concurrency 10 --features $OUT/features30"
 FINAL_SEEDS="1 2 3 4 11 12 13 14"
-METHODS="screen llm screen_llm random smac"
+METHODS="screen llm screen_llm random smac narrow llm_batch"
 
 run_dir() {  # where a method's probes and choice are
     case $1 in
-        llm|screen_llm) echo "$OUT/$1" ;;
+        llm|screen_llm|llm_batch) echo "$OUT/$1" ;;
         *) echo "$OUT/$1/$OBJ" ;;
     esac
 }
 
+pick_port() {  # the Kuma server (8000 or 8001) used by fewer of our running jobs, counted from runs/kuma_jobs
+    local best=${KUMA_PORT:-8000} best_n=1000000 n m port
+    mkdir -p runs/kuma_jobs
+    for port in 8000 8001; do
+        [ -s runs/kuma_server_$port.txt ] || continue
+        n=0
+        for m in runs/kuma_jobs/$port.*; do
+            [ -e "$m" ] || continue
+            squeue -h -j "${m##*.}" 2>/dev/null | grep -q . && n=$((n + 1)) || rm -f "$m"  # drop finished jobs
+        done
+        if [ $n -lt $best_n ]; then best=$port; best_n=$n; fi
+    done
+    echo $best
+}
+
 kuma_tunnel() {  # forward local port 18000 to the vLLM server on Kuma, and wait until it answers
     local node
-    local port=${KUMA_PORT:-8000}
+    local port
+    port=$(pick_port)
+    touch runs/kuma_jobs/$port.${SLURM_JOB_ID:-$$}
     local file=runs/kuma_server_$port.txt
     for i in $(seq 1 2160); do  # up to 6 hours: the server job may still be waiting for GPUs
         [ -s $file ] && break
@@ -70,7 +89,7 @@ kuma_tunnel() {  # forward local port 18000 to the vLLM server on Kuma, and wait
         fi
         sleep 10
     done &
-    trap "kill $! 2>/dev/null" EXIT
+    trap "kill $! 2>/dev/null; rm -f runs/kuma_jobs/$port.${SLURM_JOB_ID:-$$}" EXIT
     for i in $(seq 1 90); do  # loading the model takes about 5 minutes
         curl -sf http://127.0.0.1:18000/health && break
         sleep 10
@@ -94,6 +113,19 @@ case "$STAGE" in
         screen=()
         [ $STAGE = screen_llm ] && screen=(--screen "$OUT/screen")
         $PY scripts/run_agent.py $TASK $LLM --base-url $LLM_URL "${screen[@]}" $SEARCH $SLOTS --out "$OUT/$STAGE" ;;
+    llm_batch)
+        if [ "${LLM_SERVER:-openrouter}" = kuma ]; then
+            kuma_tunnel
+        fi
+        $PY scripts/run_agent.py $TASK $LLM --parallel-probes 3 --base-url $LLM_URL $SEARCH $SLOTS --out "$OUT/llm_batch" ;;
+    narrow)
+        if [ "${LLM_SERVER:-openrouter}" = kuma ]; then
+            kuma_tunnel
+        fi
+        $PY scripts/run_narrow.py $TASK --features "$OUT/features30" --objective $OBJ --base-url $LLM_URL \
+            --out "$OUT/narrow/space"
+        $PY scripts/run_smac.py $TASK --probes $PROBES --objective $OBJ $SEARCH $SLOTS --space "$OUT/narrow/space" \
+            --out "$OUT/narrow" ;;
     retest)
         for m in $METHODS; do
             $PY scripts/retest.py --run "$(run_dir $m)" $TASK --objective $OBJ --probe-seeds 5 6 7 \
@@ -106,5 +138,5 @@ case "$STAGE" in
         done
         $PY scripts/evaluate_together.py $TASK --eval-seeds $FINAL_SEEDS $SLOTS $methods --out "$OUT/final" ;;
     *)
-        echo "usage: $0 BATCH_FILE hard|easy|test prep|search|llm|screen_llm|retest|final" >&2; exit 2 ;;
+        echo "usage: $0 BATCH_FILE hard|easy|test prep|search|llm|screen_llm|llm_batch|narrow|retest|final" >&2; exit 2 ;;
 esac

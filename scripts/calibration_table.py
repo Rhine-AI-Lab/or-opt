@@ -35,27 +35,32 @@ def track(run: dict) -> str:
     return "hard"
 
 
-summary = Path(sys.argv[1])
-meta_file = Path(__file__).resolve().parents[1] / "benchmarks/miplib2017/collection_meta.csv"
-meta = {row["instance"]: row for row in csv.DictReader(open(meta_file))}
-runs = list(csv.DictReader(open(summary)))
+def main() -> None:
+    summary = Path(sys.argv[1])
+    meta_file = Path(__file__).resolve().parents[1] / "benchmarks/miplib2017/collection_meta.csv"
+    meta = {row["instance"]: row for row in csv.DictReader(open(meta_file))}
+    runs = list(csv.DictReader(open(summary)))
 
-counts = Counter()
-lists = {"hard": [], "easy": []}
-for run in runs:
-    t = track(run)
-    counts[(t, variable_type(meta[run["instance"]]))] += 1
-    if t in lists:
-        lists[t].append(f"data/raw/miplib2017/instances/{run['instance']}.mps.gz")
-    if t == "failed":
-        print(f"failed: {run['instance']}: {run['error'][:120]}")
+    counts = Counter()
+    lists = {"hard": [], "easy": []}
+    for run in runs:
+        t = track(run)
+        counts[(t, variable_type(meta[run["instance"]]))] += 1
+        if t in lists:
+            lists[t].append(f"data/raw/miplib2017/instances/{run['instance']}.mps.gz")
+        if t == "failed":
+            print(f"failed: {run['instance']}: {run['error'][:120]}")
 
-types = ["pure binary", "binary + continuous", "general integer"]
-print(f"\n{'track':12}" + "".join(f"{t:>22}" for t in types) + f"{'total':>8}")
-for t in ["hard", "easy", "too easy", "no solution", "failed"]:
-    row = [counts[(t, v)] for v in types]
-    print(f"{t:12}" + "".join(f"{n:>22}" for n in row) + f"{sum(row):>8}")
+    types = ["pure binary", "binary + continuous", "general integer"]
+    print(f"\n{'track':12}" + "".join(f"{t:>22}" for t in types) + f"{'total':>8}")
+    for t in ["hard", "easy", "too easy", "no solution", "failed"]:
+        row = [counts[(t, v)] for v in types]
+        print(f"{t:12}" + "".join(f"{n:>22}" for n in row) + f"{sum(row):>8}")
 
-for name, paths in lists.items():
-    (summary.parent / f"{name}_track.txt").write_text("".join(p + "\n" for p in sorted(paths)))
-print(f"\nwrote {summary.parent / 'hard_track.txt'} and {summary.parent / 'easy_track.txt'}")
+    for name, paths in lists.items():
+        (summary.parent / f"{name}_track.txt").write_text("".join(p + "\n" for p in sorted(paths)))
+    print(f"\nwrote {summary.parent / 'hard_track.txt'} and {summary.parent / 'easy_track.txt'}")
+
+
+if __name__ == "__main__":
+    main()
