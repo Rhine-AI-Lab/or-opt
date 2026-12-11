@@ -1,0 +1,11 @@
+# Distributional MIPLIB, hard track, batch 2: drawn by scripts/dmiplib_batches.py (seed 0)
+data/raw/dmiplib/SRPN_hard_011.lp.gz
+data/raw/dmiplib/WF_OTS_medium_001.lp.gz
+data/raw/dmiplib/CA_very-hard_009.lp.gz
+data/raw/dmiplib/EXAM_hard_003.lp.gz
+data/raw/dmiplib/GISP_hard_007.mps.gz
+data/raw/dmiplib/IP_very-hard_010.mps.gz
+data/raw/dmiplib/MIRP_medium_000.mps.gz
+data/raw/dmiplib/MIS_very-hard_000.mps.gz
+data/raw/dmiplib/MMCN_hard-BI_002.lp.gz
+data/raw/dmiplib/MVC_hard_006.lp.gz

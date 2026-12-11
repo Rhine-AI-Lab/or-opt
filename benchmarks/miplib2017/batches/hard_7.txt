@@ -1,0 +1,11 @@
+# hard batch 7, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/t1717.mps.gz
+data/raw/miplib2017/instances/neos-3209462-rhin.mps.gz
+data/raw/miplib2017/instances/neos-3068746-nene.mps.gz
+data/raw/miplib2017/instances/ex1010-pi.mps.gz
+data/raw/miplib2017/instances/bppc6-02.mps.gz
+data/raw/miplib2017/instances/r4l4-02-tree-bounds-50.mps.gz
+data/raw/miplib2017/instances/ramos3.mps.gz
+data/raw/miplib2017/instances/polygonpack4-7.mps.gz
+data/raw/miplib2017/instances/neos-3355120-tarago.mps.gz
+data/raw/miplib2017/instances/ns1828997.mps.gz

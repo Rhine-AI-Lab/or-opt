@@ -1,0 +1,11 @@
+# easy batch 6: the 10 calibrated easy problems not in easy_1-5 (benchmarks/miplib2017/easy_calibrated.txt)
+data/raw/miplib2017/instances/bienst2.mps.gz
+data/raw/miplib2017/instances/dano3_5.mps.gz
+data/raw/miplib2017/instances/gmu-35-50.mps.gz
+data/raw/miplib2017/instances/irish-electricity.mps.gz
+data/raw/miplib2017/instances/mas76.mps.gz
+data/raw/miplib2017/instances/neos-3762025-ognon.mps.gz
+data/raw/miplib2017/instances/neos-4393408-tinui.mps.gz
+data/raw/miplib2017/instances/neos-4972461-bolong.mps.gz
+data/raw/miplib2017/instances/neos-5106984-jizera.mps.gz
+data/raw/miplib2017/instances/pk1.mps.gz
