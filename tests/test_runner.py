@@ -51,3 +51,13 @@ class LauncherTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_pool_memory_fits_the_job(monkeypatch):
+    from gurobi_steer.runner import SolverPool
+    monkeypatch.setenv("SLURM_JOB_ID", "1")
+    monkeypatch.setenv("SLURM_MEM_PER_CPU", "7000")
+    monkeypatch.setenv("SLURM_CPUS_ON_NODE", "72")
+    assert SolverPool("11.0.1", cores=list(range(0, 72, 2)), memory="16G").memory == "14000M"  # 36 x 16G would not fit
+    assert SolverPool("11.0.1", cores=list(range(0, 72, 8)), memory="16G").memory == "16G"  # 9 x 16G fits
+    assert SolverPool("11.0.1", cores=list(range(0, 72, 2))).memory == "8G"  # the default fits 36 solves

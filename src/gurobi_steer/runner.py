@@ -95,11 +95,16 @@ def check_cached(cached: dict, wanted: dict, result_file: Path) -> None:
 class SolverPool:
     gurobi_version: str
     cores: list[int] = field(default_factory=default_cores)
-    memory: str = "16G"
+    memory: str = "8G"  # the largest solve in the batches used 2.3 GB; 36 x 8G fits in a 72-core job
 
     def __post_init__(self):
         if in_slurm_job() and os.environ.get("SLURM_JOB_NUM_NODES", "1") != "1":
             raise RuntimeError("the solver pool uses the cores of one node: submit the job with --nodes=1")
+        job_mb = job_memory_mb() if in_slurm_job() else None
+        if job_mb and self.memory.endswith("G") and int(self.memory[:-1]) * 1024 * len(self.cores) > job_mb:
+            # Every solve is a Slurm step with its own memory request. If all of them together ask for more than the
+            # job has, Slurm holds some steps back, and a held solve can wait until our wall-clock limit kills it.
+            self.memory = f"{job_mb // len(self.cores)}M"
         self._free: queue.Queue[int] = queue.Queue()
         for core in self.cores:
             self._free.put(core)
