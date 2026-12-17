@@ -418,9 +418,3 @@ probe seeds 5 6 7, evaluation seeds 1–4, PDI.
 - Results go in `results/` (write-up + figures); raw outputs stay in `runs/` and
   out of git. If others need your raw outputs, share them on the server or as an
   archive, not in the repository.
-
-## 9. Work of the lab before this repository
-
-Everything from before 15 October 2026 (benchmark analysis, first agent experiments) is not in this repository. The lab
-keeps it on its server in `or-opt-archive-2026-10-15/`, next to its copy of this repository. Two public sources used
-there: [FrontierOR](https://github.com/Minw913/FrontierOR) and [OPTEngine](https://github.com/Cardinal-Operations/OPTEngine).

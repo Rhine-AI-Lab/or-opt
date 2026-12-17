@@ -7,7 +7,7 @@ finds better settings for one problem than a fixed list, random search and SMAC 
 
 This is a project of the course CS-433 Machine Learning (EPFL), hosted by the Rhine AI Lab (University of Basel).
 Authors: Youssef Benhayoun Sadafi, Leo Paoletti, Ilyass Bouazza. Supervisor: Robin Faro, who wrote the first version of
-the code. [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) says who wrote which file.
+the code. [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) separates that version from what the students added.
 
 ## Result
 
@@ -42,9 +42,10 @@ There are three ways to do it, from the fastest to the complete one. All of them
 
 You need Linux, [uv](https://docs.astral.sh/uv/) and, for steps 3 and 4, a Gurobi license (free for universities).
 There are two Python environments, because the controlling program and the solver use different versions of Gurobi. All
-versions are fixed in the two requirements files.
+versions are fixed in the two requirements files. Run all commands on this page from the main folder of the repository.
 
 ```bash
+git clone https://github.com/Rhine-AI-Lab/or-opt.git && cd or-opt
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 uv venv --python 3.11 .venv-grb11
@@ -58,7 +59,7 @@ file named by `GRB_LICENSE_FILE`.
 ### Step 2. Rebuild the numbers of the report from the saved results
 
 ```bash
-cd report && bash scripts/make_all.sh
+(cd report && bash scripts/make_all.sh)
 ```
 
 This reads `results/batches/` and `report/data/`, writes the numbers to `report/data/*.txt`, and fills the tables and
@@ -180,7 +181,7 @@ The scripts are sorted by step:
 
 | File | Content |
 |---|---|
-| [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) | who wrote what |
+| [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) | the lab's version, and what the students added to it |
 | [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | longer guide: data, licenses, LLM server, Codex |
 | [research_direction.md](research_direction.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | the lab's long-term question and the design of the agent |
 | [results/SUMMARY.md](results/SUMMARY.md), [results/README.md](results/README.md) | the lab's earlier experiments (October 2026) |

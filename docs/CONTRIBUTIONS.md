@@ -1,77 +1,54 @@
-# Who wrote what
+# What the students added to the lab's code
 
-This list comes from the Git history up to commit `fc335be` (55 commits). On `main`, the last 23 of them are combined
-into one commit. The separate commits are on the branch `miplib-batches`. At `fc335be`, all scripts were still directly in
-`scripts/`, without subfolders. You can check the list with these commands:
+Robin Faro (Rhine AI Lab) supervised the project and wrote the first version of the code. Commit `58beb3c`
+(20 October 2026) is the last version before the students started. Everything after it was added by the students, except
+one commit of the lab, `b2d11a2`, which added `docs/GETTING_STARTED.md`. This command shows the difference in the code:
 
 ```bash
-git log fc335be --format='%h %ad %an  %s' --date=short   # every commit with its author
-git log fc335be --format=%an -- scripts/run_smac.py      # the authors of one file
-git diff 58beb3c HEAD -- src scripts prompts             # everything that changed since the lab's version
+git diff -M --stat 58beb3c HEAD -- src scripts prompts tests
 ```
 
-Commit `58beb3c` (20 October 2026) is the last version written only by the lab, before the students started.
-
-## Summary
-
-| Person | Commits | Part |
-|---|---|---|
-| Robin Faro (Rhine AI Lab, supervisor) | 28 | The first version: solver worker, parallel runner, PDI, LLM agent, prompts, random search and SMAC, the lab's experiments of October 2026 |
-| Leo Paoletti | 3 | Tests on several seeds, the check on held-out seeds, SMAC for solving time |
-| Ilyass Bouazza (`Bouazz-a`) | 1 | The agent inside the program Codex, first Slurm jobs on Jed. He also ran and analysed 60 problems with it |
-| Youssef Benhayoun Sadafi (`youssef`) | 23 | The experiments on the 306 problems: problems, pipeline, screen, retest, joint final test, two LLM variants, result files |
-
-The number of commits does not measure the work: one commit can hold a day or a week of it. 53 of the 55 commits,
-including those of the lab, name Claude as a co-author.
+In short, the lab's version could run many solves in parallel, score them, and tune Gurobi with an LLM agent, random
+search or SMAC, testing each setting on one seed. The students added tests on several seeds, four new methods, a new set
+of 306 problems, a final test of all methods on new seeds, and the pipeline that runs everything on EPFL's clusters.
 
 ## The lab's version (Robin Faro)
 
-- `src/gurobi_steer/`: `worker.py`, `runner.py`, `pdi.py`, `metrics.py`, `features.py`, `params.py`, `model_tools.py`,
-  `env.py`, `agent.py`, `events.py`.
-- `scripts/methods/`: `run_config.py`, `run_agent.py`, `run_search.py`, `run_smac.py`, and everything in
-  `scripts/lab_experiments/`.
+- `src/gurobi_steer/`: the solver worker, the parallel runner, the scores, the LLM agent and its tools, the parameter
+  list (every file except `probing.py`).
+- `scripts/methods/`: `run_config.py`, `run_agent.py`, `run_search.py` (random search) and `run_smac.py`.
+- `scripts/lab_experiments/`: the lab's experiments of October 2026.
 - `prompts/`, `docker/`, `tests/test_pdi.py`, `tests/test_metrics.py`.
-- `benchmarks/`: `easy_candidates.txt`, `easy_selected.txt`, `hard_candidates.txt` and the reference values.
+- `benchmarks/miplib2017/`: `easy_candidates.txt`, `easy_selected.txt`, `hard_candidates.txt` and the reference values.
 - `research_direction.md`, `docs/ROADMAP.md`, `docs/ENVIRONMENT.md`, `docs/related/`, `docs/GETTING_STARTED.md`
   (sections 1 to 6 and 8), `results/README.md`, `results/SUMMARY.md`, `results/figures/`.
 
-## What the students added
+## New files of the students
 
-**Leo Paoletti**
-
-- New: `src/gurobi_steer/probing.py`, `tests/test_probing.py`.
-- Every test can use several solver seeds, and a choice can be checked on held-out seeds. SMAC can search for the
-  solving time, and it no longer reuses old results after a restart.
-
-**Ilyass Bouazza**
-
-- New: everything in `scripts/codex/`, and section 7 of `docs/GETTING_STARTED.md`.
-- The agent's tools became shell commands, so that Codex can drive the same experiment.
-- Not in this repository: the runs and the analysis code of his 60 problems with Codex.
-
-**Youssef Benhayoun Sadafi**
-
-- Problems: everything in `scripts/problems/`, and the lists in `benchmarks/*/batches/`.
-- Methods: the screen (`params.py`, `run_search.py`), Screen+LLM and LLM batch (`env.py`, `agent.py`, `run_agent.py`),
-  LLM space+SMAC (`run_narrow.py`, `run_smac.py --space`).
-- Evaluation: everything in `scripts/evaluation/`, and `results/batches/`.
-- Cluster: everything in `scripts/cluster/`.
-- Tests: `tests/test_agent.py`, `tests/test_runner.py`.
-- `docs/CONTRIBUTIONS.md`, `report/`.
+| Files | What they do |
+|---|---|
+| `src/gurobi_steer/probing.py` | tests one setting on several seeds and combines the scores |
+| `scripts/problems/`, `benchmarks/*/batches/` | download the problems, sort them into hard and easy, draw the batches |
+| `scripts/methods/run_narrow.py` | the method LLM space+SMAC: the LLM chooses a small space for SMAC |
+| `scripts/evaluation/`, `results/batches/` | the retest, the final test of all methods together, and its results |
+| `scripts/cluster/` | the pipeline on the clusters Jed and Kuma |
+| `scripts/codex/` | the agent's tools as shell commands, so that the program Codex can drive the same experiment |
+| `tests/test_probing.py`, `tests/test_agent.py`, `tests/test_runner.py` | unit tests |
+| `report/` | the report, its data and the scripts behind its numbers |
+| `docs/CONTRIBUTIONS.md`, `requirements-solver.txt` | this page, and the package versions of the solver |
 
 ## Files of the lab that the students changed
 
-Lines added and removed since `58beb3c`.
-
-| File | Leo | Ilyass | Youssef | What changed |
-|---|---|---|---|---|
-| `src/gurobi_steer/env.py` | +53 -20 | | +107 -17 | several seeds; the screen's tests first; several settings at once; repeated tests refused; results per seed |
-| `src/gurobi_steer/agent.py` | +14 -1 | | +77 -6 | choose and test in one step; model structure given at the start; reasoning kept when a reply is cut off |
-| `src/gurobi_steer/runner.py` | +15 -1 | +13 -6 | +56 -14 | solves as Slurm steps; memory per solve |
-| `src/gurobi_steer/params.py` | | | +22 -3 | the screen's list; Gurobi's defaults in the parameter list; Gurobi's names for the cut levels |
-| `src/gurobi_steer/worker.py` | | | +10 -2 | no crash when Gurobi has no bound or gap |
-| `src/gurobi_steer/model_tools.py` | | | +7 -2 | search for names that contain brackets |
-| `scripts/methods/run_smac.py` | +75 -48 | | +30 -12 | several seeds; solving time; a smaller search space |
-| `scripts/methods/run_search.py` | +39 -18 | | +19 -6 | several seeds; the screen |
-| `scripts/methods/run_agent.py` | +44 -4 | | +6 -1 | options for the points above |
-| `prompts/mode_iterative.md`, `prompts/task.md` | +1 -1 | | +2 -2 | wording for several seeds and several settings |
+| File | What changed |
+|---|---|
+| `src/gurobi_steer/env.py` | several seeds per test; up to 3 settings at once; repeated tests refused; results per seed compared with the defaults |
+| `src/gurobi_steer/agent.py` | can start from the screen's results; choose and test in one step; model structure given at the start; reasoning kept when a reply is cut off |
+| `src/gurobi_steer/runner.py` | solves as Slurm steps; memory shared between the solves of a job; old results reused only for the same solve |
+| `src/gurobi_steer/params.py` | the screen's list of 9 settings; Gurobi's defaults; Gurobi's names for the cut levels |
+| `src/gurobi_steer/worker.py` | no crash when Gurobi has no bound or gap |
+| `src/gurobi_steer/model_tools.py` | search for names that contain brackets |
+| `scripts/methods/run_search.py` | several seeds; the screen |
+| `scripts/methods/run_smac.py` | several seeds; solving time as a score; a smaller search space |
+| `scripts/methods/run_agent.py` | options for several seeds, and for the methods Screen+LLM and LLM batch |
+| `prompts/mode_iterative.md`, `prompts/task.md` | wording for several seeds and several settings |
+| `README.md`, `requirements.txt`, `docs/GETTING_STARTED.md` | new README; fixed versions; section 7, and the part on several seeds |
