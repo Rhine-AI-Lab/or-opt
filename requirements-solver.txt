@@ -1,0 +1,4 @@
+# Environment .venv-grb11 (Python 3.11): every solve runs here, with the Gurobi version of the report.
+gurobipy==11.0.1
+numpy==2.4.6
+scipy==1.17.1

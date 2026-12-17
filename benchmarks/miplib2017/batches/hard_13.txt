@@ -1,0 +1,11 @@
+# hard batch 13, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/dolom1.mps.gz
+data/raw/miplib2017/instances/graphdraw-mainerd.mps.gz
+data/raw/miplib2017/instances/minutedispatchstrategy.mps.gz
+data/raw/miplib2017/instances/fastxgemm-n3r23s5t6.mps.gz
+data/raw/miplib2017/instances/neos-3352863-ancoa.mps.gz
+data/raw/miplib2017/instances/gsvm2rl12.mps.gz
+data/raw/miplib2017/instances/mining.mps.gz
+data/raw/miplib2017/instances/neos-3372571-onahau.mps.gz
+data/raw/miplib2017/instances/bmocbd3.mps.gz
+data/raw/miplib2017/instances/core2586-950.mps.gz

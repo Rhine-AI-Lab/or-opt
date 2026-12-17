@@ -1,0 +1,11 @@
+# hard batch 9, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/proteindesign121hz512p19.mps.gz
+data/raw/miplib2017/instances/pb-grow22.mps.gz
+data/raw/miplib2017/instances/fhnw-schedule-pairb200.mps.gz
+data/raw/miplib2017/instances/comp12-2idx.mps.gz
+data/raw/miplib2017/instances/cdc7-4-3-2.mps.gz
+data/raw/miplib2017/instances/polygonpack4-10.mps.gz
+data/raw/miplib2017/instances/pizza27i.mps.gz
+data/raw/miplib2017/instances/s1234.mps.gz
+data/raw/miplib2017/instances/stockholm.mps.gz
+data/raw/miplib2017/instances/graphdraw-grafo2.mps.gz

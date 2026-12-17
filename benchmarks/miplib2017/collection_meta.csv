@@ -1,0 +1,1066 @@
+instance,status,variables,binaries,integers,continuous,constraints,group,tags
+50v-10,easy,2013,1464,183,366,233,–,benchmark decomposition benchmark_suitable mixed_binary general_linear
+drayage-25-27,easy,11090,11025,0,65,4630,drayage,benchmark_suitable precedence set_partitioning mixed_binary
+drayage-25-32,easy,11090,11025,0,65,4630,drayage,benchmark_suitable precedence set_partitioning mixed_binary
+drayage-100-12,easy,11090,11025,0,65,4630,drayage,benchmark_suitable precedence set_partitioning mixed_binary
+drayage-25-23,easy,11090,11025,0,65,4630,drayage,benchmark benchmark_suitable precedence set_partitioning mixed_binary
+drayage-100-23,easy,11090,11025,0,65,4630,drayage,benchmark benchmark_suitable precedence set_partitioning mixed_binary
+tokyometro,open,4537,2496,2041,0,7719,–,aggregations precedence variable_bound set_partitioning equation_knapsack mixed_binary general_linear
+ns1905797,open,18192,17676,4,512,51884,neos-pseudoapplication-102,aggregations precedence variable_bound set_partitioning cardinality mixed_binary general_linear
+savsched1,easy,328575,252731,0,75844,295989,–,benchmark benchmark_suitable aggregations variable_bound set_packing invariant_knapsack mixed_binary
+neos-933638,easy,32417,28637,0,3780,13658,neos-pseudoapplication-34,benchmark_suitable precedence variable_bound set_packing invariant_knapsack mixed_binary
+sct1,open,22886,10312,0,12574,12154,sct,decomposition aggregations precedence variable_bound invariant_knapsack knapsack mixed_binary general_linear
+ofi,easy,420434,29705,0,390729,422587,–,numerics aggregations precedence variable_bound set_partitioning mixed_binary
+reblock115,easy,1150,1150,0,0,4735,reblock,benchmark binary benchmark_suitable precedence knapsack
+minutedispatchstrategy,open,41761,20156,0,21605,80194,–,numerics precedence variable_bound invariant_knapsack mixed_binary
+ran14x18-disj-8,easy,504,252,0,252,447,ran,benchmark benchmark_suitable variable_bound set_covering mixed_binary
+ex1010-pi,open,25200,25200,0,0,1468,–,binary set_covering
+neos-941313,easy,167910,167910,0,0,13189,neos-pseudoapplication-81,binary decomposition benchmark_suitable set_partitioning set_packing cardinality invariant_knapsack knapsack
+roi2alpha3n4,easy,6816,6642,0,174,1251,–,benchmark benchmark_suitable variable_bound cardinality binpacking mixed_binary
+d20200,open,4000,4000,0,0,1502,–,binary decomposition set_partitioning invariant_knapsack knapsack
+cvs16r89-60,easy,2384,2384,0,0,3068,cvs,binary decomposition benchmark_suitable precedence set_packing invariant_knapsack
+in,hard,1449074,1489,0,1447585,1526202,–,aggregations variable_bound mixed_binary
+ns1631475,open,22696,22470,211,15,24496,neos-pseudoapplication-75,decomposition precedence variable_bound set_partitioning cardinality mixed_binary general_linear
+noswot,easy,128,75,25,28,182,–,benchmark_suitable precedence variable_bound set_packing integer_knapsack mixed_binary general_linear
+leo2,easy,11100,11099,0,1,593,–,benchmark benchmark_suitable variable_bound set_packing set_covering mixed_binary
+wnq-n100-mw99-14,easy,10000,10000,0,0,656900,–,binary variable_bound set_covering
+s55,easy,78141,78137,0,4,9892,Spinoza,benchmark_suitable aggregations set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+lectsched-1,easy,28718,28236,482,0,50108,lectsched,feasibility benchmark_suitable aggregations precedence variable_bound integer_knapsack general_linear
+gasprod1-3,easy,10752,3717,0,7035,27169,gasprod,numerics aggregations precedence variable_bound invariant_knapsack binpacking knapsack mixed_binary
+gasprod1-2,easy,10752,3716,0,7036,27169,gasprod,numerics aggregations precedence variable_bound invariant_knapsack binpacking knapsack mixed_binary
+gasprod1-1,open,10920,4053,0,6867,27695,gasprod,numerics aggregations precedence variable_bound invariant_knapsack binpacking knapsack mixed_binary
+academictimetablesmall,easy,28926,28926,0,0,23294,–,benchmark binary decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack binpacking knapsack
+academictimetablebig,hard,168974,168974,0,0,167661,–,binary aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack binpacking knapsack
+rmatr100-p5,easy,8784,100,0,8684,8685,rmatr,benchmark_suitable cardinality mixed_binary
+supportcase29,easy,12050,12050,0,0,12441,–,infeasible binary decomposition benchmark_suitable precedence set_packing invariant_knapsack binpacking knapsack mixed_binary
+bab6,easy,114240,114240,0,0,29904,bab,benchmark binary benchmark_suitable aggregations precedence set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack knapsack mixed_binary
+fhnw-schedule-paira200,open,20300,20100,0,200,40000,schedule,variable_bound mixed_binary
+fhnw-schedule-paira400,open,80600,80200,0,400,160000,schedule,variable_bound mixed_binary
+fhnw-schedule-pairb200,open,40200,40000,0,200,99554,schedule,precedence variable_bound invariant_knapsack mixed_binary
+fhnw-schedule-pairb400,open,160400,160000,0,400,399096,schedule,precedence variable_bound invariant_knapsack mixed_binary
+fhnw-schedule-paira100,open,5150,5050,0,100,10000,schedule,variable_bound mixed_binary
+ivu06-big,open,2277736,2277736,0,0,1177,ivu,binary set_partitioning
+gen-ip002,easy,41,0,41,0,24,generated,benchmark benchmark_suitable general_linear
+gen-ip021,easy,35,0,35,0,28,generated,benchmark_suitable general_linear
+gen-ip036,easy,29,0,29,0,46,generated,benchmark_suitable general_linear
+gen-ip054,easy,30,0,30,0,27,generated,benchmark benchmark_suitable variable_bound general_linear
+gen-ip016,easy,28,0,28,0,24,generated,general_linear
+comp21-2idx,easy,10863,10792,71,0,14038,coursetimetabling,benchmark decomposition benchmark_suitable precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+comp08-2idx,easy,11554,11487,67,0,12536,coursetimetabling,decomposition benchmark_suitable precedence variable_bound set_packing cardinality invariant_knapsack mixed_binary general_linear
+comp12-2idx,open,11863,11820,43,0,16803,coursetimetabling,decomposition precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+comp07-2idx,easy,17264,17155,109,0,21235,coursetimetabling,benchmark decomposition benchmark_suitable precedence variable_bound set_packing cardinality invariant_knapsack mixed_binary general_linear
+aflow40b,easy,2728,1364,0,1364,1442,aflow,decomposition benchmark_suitable variable_bound set_partitioning mixed_binary
+map14860-20,easy,164547,146,0,164401,328818,map,benchmark_suitable precedence variable_bound knapsack mixed_binary
+map16715-04,easy,164547,146,0,164401,328818,map,benchmark benchmark_suitable precedence variable_bound knapsack mixed_binary
+cvs16r106-72,easy,2848,2848,0,0,3608,cvs,binary decomposition benchmark_suitable precedence set_packing invariant_knapsack
+neos-555424,easy,3815,3800,15,0,2676,neos-pseudoapplication-15,decomposition benchmark_suitable precedence invariant_knapsack equation_knapsack binpacking mixed_binary general_linear
+ic97_potential,easy,728,450,73,205,1046,–,benchmark benchmark_suitable precedence mixed_binary general_linear
+xmas10-2,open,8100,900,0,7200,8184,–,aggregations variable_bound cardinality invariant_knapsack binpacking knapsack mixed_binary
+vpphard,easy,51471,51471,0,0,47280,–,binary decomposition benchmark_suitable set_partitioning cardinality invariant_knapsack
+ns1111636,hard,360822,13200,0,347622,13895,neos-pseudoapplication-67,decomposition set_partitioning set_packing invariant_knapsack knapsack mixed_binary
+neos-1140050,hard,40320,38640,0,1680,3795,neos-pseudoapplication-101,infeasible decomposition numerics set_partitioning mixed_binary
+rmine21,open,162547,162547,0,0,1441651,rmine,binary precedence mixed_binary
+8div-n59k10,hard,6143,6138,5,0,2065,8div,infeasible set_partitioning cardinality equation_knapsack integer_knapsack general_linear
+8div-n59k11,hard,12287,12282,5,0,4114,8div,infeasible set_partitioning cardinality equation_knapsack integer_knapsack general_linear
+8div-n59k12,hard,24575,24570,5,0,8211,8div,infeasible set_partitioning cardinality equation_knapsack integer_knapsack general_linear
+roi5alpha10n8,easy,106150,105950,0,200,4665,–,benchmark decomposition benchmark_suitable variable_bound cardinality binpacking mixed_binary
+neos-885086,easy,4860,2430,0,2430,11574,neos-pseudoapplication-8,benchmark_suitable variable_bound set_packing mixed_binary
+sp98ic,easy,10894,10894,0,0,825,sp9,binary decomposition benchmark_suitable variable_bound set_packing set_covering mixed_binary
+neos-1122047,easy,5100,100,0,5000,57791,neos-pseudoapplication-46,benchmark benchmark_suitable precedence variable_bound mixed_binary
+flugplinf,easy,18,0,11,7,19,–,infeasible aggregations variable_bound general_linear
+neos-831188,easy,4612,4612,0,0,2185,neos-pseudoapplication-94,binary benchmark_suitable aggregations precedence set_partitioning cardinality invariant_knapsack
+mkc1,easy,5325,3087,0,2238,3411,–,decomposition benchmark_suitable precedence variable_bound invariant_knapsack mixed_binary
+neos-555001,easy,3855,3782,73,0,3474,neos-pseudoapplication-94,decomposition numerics aggregations precedence set_partitioning invariant_knapsack mixed_binary general_linear
+pk1,easy,86,55,0,31,45,–,benchmark benchmark_suitable precedence mixed_binary
+p500x2988,easy,5976,2988,0,2988,3488,pr_product,decomposition benchmark_suitable variable_bound mixed_binary
+ivu06,open,787239,787239,0,0,1177,ivu,binary set_partitioning
+n5-3,easy,2550,0,150,2400,1062,nxy-z,benchmark decomposition benchmark_suitable aggregations mixed_binary general_linear
+neos-1425699,easy,105,5,80,20,89,neos-pseudoapplication-37,decomposition aggregations cardinality integer_knapsack general_linear
+ta2-UUE,easy,9241,1188,0,8053,2687,network_design,numerics aggregations set_packing mixed_binary
+misc07,easy,260,259,0,1,212,misc,set_partitioning set_packing set_covering cardinality invariant_knapsack binpacking general_linear
+dsbmip,easy,1886,192,0,1694,1182,–,aggregations precedence variable_bound set_partitioning mixed_binary
+air03,easy,10757,10757,0,0,124,air,binary aggregations set_partitioning
+mod008inf,easy,319,319,0,0,7,mod,infeasible binary knapsack mixed_binary
+neos-848198,open,10164,462,0,9702,924,neos-pseudoapplication-3,mixed_binary
+fiball,easy,34219,33960,258,1,3707,–,benchmark decomposition benchmark_suitable aggregations precedence set_partitioning general_linear
+neos-807639,easy,1030,80,0,950,1541,neos-pseudoapplication-79,benchmark_suitable aggregations variable_bound set_packing mixed_binary general_linear
+a2c1s1,easy,3648,192,0,3456,3312,c1s1,benchmark_suitable aggregations variable_bound mixed_binary
+neos-555884,easy,3815,3800,15,0,4331,neos-pseudoapplication-32,decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality equation_knapsack binpacking mixed_binary general_linear
+Test3,easy,72215,33143,0,39072,50680,–,numerics aggregations variable_bound set_partitioning binpacking knapsack mixed_binary
+lrn,easy,7253,2455,0,4798,8491,–,numerics aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack knapsack mixed_binary
+neos-1516309,easy,4500,4500,0,0,489,neos-pseudoapplication-26,binary decomposition set_packing set_covering knapsack
+haprp,easy,1828,0,1828,0,1048,–,decomposition aggregations general_linear
+rout,easy,556,300,15,241,291,–,decomposition benchmark_suitable variable_bound set_packing integer_knapsack general_linear
+stein15inf,easy,15,15,0,0,37,stein,infeasible binary set_covering invariant_knapsack mixed_binary
+CMS750_4,easy,11697,7196,0,4501,16381,–,benchmark benchmark_suitable precedence invariant_knapsack mixed_binary
+neos-1599274,easy,4500,4500,0,0,1237,neos-pseudoapplication-26,binary decomposition set_packing set_covering knapsack
+nh97_potential,easy,1180,630,328,222,1916,–,benchmark_suitable mixed_binary general_linear
+neos859080,easy,160,80,80,0,164,neos-pseudoapplication-96,benchmark infeasible benchmark_suitable variable_bound general_linear
+mod011,easy,10958,96,0,10862,4480,mod,numerics aggregations variable_bound set_packing mixed_binary
+bley_xs1noM,open,3243,2360,883,0,3290,bley_x,numerics aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack knapsack mixed_binary general_linear
+neos-787933,easy,236376,236376,0,0,1897,neos-pseudoapplication-36,benchmark binary decomposition benchmark_suitable binpacking mixed_binary
+sp97ic,easy,12497,12497,0,0,1033,sp9,binary decomposition benchmark_suitable variable_bound set_packing set_covering mixed_binary
+air05,easy,7195,7195,0,0,426,air,benchmark binary benchmark_suitable set_partitioning
+blend2,easy,353,239,25,89,274,–,decomposition aggregations variable_bound general_linear
+bley_xs1,open,3243,2360,883,0,3290,bley_x,numerics aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack knapsack mixed_binary general_linear
+rococoC12-010001,hard,16741,16554,187,0,4636,rococo,decomposition precedence set_partitioning cardinality knapsack general_linear
+gr4x6,easy,48,24,0,24,34,–,variable_bound mixed_binary
+n6-3,easy,7178,0,222,6956,2760,nxy-z,decomposition benchmark_suitable aggregations mixed_binary general_linear
+h50x2450,easy,4900,2450,0,2450,2549,fixed-cost-network-flow,decomposition benchmark_suitable variable_bound set_partitioning mixed_binary
+bley_xs2,easy,2515,1632,883,0,2257,bley_x,numerics aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack knapsack mixed_binary general_linear
+neos-780889,easy,182700,182700,0,0,73910,neos-pseudoapplication-94,binary benchmark_suitable aggregations set_partitioning cardinality mixed_binary
+ivu59,open,2569996,2569996,0,0,3436,ivu,binary set_partitioning
+neos-956971,easy,57756,57756,0,0,2527,neos-pseudoapplication-48,binary benchmark_suitable precedence set_packing invariant_knapsack binpacking knapsack
+blp-ic98,easy,13640,13550,0,90,717,blp,benchmark decomposition benchmark_suitable set_packing mixed_binary general_linear
+n7-3,easy,5626,0,174,5452,2336,nxy-z,decomposition benchmark_suitable aggregations mixed_binary general_linear
+germany50-UUM,hard,6971,0,88,6883,2088,network_design,decomposition aggregations mixed_binary general_linear
+mzzv42z,easy,11717,11482,235,0,10460,–,benchmark benchmark_suitable precedence variable_bound set_partitioning set_packing cardinality general_linear
+enlight8,easy,128,64,64,0,64,enlight,equation_knapsack general_linear
+p0201,easy,201,201,0,0,133,pfour,binary set_packing set_covering invariant_knapsack knapsack mixed_binary
+neos-876808,easy,87268,87268,0,0,85808,neos-pseudoapplication-62,binary decomposition benchmark_suitable aggregations set_packing set_covering invariant_knapsack knapsack mixed_binary
+nsa,easy,388,36,0,352,1297,–,decomposition benchmark_suitable aggregations mixed_binary
+neos-1367061,easy,36600,625,350,35625,102750,neos-pseudoapplication-76,benchmark_suitable variable_bound mixed_binary general_linear
+30_70_45_095_98,easy,10990,10989,0,1,12471,30_70,binary decomposition benchmark_suitable precedence variable_bound set_covering mixed_binary
+neos-933562,easy,3032,3024,0,8,3200,neos-pseudoapplication-94,benchmark_suitable aggregations set_partitioning set_packing mixed_binary
+nu25-pr12,easy,5868,5832,36,0,2313,nus-prxy,benchmark decomposition benchmark_suitable aggregations variable_bound cardinality general_linear
+neos-565672,easy,190589,175361,0,15228,318334,neos-pseudoapplication-82,numerics precedence variable_bound invariant_knapsack mixed_binary
+nu120-pr12,easy,5868,5832,36,0,2313,nus-prxy,decomposition aggregations variable_bound cardinality general_linear
+mik-250-20-75-5,easy,270,75,175,20,195,mik_250,general_linear
+misc05inf,easy,136,74,0,62,301,misc,infeasible variable_bound set_partitioning set_covering cardinality mixed_binary general_linear
+neos-911970,easy,888,840,0,48,107,neos-pseudoapplication-70,benchmark benchmark_suitable set_partitioning set_covering mixed_binary
+neos-1420790,open,4926,540,0,4386,2310,neos-pseudoapplication-9,decomposition set_partitioning mixed_binary
+neos-1067731,easy,8779,6330,0,2449,3423,neos-pseudoapplication-11,benchmark_suitable aggregations set_partitioning mixed_binary
+markshare1,easy,62,50,0,12,6,markshare,benchmark_suitable integer_knapsack general_linear
+mik-250-20-75-3,easy,270,75,175,20,195,mik_250,general_linear
+neos-914441,easy,15007,15006,0,1,15129,neos-pseudoapplication-75,decomposition numerics precedence set_partitioning cardinality mixed_binary
+irp,easy,20315,20315,0,0,39,–,benchmark binary benchmark_suitable set_partitioning
+neos-1324574,easy,5256,5256,0,0,5904,neos-pseudoapplication-99,binary decomposition benchmark_suitable aggregations precedence cardinality
+g503inf,easy,48,24,0,24,41,–,infeasible variable_bound binpacking knapsack mixed_binary
+neos22,easy,3240,454,0,2786,5208,neos-pseudoapplication-27,decomposition precedence variable_bound mixed_binary
+berlin,easy,5304,2652,0,2652,2704,–,decomposition benchmark_suitable variable_bound mixed_binary
+seymour1,easy,1372,451,0,921,4944,–,benchmark benchmark_suitable variable_bound set_covering mixed_binary
+h80x6320d,easy,12640,6320,0,6320,6558,fixed-cost-network-flow,benchmark decomposition benchmark_suitable variable_bound set_partitioning set_packing mixed_binary
+neos-848589,easy,550539,747,0,549792,1484,neos-pseudoapplication-77,benchmark benchmark_suitable cardinality mixed_binary
+neos-829552,easy,40971,40971,0,0,5153,neos-pseudoapplication-95,binary numerics precedence set_partitioning cardinality invariant_knapsack
+neos-1456979,easy,4605,4245,180,180,6770,neos-pseudoapplication-102,benchmark decomposition benchmark_suitable variable_bound set_partitioning set_packing cardinality knapsack mixed_binary general_linear
+p200x1188c,easy,2376,1188,0,1188,1388,pr_product,benchmark decomposition benchmark_suitable variable_bound mixed_binary
+b1c1s1,easy,3872,288,0,3584,3904,c1s1,benchmark benchmark_suitable aggregations variable_bound mixed_binary
+neos-1445743,easy,20344,2150,0,18194,2148,neos-pseudoapplication-88,benchmark_suitable aggregations invariant_knapsack mixed_binary
+markshare2,hard,74,60,0,14,7,markshare,benchmark benchmark_suitable integer_knapsack general_linear
+neos-957143,easy,57756,57756,0,0,2767,neos-pseudoapplication-48,binary benchmark_suitable precedence set_packing invariant_knapsack binpacking knapsack
+manna81,easy,3321,18,3303,0,6480,–,variable_bound
+neos-827015,easy,79347,79347,0,0,7688,neos-pseudoapplication-95,binary numerics precedence set_partitioning cardinality invariant_knapsack
+bc1,easy,1751,252,0,1499,1913,bc,numerics variable_bound set_packing mixed_binary
+icir97_potential,hard,2112,1235,422,455,3314,–,precedence mixed_binary general_linear
+swath2,easy,6805,2406,0,4399,884,swath,benchmark_suitable mixed_binary
+ger50-17-trans-dfn-3t,open,22414,0,18062,4352,499,ger50,mixed_binary general_linear
+mas74,easy,151,150,0,1,13,–,benchmark benchmark_suitable invariant_knapsack mixed_binary
+neos-799716,easy,30619,910,0,29709,40418,neos-pseudoapplication-1,numerics aggregations precedence variable_bound set_partitioning set_packing cardinality mixed_binary
+bienst1,easy,505,28,0,477,576,–,decomposition benchmark_suitable precedence variable_bound cardinality mixed_binary
+neos-826224,easy,41820,27540,0,14280,17266,neos-pseudoapplication-87,decomposition set_partitioning set_packing cardinality binpacking mixed_binary
+fiber,easy,1298,1254,0,44,363,–,decomposition aggregations set_partitioning cardinality general_linear
+nexp-150-20-8-5,easy,20115,17880,0,2235,4620,exp_and_fc,benchmark benchmark_suitable set_packing mixed_binary
+prod1,easy,250,149,0,101,208,–,benchmark_suitable variable_bound set_partitioning set_covering mixed_binary
+arki001,easy,1388,442,96,850,1048,–,numerics variable_bound set_packing invariant_knapsack integer_knapsack mixed_binary general_linear
+rd-rplusc-21,easy,622,457,0,165,125899,–,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning mixed_binary
+ran12x21,easy,504,252,0,252,285,ran,decomposition benchmark_suitable variable_bound mixed_binary
+neos-595904,easy,4508,1148,0,3360,2452,neos-pseudoapplication-43,decomposition benchmark_suitable set_partitioning mixed_binary
+exp-1-500-5-5,easy,990,250,0,740,550,exp_and_fc,benchmark benchmark_suitable variable_bound set_packing mixed_binary
+neos-480878,easy,534,189,0,345,1321,neos-pseudoapplication-76,benchmark_suitable variable_bound set_partitioning set_packing invariant_knapsack mixed_binary
+beasleyC1,easy,2500,1250,0,1250,1750,beasley,decomposition aggregations variable_bound mixed_binary
+ns2071214,easy,2720,2220,0,500,6250,neos-pseudoapplication-46,benchmark_suitable precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack mixed_binary
+30_70_45_05_100,easy,10772,10771,0,1,12050,30_70,binary decomposition benchmark_suitable precedence variable_bound set_covering mixed_binary
+qnet1,easy,1541,1288,129,124,503,–,aggregations precedence variable_bound set_partitioning set_covering cardinality general_linear
+ds,hard,67732,67732,0,0,656,–,binary set_partitioning
+neos-953928,easy,23305,23305,0,0,12498,neos-pseudoapplication-13,binary decomposition benchmark_suitable precedence set_packing invariant_knapsack binpacking knapsack
+markshare_4_0,easy,34,30,0,4,4,markshare,benchmark benchmark_suitable integer_knapsack general_linear
+khb05250,easy,1350,24,0,1326,101,–,variable_bound mixed_binary
+nexp-50-20-1-1,easy,490,245,0,245,540,exp_and_fc,decomposition variable_bound mixed_binary
+qap10,easy,4150,4150,0,0,1820,–,benchmark binary benchmark_suitable set_partitioning
+k16x240b,easy,480,240,0,240,256,fixed-cost-network-flow,decomposition benchmark_suitable variable_bound mixed_binary
+cost266-UUE,easy,4161,171,0,3990,1446,network_design,benchmark decomposition benchmark_suitable aggregations set_packing mixed_binary
+neos-850681,easy,2594,2479,16,99,2067,neos-pseudoapplication-12,benchmark_suitable aggregations variable_bound set_partitioning set_packing invariant_knapsack general_linear
+core4284-1064,open,21714,21705,0,9,4287,core,binary variable_bound set_covering invariant_knapsack
+p500x2988d,easy,5976,2988,0,2988,3488,pr_product,decomposition variable_bound mixed_binary
+neos-935234,easy,10309,7530,0,2779,9568,neos-pseudoapplication-34,benchmark_suitable precedence set_packing invariant_knapsack integer_knapsack mixed_binary general_linear
+mik-250-20-75-2,easy,270,75,175,20,195,mik_250,general_linear
+opt1217,easy,769,768,0,1,64,–,set_partitioning mixed_binary
+22433,easy,429,231,0,198,198,–,mixed_binary general_linear
+nexp-50-20-4-2,easy,1225,980,0,245,540,exp_and_fc,decomposition set_packing mixed_binary
+neos-631517,easy,1090,859,0,231,351,neos-pseudoapplication-70,benchmark_suitable aggregations set_partitioning mixed_binary
+dell,easy,626,105,0,521,500,–,infeasible aggregations precedence variable_bound mixed_binary
+neos-1430701,easy,312,156,0,156,668,neos-pseudoapplication-8,decomposition benchmark_suitable variable_bound mixed_binary
+ic97_tension,easy,703,176,4,523,319,–,benchmark_suitable aggregations mixed_binary general_linear
+ab69-40-100,easy,12622,12622,0,0,11911,ab,binary decomposition numerics precedence set_packing
+neos-1593097,easy,18460,18200,0,260,798,neos-pseudoapplication-77,decomposition benchmark_suitable set_partitioning set_packing knapsack general_linear
+neos-948346,easy,57855,57855,0,0,1570,neos-pseudoapplication-48,binary benchmark_suitable set_packing invariant_knapsack binpacking knapsack
+neos-873061,easy,175288,87644,0,87644,93360,neos-pseudoapplication-61,benchmark decomposition benchmark_suitable precedence variable_bound mixed_binary
+mas76,easy,151,150,0,1,12,–,benchmark benchmark_suitable invariant_knapsack mixed_binary
+neos-1445532,easy,14406,1999,0,12407,1924,neos-pseudoapplication-88,aggregations invariant_knapsack mixed_binary
+mc7,easy,3040,1520,0,1520,1920,mc,decomposition benchmark_suitable variable_bound mixed_binary
+mtest4ma,easy,1950,975,0,975,1174,–,decomposition variable_bound set_packing mixed_binary
+neos-932721,easy,22266,21825,0,441,18085,neos-pseudoapplication-56,decomposition precedence variable_bound set_packing invariant_knapsack mixed_binary
+ab71-20-100,easy,6689,6689,0,0,6380,ab,binary decomposition numerics precedence set_packing
+h80x6320,easy,12640,6320,0,6320,79,fixed-cost-network-flow,binary decomposition set_partitioning
+neos8,easy,23228,23224,4,0,46324,neos-pseudoapplication-15,benchmark benchmark_suitable precedence set_packing cardinality invariant_knapsack binpacking general_linear
+brasil,easy,6612,3306,0,3306,3364,–,decomposition benchmark_suitable variable_bound mixed_binary
+ab51-40-100,easy,12675,12675,0,0,11893,ab,binary decomposition numerics precedence set_packing
+neos-1603965,easy,15003,7999,0,7004,28984,neos-pseudoapplication-35,decomposition numerics precedence variable_bound invariant_knapsack mixed_binary
+prod2,easy,301,200,0,101,211,–,benchmark_suitable variable_bound set_partitioning mixed_binary
+neos-1061020,easy,14010,10333,3598,79,10618,neos-pseudoapplication-11,numerics aggregations set_partitioning cardinality general_linear
+10teams,easy,2025,1800,0,225,230,–,binary set_partitioning set_packing invariant_knapsack
+neos-1445738,easy,20631,2150,0,18481,2145,neos-pseudoapplication-88,benchmark_suitable aggregations invariant_knapsack mixed_binary
+neos2,easy,2101,1040,0,1061,1103,neos-pseudoapplication-93,decomposition benchmark_suitable precedence variable_bound set_partitioning mixed_binary
+n370b,open,10000,5000,0,5000,5150,n37,decomposition variable_bound mixed_binary
+aligninq,easy,1831,1830,0,1,340,–,benchmark_suitable invariant_knapsack mixed_binary general_linear
+beasleyC2,easy,2500,1250,0,1250,1750,beasley,decomposition benchmark_suitable aggregations variable_bound mixed_binary
+gt2,easy,188,24,164,0,29,–,set_packing integer_knapsack general_linear
+neos-983171,easy,8965,6557,0,2408,6711,neos-pseudoapplication-34,benchmark_suitable precedence variable_bound set_packing invariant_knapsack integer_knapsack mixed_binary general_linear
+sp98ar,easy,15085,15085,0,0,1435,sp9,benchmark binary benchmark_suitable variable_bound set_packing set_covering mixed_binary
+neos4,easy,22884,17172,0,5712,38577,neos-pseudoapplication-65,decomposition numerics aggregations precedence variable_bound set_packing mixed_binary
+neos-691058,easy,3006,1755,0,1251,2667,neos-pseudoapplication-110,benchmark_suitable set_partitioning cardinality mixed_binary
+n13-3,easy,3472,0,186,3286,1723,nxy-z,decomposition benchmark_suitable aggregations mixed_binary general_linear
+mik-250-20-75-1,easy,270,75,175,20,195,mik_250,general_linear
+23588,easy,368,231,0,137,137,–,mixed_binary general_linear
+stein45inf,easy,45,45,0,0,332,stein,infeasible binary variable_bound set_covering invariant_knapsack mixed_binary
+blp-ir98,easy,6097,6031,0,66,486,blp,decomposition benchmark_suitable set_packing equation_knapsack mixed_binary general_linear
+ran13x13,easy,338,169,0,169,195,ran,decomposition benchmark_suitable variable_bound mixed_binary
+stein9inf,easy,9,9,0,0,14,stein,infeasible binary set_covering invariant_knapsack mixed_binary
+neos-860300,easy,1385,1384,0,1,850,neos-pseudoapplication-23,benchmark benchmark_suitable set_partitioning set_packing set_covering invariant_knapsack general_linear
+r50x360,easy,720,360,0,360,410,pr_product,decomposition benchmark_suitable aggregations variable_bound mixed_binary
+nh97_tension,easy,1576,257,361,958,737,–,benchmark_suitable aggregations mixed_binary general_linear
+g200x740,easy,1480,740,0,740,940,fixed-cost-network-flow,decomposition benchmark_suitable variable_bound mixed_binary
+rlp1,easy,461,450,0,11,68,–,benchmark_suitable cardinality mixed_binary
+neos-1445765,easy,20617,2150,0,18467,2147,neos-pseudoapplication-88,benchmark benchmark_suitable aggregations invariant_knapsack mixed_binary
+tr12-30,easy,1080,360,0,720,750,–,benchmark decomposition benchmark_suitable aggregations variable_bound mixed_binary
+eilC76-2,easy,28599,28599,0,0,75,eil,binary benchmark_suitable set_partitioning
+nexp-150-20-1-5,easy,4470,2235,0,2235,4620,exp_and_fc,decomposition variable_bound mixed_binary
+rococoC11-010100,easy,12321,12155,166,0,4010,rococo,decomposition aggregations precedence set_partitioning cardinality invariant_knapsack general_linear
+neos-585192,easy,2597,1044,0,1553,2628,neos-pseudoapplication-92,numerics aggregations precedence variable_bound mixed_binary
+neos5,easy,63,53,0,10,63,neos-pseudoapplication-21,benchmark benchmark_suitable mixed_binary
+neos-1171448,easy,4914,2457,0,2457,13206,neos-pseudoapplication-8,benchmark benchmark_suitable variable_bound invariant_knapsack mixed_binary
+icir97_tension,easy,2494,262,573,1659,1203,–,benchmark benchmark_suitable aggregations mixed_binary general_linear
+mod010,easy,2655,2655,0,0,146,mod,binary set_partitioning cardinality binpacking
+flugpl,easy,18,0,11,7,18,–,aggregations variable_bound general_linear
+neos-498623,easy,9861,8500,0,1361,2047,neos-pseudoapplication-5,benchmark_suitable aggregations variable_bound set_partitioning set_packing mixed_binary general_linear
+n3707,open,10000,5000,0,5000,5150,n37,decomposition variable_bound mixed_binary
+bc,easy,1751,483,0,1268,1913,bc,numerics variable_bound set_packing mixed_binary general_linear
+disctom,easy,10000,10000,0,0,399,–,binary set_partitioning cardinality
+dcmulti,easy,548,75,0,473,290,–,decomposition precedence variable_bound set_packing cardinality invariant_knapsack mixed_binary
+neos-555343,easy,3815,3800,15,0,3326,neos-pseudoapplication-15,decomposition benchmark_suitable aggregations precedence invariant_knapsack equation_knapsack binpacking mixed_binary general_linear
+core2586-950,open,13226,13215,0,11,2589,core,binary variable_bound set_covering invariant_knapsack
+neos-1223462,easy,5495,5180,315,0,5890,neos-pseudoapplication-12,benchmark_suitable variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack knapsack general_linear
+neos-960392,easy,59376,59376,0,0,4744,neos-pseudoapplication-94,benchmark binary benchmark_suitable precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking knapsack
+neos-574665,easy,740,184,64,492,3790,neos-pseudoapplication-78,decomposition aggregations variable_bound set_covering invariant_knapsack integer_knapsack mixed_binary general_linear
+cap6000,easy,6000,6000,0,0,2176,–,binary decomposition aggregations precedence variable_bound set_partitioning set_packing knapsack
+n3709,open,10000,5000,0,5000,5150,n37,decomposition variable_bound mixed_binary
+enlight_hard,easy,200,100,100,0,100,enlight,benchmark benchmark_suitable equation_knapsack general_linear
+misc04inf,easy,4897,30,0,4867,1726,misc,infeasible aggregations precedence variable_bound set_packing mixed_binary general_linear
+swath3,easy,6805,2706,0,4099,884,swath,benchmark benchmark_suitable mixed_binary
+sp150x300d,easy,600,300,0,300,450,sp_product,benchmark decomposition benchmark_suitable aggregations variable_bound mixed_binary
+dfn-bwin-DBE,open,3285,2475,0,810,235,network_design,set_packing mixed_binary
+mik-250-20-75-4,easy,270,75,175,20,195,mik_250,benchmark benchmark_suitable general_linear
+timtab1CUTS,easy,397,77,94,226,371,timtab,benchmark_suitable aggregations precedence variable_bound invariant_knapsack mixed_binary general_linear
+dano3_3,easy,13873,69,0,13804,3202,dano,benchmark benchmark_suitable variable_bound cardinality mixed_binary
+p500x2988c,easy,5976,2988,0,2988,3488,pr_product,decomposition variable_bound mixed_binary
+neos-1420546,open,26055,1125,0,24930,12671,neos-pseudoapplication-9,decomposition set_partitioning mixed_binary
+neos-827175,easy,32504,21350,0,11154,14187,neos-pseudoapplication-87,benchmark decomposition benchmark_suitable aggregations set_partitioning set_packing cardinality binpacking mixed_binary general_linear
+nu4-pr9,easy,7350,7308,42,0,2220,nus-prxy,decomposition numerics aggregations variable_bound cardinality general_linear
+nsrand-ipx,easy,6621,6620,0,1,735,–,benchmark_suitable set_packing set_covering mixed_binary
+mc8,easy,3040,1520,0,1520,1920,mc,decomposition benchmark_suitable variable_bound mixed_binary
+neos-913984,easy,76000,76000,0,0,1076,neos-pseudoapplication-2,binary decomposition set_partitioning mixed_binary
+neos-1582420,easy,10100,10000,100,0,10180,neos-pseudoapplication-10,benchmark decomposition benchmark_suitable variable_bound set_covering integer_knapsack general_linear
+neos-1423785,open,21506,1920,0,19586,25721,neos-pseudoapplication-98,aggregations precedence variable_bound mixed_binary
+qnet1_o,easy,1541,1288,129,124,456,–,decomposition aggregations precedence variable_bound set_partitioning cardinality general_linear
+ger50-17-trans-pop-3t,open,22414,0,18062,4352,499,ger50,mixed_binary general_linear
+neos-503737,easy,2850,2500,0,350,500,neos-pseudoapplication-47,benchmark_suitable set_partitioning mixed_binary
+mitre,easy,10724,10724,0,0,2054,–,binary decomposition set_partitioning set_covering invariant_knapsack mixed_binary
+nu120-pr9,easy,7350,7308,42,0,2220,nus-prxy,decomposition numerics aggregations variable_bound cardinality general_linear
+ab72-40-100,easy,12370,12370,0,0,11671,ab,binary decomposition numerics precedence set_packing
+neos-954925,easy,84718,84718,0,0,2989,neos-pseudoapplication-48,binary precedence set_packing invariant_knapsack binpacking knapsack
+neos-1330346,easy,2664,2664,0,0,4248,neos-pseudoapplication-49,binary decomposition benchmark_suitable aggregations precedence variable_bound cardinality
+fast0507,easy,63009,63009,0,0,507,–,benchmark binary benchmark_suitable variable_bound set_covering
+neos-578379,easy,17010,17010,0,0,21703,neos-pseudoapplication-42,binary feasibility benchmark_suitable aggregations variable_bound set_partitioning set_packing cardinality
+neos-950242,easy,5760,5520,240,0,34224,neos-pseudoapplication-72,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_covering invariant_knapsack general_linear
+neos-872648,easy,175219,87575,0,87644,93291,neos-pseudoapplication-61,decomposition precedence variable_bound mixed_binary
+neos-662469,easy,18235,17907,328,0,1085,neos-pseudoapplication-73,benchmark benchmark_suitable variable_bound set_packing set_covering binpacking knapsack integer_knapsack general_linear
+ta1-UUM,easy,2288,0,605,1683,439,network_design,decomposition numerics aggregations mixed_binary general_linear
+neos-525149,easy,3640,3600,0,40,144120,neos-pseudoapplication-110,decomposition set_partitioning mixed_binary
+ab67-40-100,easy,12812,12812,0,0,12092,ab,binary decomposition numerics precedence set_packing
+ns4-pr6,easy,6919,0,37,6882,2639,nus-prxy,decomposition aggregations variable_bound mixed_binary general_linear
+ger50-17-ptp-pop-6t,hard,4892,0,540,4352,545,ger50,mixed_binary general_linear
+ger50-17-ptp-pop-3t,open,4892,0,540,4352,545,ger50,mixed_binary general_linear
+enlight11,easy,242,121,121,0,121,enlight,infeasible equation_knapsack general_linear
+ns2034125,easy,12000,9000,0,3000,14401,neos-pseudoapplication-67,numerics precedence variable_bound invariant_knapsack mixed_binary
+gen,easy,870,144,6,720,780,–,decomposition variable_bound integer_knapsack mixed_binary general_linear
+dano3_5,easy,13873,115,0,13758,3202,dano,benchmark benchmark_suitable variable_bound cardinality mixed_binary
+neos-633273,easy,11154,11154,0,0,21781,neos-pseudoapplication-10,binary aggregations set_partitioning cardinality invariant_knapsack
+neos-957323,easy,57756,57756,0,0,3757,neos-pseudoapplication-48,benchmark binary benchmark_suitable precedence variable_bound set_packing invariant_knapsack binpacking knapsack
+rentacar,easy,9557,55,0,9502,6803,–,aggregations precedence variable_bound mixed_binary
+neos9,easy,81408,2099,0,79309,31600,neos-pseudoapplication-5,decomposition benchmark_suitable variable_bound set_packing mixed_binary
+neos17,easy,535,300,0,235,486,neos-pseudoapplication-66,benchmark benchmark_suitable mixed_binary
+trento1,easy,7687,6415,0,1272,1265,–,benchmark benchmark_suitable mixed_binary general_linear
+railway_8_1_0,easy,1796,1177,0,619,2527,–,benchmark_suitable precedence invariant_knapsack mixed_binary
+nw04,easy,87482,87482,0,0,36,–,benchmark binary benchmark_suitable set_partitioning
+acc-tight2,easy,1620,1620,0,0,2520,acc-tight,binary benchmark_suitable precedence set_partitioning set_packing set_covering cardinality invariant_knapsack
+neos-820879,easy,9522,9522,0,0,361,neos-pseudoapplication-23,binary benchmark_suitable set_partitioning set_covering cardinality knapsack mixed_binary
+neos-585467,easy,2116,846,0,1270,2166,neos-pseudoapplication-92,numerics aggregations precedence variable_bound mixed_binary
+enlight4,easy,32,16,16,0,16,enlight,infeasible equation_knapsack general_linear
+swath1,easy,6805,2306,0,4499,884,swath,benchmark benchmark_suitable mixed_binary
+beavma,easy,390,195,0,195,372,–,decomposition aggregations variable_bound set_packing mixed_binary
+neos-619167,easy,3452,400,0,3052,6800,neos-pseudoapplication-83,decomposition numerics precedence variable_bound mixed_binary
+aflow30a,easy,842,421,0,421,479,aflow,decomposition benchmark_suitable variable_bound set_partitioning mixed_binary
+neos-1354092,easy,13702,13282,420,0,3135,neos-pseudoapplication-47,benchmark decomposition benchmark_suitable variable_bound set_partitioning general_linear
+liu,open,1156,1089,0,67,2178,–,precedence mixed_binary
+maxgasflow,easy,7437,2456,0,4981,7160,–,decomposition numerics aggregations variable_bound mixed_binary
+ns1830653,easy,1629,1458,0,171,2932,neos-pseudoapplication-110,benchmark benchmark_suitable variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+p2m2p1m1p0n100,easy,100,100,0,0,1,–,infeasible binary benchmark_suitable knapsack mixed_binary
+dolom1,hard,11612,9720,0,1892,1803,–,mixed_binary general_linear
+rmatr200-p10,easy,35254,200,0,35054,35055,rmatr,cardinality mixed_binary
+var-smallemery-m6j6,easy,5608,5606,0,2,13416,–,benchmark benchmark_suitable precedence invariant_knapsack mixed_binary
+lectsched-3,easy,25776,25319,457,0,45262,lectsched,feasibility benchmark_suitable aggregations precedence variable_bound integer_knapsack general_linear
+stp3d,hard,204880,204880,0,0,159488,–,binary decomposition aggregations precedence variable_bound set_partitioning set_packing cardinality
+map06,easy,164547,146,0,164401,328818,map,benchmark_suitable precedence variable_bound knapsack mixed_binary
+usafa,easy,228648,216357,12291,0,1377561,–,aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking integer_knapsack general_linear
+acc-tight5,easy,1339,1339,0,0,3052,acc-tight,binary benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack mixed_binary
+ponderthis0517-inf,easy,975,975,0,0,78,–,infeasible binary feasibility benchmark_suitable set_partitioning set_packing
+hawaiiv10-130,easy,685130,578444,0,106686,1388052,–,numerics aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack mixed_binary
+neos6,easy,8786,8340,0,446,1036,neos-pseudoapplication-47,benchmark_suitable set_packing set_covering invariant_knapsack knapsack mixed_binary
+s250r10,easy,273142,273139,0,3,10962,Spinoza,benchmark benchmark_suitable aggregations set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+mzzv11,easy,10240,9989,251,0,9499,–,benchmark benchmark_suitable variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack general_linear
+neos-1605061,easy,4111,3570,0,541,3474,neos-pseudoapplication-5,benchmark_suitable set_partitioning set_covering invariant_knapsack mixed_binary
+ci-s4,easy,745,355,150,240,26159,–,decomposition benchmark_suitable aggregations precedence variable_bound mixed_binary general_linear
+netdiversion,easy,129180,129180,0,0,119589,–,benchmark binary benchmark_suitable precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack
+pb-market-split8-70-4,hard,71,71,0,0,17,pb-,binary feasibility knapsack mixed_binary
+pb-gfrd-pnc,open,27888,27888,0,0,874,pb-,binary equation_knapsack binpacking knapsack
+pb-grow22,open,25124,25124,0,0,1320,pb-,binary equation_knapsack knapsack
+pb-fit2d,easy,118500,118500,0,0,10525,pb-,binary decomposition benchmark_suitable equation_knapsack binpacking knapsack
+probportfolio,hard,320,300,0,20,302,–,invariant_knapsack mixed_binary
+nsr8k,open,38356,32040,0,6316,6284,–,mixed_binary general_linear
+t1722,open,36630,36630,0,0,338,–,binary set_partitioning
+neos-5044663-wairoa,open,63540,0,44513,19027,21479,neos-pseudoapplication-53,aggregations integer_knapsack general_linear
+berlin_5_8_0,easy,1083,794,0,289,1532,–,precedence invariant_knapsack mixed_binary
+mkc,easy,5325,5323,0,2,3411,–,decomposition precedence variable_bound set_packing invariant_knapsack binpacking mixed_binary
+allcolor10,hard,14872,476,13776,620,34014,allcolor,decomposition aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+datt256,open,262144,262144,0,0,11077,–,no_solution binary set_partitioning cardinality
+sp98ir,easy,1680,992,688,0,1531,sp9,decomposition benchmark_suitable precedence variable_bound set_covering binpacking knapsack mixed_binary general_linear
+bts4-cta,hard,75400,2260,0,73140,45350,cta,decomposition numerics variable_bound mixed_binary
+australia-abs-cta,easy,49758,918,0,48840,3946,cta,decomposition numerics aggregations variable_bound mixed_binary
+cbs-cta,easy,24793,2467,0,22326,10112,cta,benchmark decomposition benchmark_suitable variable_bound mixed_binary
+dale-cta,easy,37951,4923,0,33028,20097,cta,decomposition numerics variable_bound mixed_binary
+osorio-cta,easy,20409,7,0,20402,230,cta,numerics variable_bound mixed_binary
+neos-933966,easy,31762,27982,0,3780,12047,neos-pseudoapplication-34,benchmark benchmark_suitable precedence variable_bound set_packing invariant_knapsack mixed_binary
+cvs08r139-94,easy,1864,1864,0,0,2398,cvs,binary decomposition benchmark_suitable precedence set_packing invariant_knapsack
+breastcancer-regularized,easy,715,692,14,9,723,ustun,numerics variable_bound general_linear
+mushroom-best,easy,8468,8237,118,113,8580,ustun,benchmark benchmark_suitable variable_bound general_linear
+adult-max5features,hard,32674,32597,41,36,32709,ustun,variable_bound general_linear
+adult-regularized,hard,32674,32597,41,36,32709,ustun,variable_bound general_linear
+sct2,easy,5885,2872,0,3013,2151,sct,benchmark benchmark_suitable precedence invariant_knapsack knapsack mixed_binary general_linear
+sct31,easy,8515,5520,0,2995,3932,sct,aggregations precedence invariant_knapsack knapsack mixed_binary general_linear
+fhnw-sq3,hard,2450,2401,49,0,167,fhnw-sq,infeasible feasibility precedence set_partitioning integer_knapsack general_linear
+fhnw-sq2,hard,650,625,25,0,91,fhnw-sq,feasibility precedence set_partitioning integer_knapsack general_linear
+nucorsav,open,55410,49360,0,6050,1812472,–,precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+neos-1442119,easy,728,364,0,364,1524,neos-pseudoapplication-8,decomposition benchmark_suitable variable_bound mixed_binary
+supportcase38,open,6296679,2505,0,6294174,4231124,–,numerics aggregations precedence variable_bound mixed_binary
+neos-686190,easy,3660,3600,60,0,3664,neos-pseudoapplication-60,benchmark_suitable precedence variable_bound set_partitioning set_covering general_linear
+sorrell7,open,2048,2048,0,0,78848,independentset,binary variable_bound
+sorrell3,easy,1024,1024,0,0,169162,independentset,benchmark binary benchmark_suitable variable_bound
+sorrell4,hard,2048,2048,0,0,504451,independentset,binary variable_bound
+sorrell8,easy,2046,2046,0,0,18944,independentset,binary decomposition variable_bound
+bnatt400,easy,3600,3600,0,0,5614,bnatt,benchmark binary benchmark_suitable precedence set_covering invariant_knapsack binpacking knapsack
+tbfp-network,easy,72747,72747,0,0,2436,–,benchmark binary benchmark_suitable set_partitioning cardinality
+tbfp-bigm,hard,2406,2404,0,2,35999,–,variable_bound set_partitioning
+glass-sc,easy,214,214,0,0,6119,maxfeassub,benchmark binary benchmark_suitable set_covering
+physiciansched6-1,easy,126204,104778,0,21426,175664,physiciansched,decomposition benchmark_suitable precedence variable_bound set_packing set_covering invariant_knapsack binpacking knapsack mixed_binary general_linear
+physiciansched6-2,easy,111827,109346,0,2481,168336,physiciansched,benchmark decomposition benchmark_suitable precedence variable_bound set_packing set_covering invariant_knapsack binpacking knapsack mixed_binary
+physiciansched5-3,easy,14488,11501,0,2987,31925,physiciansched,decomposition benchmark_suitable precedence variable_bound set_packing set_covering invariant_knapsack binpacking mixed_binary
+physiciansched3-3,easy,79555,72141,0,7414,266227,physiciansched,benchmark decomposition benchmark_suitable precedence variable_bound set_packing set_covering invariant_knapsack binpacking knapsack mixed_binary
+physiciansched3-4,easy,74119,65900,0,8219,239780,physiciansched,aggregations precedence variable_bound set_packing set_covering invariant_knapsack binpacking knapsack mixed_binary general_linear
+r4l4-02-tree-bounds-50,open,11468,1938,2830,6700,4768,–,aggregations mixed_binary general_linear
+neos-5013590-toitoi,easy,27061,27060,0,1,53957,neos-pseudoapplication-106,benchmark_suitable precedence variable_bound set_partitioning cardinality
+acc-tight4,easy,1620,1620,0,0,3285,acc-tight,binary benchmark_suitable precedence set_partitioning set_packing set_covering cardinality invariant_knapsack mixed_binary
+ex9,easy,10404,0,10404,0,40962,–,benchmark binary benchmark_suitable precedence set_partitioning invariant_knapsack
+buildingenergy,easy,154978,0,26287,128691,277594,–,benchmark benchmark_suitable aggregations precedence variable_bound mixed_binary general_linear
+b2c1s1,easy,3872,288,0,3584,3904,c1s1,aggregations variable_bound mixed_binary
+loopha13,easy,19356,18150,0,1206,23758,–,benchmark_suitable aggregations precedence variable_bound invariant_knapsack mixed_binary
+allcolor58,open,84376,2492,78288,3596,197154,allcolor,decomposition aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+t1717,open,73885,73885,0,0,551,–,binary set_partitioning
+momentum1,easy,5174,2349,0,2825,42680,momentum,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning mixed_binary
+stockholm,open,20644,962,0,19682,57346,–,variable_bound mixed_binary
+dlr1,open,9142907,0,124217,9018690,1735470,–,aggregations precedence variable_bound invariant_knapsack mixed_binary general_linear
+dlr2,open,38868107,0,532697,38335410,7132926,–,numerics aggregations precedence variable_bound mixed_binary general_linear
+rocI-4-11,easy,6839,5192,1016,631,10883,rocI,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning mixed_binary general_linear
+rocII-5-11,easy,11523,11341,0,182,26897,rocI,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing mixed_binary
+rocII-8-11,open,18390,18106,0,284,42374,rocI,aggregations precedence variable_bound set_partitioning set_packing mixed_binary
+rocII-10-11,open,22968,22616,0,352,52692,rocI,aggregations precedence variable_bound set_partitioning set_packing mixed_binary
+rocI-3-11,easy,5132,3894,762,476,8165,rocI,numerics aggregations precedence variable_bound set_partitioning mixed_binary general_linear
+ns1849932,open,128521,128164,0,357,128880,neos-pseudoapplication-60,set_covering cardinality mixed_binary
+ns1760995,easy,17956,17822,0,134,615388,neos-pseudoapplication-12,benchmark benchmark_suitable precedence variable_bound set_partitioning set_packing cardinality mixed_binary
+ns1430538,hard,33616,1680,0,31936,34960,neos-pseudoapplication-76,decomposition precedence variable_bound mixed_binary
+ns1679495,open,341780,10580,0,331200,14928,neos-pseudoapplication-9,numerics precedence set_partitioning mixed_binary
+ns1690781,open,5736,2880,0,2856,11181,neos-pseudoapplication-8,variable_bound set_packing mixed_binary
+ns1828997,open,27275,27275,0,0,81725,neos-pseudoapplication-13,binary precedence variable_bound cardinality invariant_knapsack
+bab5,easy,21600,21600,0,0,4964,bab,binary decomposition benchmark_suitable aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack knapsack mixed_binary
+transportmoment,easy,9685,2456,0,7229,9616,–,numerics aggregations variable_bound mixed_binary
+mine-166-5,easy,830,830,0,0,8429,mine,binary benchmark_suitable precedence knapsack
+markshare_5_0,easy,45,40,0,5,5,markshare,benchmark_suitable integer_knapsack general_linear
+neos-3703351-marne,easy,8827,1382,0,7445,4123,neos-pseudoapplication-3,decomposition numerics variable_bound mixed_binary
+neos-2626858-aoos,easy,524,209,315,0,342,neos-pseudoapplication-7,infeasible decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+neos-3230511-yuna,easy,99472,99456,0,16,19335696,neos-pseudoapplication-4,precedence variable_bound set_partitioning set_covering invariant_knapsack mixed_binary
+neos-3610173-itata,easy,844,77,0,767,747,neos-pseudoapplication-91,precedence variable_bound mixed_binary general_linear
+neos-3665875-lesum,easy,3128,320,0,2808,3184,neos-pseudoapplication-9,benchmark_suitable set_covering invariant_knapsack mixed_binary
+neos-4960896-besbre,easy,6149,1809,0,4340,14793,neos-pseudoapplication-59,numerics precedence variable_bound set_packing mixed_binary
+neos-3135526-osun,easy,192,170,0,22,1546,neos-pseudoapplication-71,infeasible numerics precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack mixed_binary
+neos-5107597-kakapo,easy,3114,2976,0,138,6498,neos-pseudoapplication-54,benchmark benchmark_suitable aggregations precedence mixed_binary
+neos-4295773-pissa,hard,85126,85124,0,2,210116,neos-pseudoapplication-6,decomposition aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack knapsack mixed_binary
+neos-3065804-namu,easy,4741,2190,0,2551,3280,neos-pseudoapplication-41,numerics aggregations precedence variable_bound set_packing mixed_binary
+neos-5178119-nalagi,easy,4167,4068,0,99,6921,neos-pseudoapplication-62,benchmark_suitable precedence set_partitioning set_packing set_covering cardinality invariant_knapsack knapsack mixed_binary general_linear
+neos-5151569-mologa,open,108116,22230,0,85886,45671,neos-pseudoapplication-82,numerics aggregations set_packing mixed_binary
+neos-4322846-ryton,easy,108700,108699,0,1,104972,neos-pseudoapplication-6,decomposition benchmark_suitable aggregations precedence set_partitioning cardinality binpacking knapsack mixed_binary
+neos-5138690-middle,easy,562786,12418,0,550368,776608,neos-pseudoapplication-104,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-3761878-oglio,easy,6489,1312,0,5177,3871,neos-pseudoapplication-3,decomposition numerics variable_bound mixed_binary
+neos-4321076-ruwer,hard,361730,122,0,361608,509809,neos-pseudoapplication-98,aggregations variable_bound cardinality mixed_binary
+neos-3048764-nadi,easy,12360,9390,0,2970,3186,neos-pseudoapplication-43,decomposition numerics precedence variable_bound set_packing mixed_binary
+neos-5076235-embley,easy,49686,98,0,49588,63112,neos-pseudoapplication-17,decomposition benchmark_suitable aggregations mixed_binary
+neos-4232544-orira,open,87060,38280,5700,43080,180600,neos-pseudoapplication-57,numerics aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack integer_knapsack mixed_binary general_linear
+neos-5116085-kenana,easy,509236,12376,0,496860,690242,neos-pseudoapplication-24,benchmark_suitable variable_bound cardinality invariant_knapsack mixed_binary
+neos-4736745-arroux,easy,6216,1120,5096,0,1827,neos-pseudoapplication-37,decomposition benchmark_suitable precedence set_partitioning set_packing knapsack integer_knapsack general_linear
+neos-3218348-suir,easy,7022,7006,0,16,1320,neos-pseudoapplication-72,infeasible decomposition aggregations set_partitioning invariant_knapsack equation_knapsack mixed_binary
+neos-4535459-waipa,open,961401,640000,0,321401,163001,neos-pseudoapplication-67,precedence variable_bound set_partitioning mixed_binary
+neos-3699377-maori,easy,17233,1856,0,15377,5587,neos-pseudoapplication-3,decomposition numerics variable_bound mixed_binary
+neos-3530903-gauja,easy,2310,420,1890,0,220,neos-pseudoapplication-105,decomposition benchmark_suitable mixed_binary general_linear
+neos-3709489-menik,easy,48005,31506,15424,1075,59587,neos-pseudoapplication-44,aggregations precedence variable_bound set_packing set_covering cardinality invariant_knapsack binpacking mixed_binary general_linear
+neos-3592146-hawea,easy,4870,525,4345,0,995,neos-pseudoapplication-37,numerics aggregations variable_bound set_packing cardinality integer_knapsack general_linear
+neos-3594536-henty,open,22924,0,22924,0,21280,neos-pseudoapplication-83,decomposition aggregations variable_bound general_linear
+neos-4531126-vouga,open,169996,169996,0,0,7694,neos-pseudoapplication-87,binary decomposition numerics set_partitioning cardinality invariant_knapsack binpacking mixed_binary
+neos-5157194-moruya,easy,24557,13302,1681,9574,30175,neos-pseudoapplication-41,infeasible numerics aggregations variable_bound set_partitioning mixed_binary general_linear
+neos-5118834-korana,easy,470050,11410,0,458640,649124,neos-pseudoapplication-24,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-4532248-waihi,easy,86842,86841,0,1,167322,neos-pseudoapplication-6,benchmark benchmark_suitable aggregations precedence set_partitioning cardinality binpacking knapsack mixed_binary
+neos-4724674-aorere,easy,94145,87022,22,7101,137123,neos-pseudoapplication-30,benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack binpacking knapsack mixed_binary general_linear
+neos-3611447-jijia,easy,472,85,0,387,377,neos-pseudoapplication-91,precedence variable_bound mixed_binary general_linear
+neos-4954672-berkel,easy,1533,630,0,903,1848,neos-pseudoapplication-43,benchmark benchmark_suitable aggregations variable_bound mixed_binary
+neos-3208254-reiu,open,3154336,3743,0,3150593,9464908,neos-pseudoapplication-98,aggregations precedence variable_bound set_partitioning set_covering cardinality mixed_binary general_linear
+neos-3226448-wkra,easy,10012,10012,0,0,2208,neos-pseudoapplication-103,binary feasibility benchmark_suitable set_partitioning
+neos-3603137-hoteo,open,4003,3913,90,0,10510,neos-pseudoapplication-38,no_solution feasibility aggregations set_covering invariant_knapsack knapsack general_linear
+neos-3024952-loue,easy,3255,0,3255,0,3705,neos-pseudoapplication-86,benchmark decomposition benchmark_suitable precedence integer_knapsack general_linear
+neos-3148108-pahi,easy,12241,12241,0,0,154774,neos-pseudoapplication-49,binary decomposition aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack binpacking knapsack
+neos-4738912-atrato,easy,6216,1120,5096,0,1947,neos-pseudoapplication-37,benchmark decomposition benchmark_suitable precedence variable_bound set_partitioning set_packing knapsack integer_knapsack general_linear
+neos-3759587-noosa,easy,27029,4289,0,22740,72104,neos-pseudoapplication-61,benchmark_suitable precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking knapsack mixed_binary
+neos-3352863-ancoa,hard,20046,20045,0,1,169,neos-pseudoapplication-100,set_covering mixed_binary
+neos-4984115-canche,easy,268859,0,65,268794,180214,neos-pseudoapplication-69,numerics aggregations variable_bound mixed_binary general_linear
+neos-5081619-ganges,easy,66432,7900,0,58532,187024,neos-pseudoapplication-59,numerics aggregations precedence variable_bound set_packing mixed_binary
+neos-4230265-orari,open,32980,13380,10,19590,76374,neos-pseudoapplication-57,numerics aggregations precedence variable_bound set_covering invariant_knapsack mixed_binary general_linear
+neos-4285819-pedja,open,721438,686647,0,34791,1518618,neos-pseudoapplication-79,numerics aggregations precedence variable_bound set_partitioning invariant_knapsack mixed_binary
+neos-4300652-rahue,easy,33003,20900,0,12103,76992,neos-pseudoapplication-13,benchmark decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality knapsack mixed_binary
+neos-3656078-kumeu,easy,14870,9755,4455,660,17656,neos-pseudoapplication-44,benchmark benchmark_suitable aggregations precedence variable_bound set_packing cardinality invariant_knapsack knapsack mixed_binary general_linear
+neos-3610051-istra,easy,805,76,0,729,709,neos-pseudoapplication-91,precedence variable_bound mixed_binary general_linear
+neos-4972461-bolong,easy,245028,7428,0,237600,341424,neos-pseudoapplication-85,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-3229051-yass,easy,99472,99456,0,16,18846096,neos-pseudoapplication-23,precedence variable_bound set_partitioning set_covering invariant_knapsack mixed_binary
+neos-4722843-widden,easy,77723,73349,20,4354,113555,neos-pseudoapplication-30,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning invariant_knapsack binpacking knapsack mixed_binary general_linear
+neos-3045796-mogo,easy,11016,11016,0,0,2226,neos-pseudoapplication-22,binary decomposition set_partitioning set_packing set_covering invariant_knapsack equation_knapsack
+neos-5078479-escaut,easy,3471,1330,0,2141,3442,neos-pseudoapplication-35,benchmark_suitable aggregations variable_bound mixed_binary
+neos-3230376-yser,easy,57000,56976,0,24,786916,neos-pseudoapplication-4,precedence variable_bound set_partitioning set_covering invariant_knapsack mixed_binary
+neos-3075395-nile,easy,26928,1728,0,25200,27756,neos-pseudoapplication-50,decomposition numerics aggregations variable_bound set_packing invariant_knapsack knapsack mixed_binary
+neos-5108386-kalang,easy,600880,12292,0,588588,849226,neos-pseudoapplication-104,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-4533806-waima,open,93318,93304,0,14,52983,neos-pseudoapplication-31,decomposition aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack knapsack mixed_binary
+neos-5045105-creuse,easy,3848,0,3780,68,252,neos-pseudoapplication-78,integer_knapsack general_linear
+neos-3237086-abava,hard,50192,50192,0,0,69472,neos-pseudoapplication-51,binary feasibility decomposition aggregations variable_bound set_packing set_covering cardinality invariant_knapsack binpacking
+neos-5114902-kasavu,easy,710164,14560,0,695604,961170,neos-pseudoapplication-104,benchmark benchmark_suitable variable_bound cardinality invariant_knapsack mixed_binary
+neos-3755335-nizao,easy,40938,5226,0,35712,111026,neos-pseudoapplication-61,benchmark_suitable precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking knapsack mixed_binary
+neos-3214367-sovi,hard,4318,4139,179,0,7244,neos-pseudoapplication-56,aggregations variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack binpacking general_linear
+neos-2978193-inde,easy,20800,64,0,20736,396,neos-pseudoapplication-5,benchmark decomposition benchmark_suitable cardinality mixed_binary
+neos-5188808-nattai,easy,14544,288,0,14256,29452,neos-pseudoapplication-98,benchmark decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality knapsack mixed_binary
+neos-3118745-obra,easy,1131,1130,0,1,144,neos-pseudoapplication-26,decomposition benchmark_suitable set_packing knapsack general_linear
+neos-5051588-culgoa,easy,3918,0,3780,138,4144,neos-pseudoapplication-86,decomposition benchmark_suitable precedence variable_bound integer_knapsack general_linear
+neos-3734794-moppy,easy,4418,1760,154,2504,4317,neos-pseudoapplication-25,decomposition numerics precedence variable_bound set_packing invariant_knapsack mixed_binary general_linear
+neos-4387871-tavua,easy,4004,2000,0,2004,4554,neos-pseudoapplication-58,benchmark benchmark_suitable variable_bound binpacking mixed_binary
+neos-3083819-nubu,easy,8644,0,8644,0,4725,neos-pseudoapplication-31,benchmark decomposition benchmark_suitable aggregations integer_knapsack general_linear
+neos-4333596-skien,easy,1005,460,0,545,812,neos-pseudoapplication-43,benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality mixed_binary
+neos-2652786-brda,easy,524,236,288,0,342,neos-pseudoapplication-7,decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+neos-5104907-jarama,easy,345856,9520,0,336336,489818,neos-pseudoapplication-24,benchmark benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-4966126-blavet,easy,37885,2516,0,35369,109265,neos-pseudoapplication-59,numerics aggregations precedence variable_bound set_packing mixed_binary
+neos-2991472-kalu,open,12105,12096,0,9,18170,neos-pseudoapplication-77,set_packing set_covering invariant_knapsack binpacking knapsack mixed_binary
+neos-3046601-motu,easy,308,272,17,19,563,neos-pseudoapplication-90,benchmark_suitable aggregations variable_bound mixed_binary general_linear
+neos-4954340-beaury,easy,7850,2544,0,5306,20162,neos-pseudoapplication-59,numerics precedence variable_bound set_packing mixed_binary
+neos-3355323-arnon,open,10248,10104,144,0,21216,neos-pseudoapplication-38,no_solution feasibility aggregations precedence set_covering invariant_knapsack binpacking general_linear
+neos-3672928-linge,easy,62251,40081,19636,2534,76477,neos-pseudoapplication-97,aggregations precedence variable_bound set_packing set_covering cardinality binpacking mixed_binary general_linear
+neos-3611689-kaihu,easy,421,88,0,333,323,neos-pseudoapplication-91,precedence variable_bound mixed_binary general_linear
+neos-4976951-bunnoo,easy,293268,8148,0,285120,408336,neos-pseudoapplication-85,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-3283608-agout,easy,26256,26224,0,32,108649,neos-pseudoapplication-84,precedence variable_bound set_partitioning set_covering invariant_knapsack mixed_binary
+neos-3083784-nive,easy,4779,3240,0,1539,2836,neos-pseudoapplication-72,decomposition numerics aggregations precedence set_partitioning set_packing invariant_knapsack mixed_binary general_linear
+neos-3211096-shag,hard,4379,4289,90,0,10187,neos-pseudoapplication-38,infeasible feasibility aggregations precedence variable_bound set_covering invariant_knapsack binpacking mixed_binary general_linear
+neos-4332810-sesia,easy,20682487,20677405,20,5062,19912111,neos-pseudoapplication-28,aggregations precedence variable_bound set_partitioning set_covering cardinality binpacking knapsack mixed_binary general_linear
+neos-3610040-iskar,easy,430,85,0,345,335,neos-pseudoapplication-91,precedence variable_bound mixed_binary general_linear
+neos-2987202-jeir,easy,146700,9045,0,137655,120209,neos-pseudoapplication-82,numerics aggregations precedence mixed_binary
+neos-3572885-glina,easy,57196,34272,22924,0,44206,neos-pseudoapplication-38,feasibility set_partitioning integer_knapsack general_linear
+neos-3209519-ruhr,easy,8675,8000,0,675,12500,neos-pseudoapplication-14,decomposition benchmark_suitable variable_bound set_partitioning cardinality knapsack mixed_binary
+neos-4338804-snowy,easy,1344,1260,42,42,1701,neos-pseudoapplication-40,benchmark benchmark_suitable precedence set_covering mixed_binary general_linear
+neos-2629914-sudost,open,496,256,0,240,51872,neos-pseudoapplication-66,set_partitioning mixed_binary
+neos-4650160-yukon,easy,1412,624,0,788,1969,neos-pseudoapplication-79,benchmark_suitable aggregations precedence variable_bound set_partitioning set_covering knapsack mixed_binary
+neos-3354841-apure,easy,1e+05,0,1e+05,0,169,neos-pseudoapplication-100,benchmark_suitable integer_knapsack general_linear
+neos-5093327-huahum,easy,40640,64,0,40576,51840,neos-pseudoapplication-17,benchmark decomposition benchmark_suitable aggregations mixed_binary
+neos-4355351-swalm,open,21065,10530,0,10535,21609,neos-pseudoapplication-58,variable_bound binpacking mixed_binary
+neos-4972437-bojana,easy,293268,8148,0,285120,408192,neos-pseudoapplication-85,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-4409277-trave,hard,14363,14362,0,1,7875,neos-pseudoapplication-47,variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack mixed_binary
+neos-3581454-haast,easy,8112,7512,0,600,17220,neos-pseudoapplication-14,decomposition benchmark_suitable precedence variable_bound set_partitioning set_packing invariant_knapsack knapsack mixed_binary
+neos-5123665-limmat,easy,655522,13426,0,642096,904358,neos-pseudoapplication-104,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-3762025-ognon,easy,4673,948,0,3725,2784,neos-pseudoapplication-3,decomposition numerics variable_bound mixed_binary
+neos-3230516-zala,easy,101856,101824,0,32,1146724,neos-pseudoapplication-4,precedence variable_bound set_partitioning set_covering invariant_knapsack mixed_binary
+neos-2656603-coxs,easy,524,186,338,0,342,neos-pseudoapplication-7,infeasible decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+neos-5106984-jizera,easy,470050,11410,0,458640,648984,neos-pseudoapplication-24,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-3009394-lami,open,2757,2704,52,1,2028,neos-pseudoapplication-90,set_partitioning general_linear
+neos-2657525-crna,easy,524,146,378,0,342,neos-pseudoapplication-7,benchmark decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+neos-4971100-bodrog,easy,11929,1980,0,9949,14998,neos-pseudoapplication-20,numerics aggregations precedence variable_bound mixed_binary
+neos-3530905-gaula,easy,2090,190,1900,0,200,neos-pseudoapplication-105,decomposition general_linear
+neos-3421095-cinca,easy,896,117,42,737,1218,neos-pseudoapplication-25,numerics precedence variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+neos-2974461-ibar,open,214730,200352,14378,0,214107,neos-pseudoapplication-45,numerics aggregations precedence set_partitioning set_packing integer_knapsack general_linear
+neos-4335793-snake,easy,30827,20473,7865,2489,37166,neos-pseudoapplication-44,numerics aggregations precedence variable_bound set_packing cardinality invariant_knapsack knapsack mixed_binary general_linear
+neos-4703857-ahuroa,easy,266502,133470,0,133032,221496,neos-pseudoapplication-82,numerics aggregations variable_bound mixed_binary general_linear
+neos-5182409-nasivi,easy,2005,1600,0,405,580,neos-pseudoapplication-32,benchmark_suitable aggregations set_partitioning set_packing invariant_knapsack mixed_binary general_linear
+neos-5115478-kaveri,easy,3114,2976,0,138,6498,neos-pseudoapplication-54,numerics aggregations precedence mixed_binary
+neos-3754224-navua,open,150228,3574,0,146654,232387,neos-pseudoapplication-83,numerics aggregations precedence variable_bound set_partitioning mixed_binary
+neos-5041756-cobark,easy,60301,60000,0,301,30900,neos-pseudoapplication-12,decomposition precedence variable_bound set_packing invariant_knapsack mixed_binary
+neos-2669500-cust,easy,112008,110880,1120,8,105744,neos-pseudoapplication-52,decomposition benchmark_suitable aggregations variable_bound set_partitioning cardinality mixed_binary general_linear
+neos-3426085-ticino,easy,4688,879,3809,0,308,neos-pseudoapplication-105,decomposition mixed_binary general_linear
+neos-3740487-motru,hard,1689612,75566,0,1614046,4936372,neos-pseudoapplication-61,precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking knapsack mixed_binary
+neos-5083528-gimone,easy,60315,4792,55509,14,617,neos-pseudoapplication-67,feasibility benchmark_suitable set_partitioning cardinality integer_knapsack general_linear
+neos-2328163-agri,easy,2236,2236,0,0,1963,neos-pseudoapplication-36,binary decomposition benchmark_suitable set_partitioning set_packing set_covering cardinality invariant_knapsack binpacking knapsack
+neos-5118851-kowhai,easy,613152,14112,0,599040,859504,neos-pseudoapplication-104,benchmark_suitable aggregations variable_bound set_partitioning cardinality invariant_knapsack mixed_binary
+neos-4333464-siret,easy,2731,1363,0,1368,2880,neos-pseudoapplication-58,benchmark_suitable variable_bound binpacking mixed_binary
+neos-5192052-neckar,easy,180,24,0,156,57,neos-pseudoapplication-74,invariant_knapsack mixed_binary
+neos-4562542-watut,open,134705,134694,0,11,73746,neos-pseudoapplication-31,aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack knapsack mixed_binary
+neos-3437289-erdre,easy,12162,12162,0,0,7358,neos-pseudoapplication-87,binary set_partitioning set_packing cardinality invariant_knapsack binpacking
+neos-2987310-joes,easy,27837,3051,0,24786,29015,neos-pseudoapplication-82,benchmark benchmark_suitable precedence mixed_binary
+neos-2624317-amur,easy,524,180,344,0,342,neos-pseudoapplication-7,decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning integer_knapsack general_linear
+neos-4306827-ravan,easy,162291,155368,285,6638,261877,neos-pseudoapplication-30,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+neos-3381206-awhea,easy,2375,475,1900,0,479,neos-pseudoapplication-105,benchmark decomposition benchmark_suitable integer_knapsack general_linear
+neos-4391920-timok,easy,93846,93786,0,60,184575,neos-pseudoapplication-106,benchmark_suitable aggregations precedence variable_bound set_partitioning mixed_binary
+neos-2746589-doon,easy,50936,50704,224,8,31530,neos-pseudoapplication-52,benchmark decomposition benchmark_suitable aggregations variable_bound set_partitioning cardinality mixed_binary general_linear
+neos-4545615-waita,open,654950,654930,0,20,345152,neos-pseudoapplication-31,aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack knapsack mixed_binary
+neos-4290317-perth,open,54708,1042,0,53666,65580,neos-pseudoapplication-76,decomposition numerics aggregations precedence variable_bound mixed_binary
+neos-3660371-kurow,easy,4722,144,0,4578,4758,neos-pseudoapplication-9,benchmark_suitable aggregations precedence variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+neos-3209462-rhin,hard,56453,383,0,56070,170226,neos-pseudoapplication-98,aggregations precedence variable_bound set_partitioning set_covering cardinality invariant_knapsack mixed_binary
+neos-4359986-taipa,easy,25130,25095,0,35,48864,neos-pseudoapplication-106,benchmark_suitable aggregations precedence variable_bound set_partitioning mixed_binary
+neos-3696678-lyvia,easy,7683,7516,167,0,9004,neos-pseudoapplication-56,decomposition variable_bound set_covering cardinality invariant_knapsack mixed_binary general_linear
+neos-2294525-abba,easy,10842,10086,0,756,11122,neos-pseudoapplication-46,decomposition precedence set_partitioning cardinality mixed_binary
+neos-4477313-unzha,easy,2193,2016,0,177,4174,neos-pseudoapplication-110,numerics set_partitioning mixed_binary
+neos-5052403-cygnet,easy,32868,32868,0,0,38268,neos-pseudoapplication-100,benchmark binary benchmark_suitable set_covering invariant_knapsack
+neos-4805882-barwon,easy,22229,15809,18,6402,49386,neos-pseudoapplication-30,benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack binpacking knapsack mixed_binary general_linear
+neos-4343293-stony,easy,9400,4698,0,4702,10650,neos-pseudoapplication-58,variable_bound binpacking mixed_binary
+neos-5079731-flyers,easy,49686,98,0,49588,63112,neos-pseudoapplication-17,decomposition benchmark_suitable aggregations mixed_binary
+neos-3373491-avoca,easy,2368,43,2325,0,1570,neos-pseudoapplication-37,numerics aggregations variable_bound invariant_knapsack integer_knapsack general_linear
+neos-4413714-turia,easy,190402,190201,0,201,2303,neos-pseudoapplication-67,benchmark benchmark_suitable set_partitioning binpacking mixed_binary
+neos-3634244-kauru,open,4376,4375,0,1,761450,neos-pseudoapplication-110,set_partitioning invariant_knapsack mixed_binary
+neos-5102383-irwell,easy,51450,98,0,51352,65464,neos-pseudoapplication-17,decomposition benchmark_suitable aggregations mixed_binary
+neos-5125849-lopori,easy,8130,8040,90,0,453,neos-pseudoapplication-42,feasibility benchmark_suitable aggregations set_partitioning set_packing equation_knapsack general_linear
+neos-5041822-cockle,open,227668,149313,0,78355,546733,neos-pseudoapplication-25,aggregations precedence variable_bound set_packing mixed_binary
+neos-3116779-oban,easy,5141,5140,0,1,328,neos-pseudoapplication-26,decomposition set_packing knapsack general_linear
+neos-4332801-seret,easy,20682487,20677405,20,5062,19912111,neos-pseudoapplication-28,aggregations precedence variable_bound set_partitioning set_covering cardinality binpacking knapsack mixed_binary general_linear
+neos-3402294-bobin,easy,2904,2616,0,288,591076,neos-pseudoapplication-71,benchmark benchmark_suitable precedence set_partitioning set_covering invariant_knapsack mixed_binary
+neos-3661949-lesse,easy,4775,560,4080,135,1140,neos-pseudoapplication-11,numerics aggregations precedence set_partitioning set_packing cardinality integer_knapsack general_linear
+neos-4292145-piako,open,32950,13370,0,19580,75834,neos-pseudoapplication-57,aggregations precedence variable_bound invariant_knapsack mixed_binary general_linear
+neos-5193246-nerang,easy,14546,9792,0,4754,42256,neos-pseudoapplication-32,benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack knapsack mixed_binary
+neos-3068746-nene,hard,4890,3815,1075,0,4664,neos-pseudoapplication-45,numerics precedence set_partitioning set_packing integer_knapsack general_linear
+neos-5049753-cuanza,easy,242736,8304,0,234432,322248,neos-pseudoapplication-85,benchmark benchmark_suitable variable_bound cardinality invariant_knapsack mixed_binary
+neos-4754521-awarau,easy,41680,41680,0,0,255386,neos-pseudoapplication-51,binary feasibility benchmark_suitable aggregations precedence cardinality invariant_knapsack binpacking
+neos-3691541-lonja,open,10300,10200,0,100,10320,neos-pseudoapplication-13,decomposition precedence variable_bound set_partitioning invariant_knapsack mixed_binary
+neos-3426132-dieze,easy,11550,2750,8800,0,570,neos-pseudoapplication-105,decomposition mixed_binary general_linear
+neos-3627168-kasai,easy,1462,535,0,927,1655,neos-pseudoapplication-25,benchmark decomposition benchmark_suitable variable_bound invariant_knapsack mixed_binary general_linear
+neos-4966258-blicks,easy,196788,6708,0,190080,270816,neos-pseudoapplication-85,benchmark_suitable aggregations variable_bound set_partitioning cardinality mixed_binary
+neos-4954274-beardy,hard,12865,12865,0,0,17359,neos-pseudoapplication-62,binary decomposition variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack binpacking knapsack
+neos-4393408-tinui,easy,4004,2000,0,2004,4554,neos-pseudoapplication-58,benchmark_suitable variable_bound binpacking mixed_binary
+neos-4260495-otere,easy,176048,168745,22,7281,295357,neos-pseudoapplication-30,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack binpacking knapsack mixed_binary general_linear
+neos-4954357-bednja,easy,3885,1231,0,2654,9641,neos-pseudoapplication-59,numerics precedence variable_bound set_packing mixed_binary
+neos-5140963-mincio,easy,196,183,0,13,184,neos-pseudoapplication-109,benchmark_suitable set_partitioning mixed_binary
+neos-3216931-puriri,easy,3555,3268,0,287,5989,neos-pseudoapplication-56,benchmark benchmark_suitable aggregations variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack binpacking knapsack general_linear
+neos-3699044-maipo,easy,48007,31506,15424,1077,59589,neos-pseudoapplication-63,aggregations precedence variable_bound set_packing set_covering cardinality binpacking mixed_binary general_linear
+neos-3636886-kereu,easy,13198,6021,6056,1121,13198,neos-pseudoapplication-45,decomposition numerics aggregations variable_bound integer_knapsack mixed_binary general_linear
+neos-5018451-chiese,easy,265713,1222,244,264247,170175,neos-pseudoapplication-69,numerics aggregations variable_bound mixed_binary general_linear
+neos-3046615-murg,easy,274,240,16,18,498,neos-pseudoapplication-90,benchmark benchmark_suitable aggregations variable_bound mixed_binary general_linear
+neos-3322547-alsek,hard,1001000,1001000,0,0,2000,neos-pseudoapplication-77,binary set_partitioning binpacking
+neos-5100895-inster,easy,29400,56,0,29344,39760,neos-pseudoapplication-17,benchmark_suitable aggregations mixed_binary
+neos-4555749-wards,open,89147,89130,0,17,51776,neos-pseudoapplication-31,decomposition aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack knapsack mixed_binary
+neos-3754480-nidda,easy,253,50,0,203,402,neos-pseudoapplication-107,benchmark benchmark_suitable precedence variable_bound knapsack mixed_binary
+neos-2978205-isar,open,104000,320,0,103680,652,neos-pseudoapplication-77,cardinality mixed_binary
+neos-5195221-niemur,easy,14546,9792,0,4754,42256,neos-pseudoapplication-32,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack knapsack mixed_binary
+neos-5129192-manaia,easy,164229,164229,0,0,531569,neos-pseudoapplication-51,binary feasibility benchmark_suitable precedence set_packing cardinality invariant_knapsack equation_knapsack binpacking mixed_binary
+neos-3402454-bohle,hard,2904,2616,0,288,2897380,neos-pseudoapplication-4,benchmark infeasible benchmark_suitable precedence set_partitioning set_covering invariant_knapsack mixed_binary
+neos-4264598-oueme,open,54550,13370,0,41180,54714,neos-pseudoapplication-57,numerics aggregations precedence variable_bound invariant_knapsack mixed_binary general_linear
+neos-3072252-nete,easy,576,144,0,432,432,neos-pseudoapplication-50,benchmark_suitable variable_bound invariant_knapsack mixed_binary
+neos-4358725-tagus,open,11494,4898,0,6596,22777,neos-pseudoapplication-57,numerics aggregations precedence variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+neos-5196530-nuhaka,hard,14544,9792,0,4752,42124,neos-pseudoapplication-32,aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack knapsack mixed_binary
+neos-3004026-krka,easy,17030,16900,130,0,12545,neos-pseudoapplication-38,benchmark feasibility benchmark_suitable set_partitioning general_linear
+neos-5075914-elvire,easy,5003,2638,0,2365,3720,neos-pseudoapplication-35,numerics aggregations precedence variable_bound set_packing mixed_binary
+neos-3654993-kolva,easy,13640,8948,4102,590,16064,neos-pseudoapplication-44,aggregations precedence variable_bound set_packing set_covering cardinality invariant_knapsack binpacking mixed_binary general_linear
+mining,open,348921,348920,0,1,661133,–,binary numerics precedence invariant_knapsack mixed_binary
+no-ip-64999,easy,2232,2187,45,0,2547,noip,infeasible feasibility decomposition benchmark_suitable precedence set_covering general_linear
+no-ip-65059,easy,2232,2187,45,0,2547,noip,infeasible feasibility decomposition benchmark_suitable precedence set_covering general_linear
+swath,hard,6805,6724,0,81,884,swath,set_partitioning cardinality mixed_binary
+neos-799711,easy,41998,910,0,41088,59218,neos-pseudoapplication-25,numerics aggregations precedence variable_bound set_partitioning set_packing cardinality mixed_binary
+app3,easy,3080,100,0,2980,766,app,variable_bound set_packing mixed_binary
+app1-1,easy,2480,1225,0,1255,4926,app,benchmark benchmark_suitable precedence variable_bound set_covering mixed_binary
+app2-1,easy,3283,3283,0,0,1038,app,binary decomposition numerics variable_bound set_packing mixed_binary
+app2-2,easy,1226,1226,0,0,335,app,binary decomposition numerics variable_bound set_packing mixed_binary
+neos16,easy,377,336,41,0,1018,neos-pseudoapplication-90,benchmark_suitable variable_bound integer_knapsack general_linear
+neos-935769,easy,9799,7020,0,2779,6741,neos-pseudoapplication-34,decomposition benchmark_suitable precedence variable_bound set_packing invariant_knapsack integer_knapsack mixed_binary general_linear
+bmocbd,easy,404875,125752,0,279123,153324,bmocbd,decomposition numerics aggregations variable_bound set_packing mixed_binary
+app1-2,easy,26871,13300,0,13571,53467,app,benchmark decomposition benchmark_suitable precedence variable_bound set_covering mixed_binary
+msc98-ip,easy,21143,20237,53,853,15850,–,numerics aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack knapsack integer_knapsack mixed_binary general_linear
+momentum3,open,13532,6598,1,6933,56822,momentum,numerics aggregations precedence variable_bound set_partitioning binpacking mixed_binary general_linear
+z26,open,17937,17937,0,0,850513,–,binary variable_bound set_packing
+neos-5149806-wieprz,easy,33753,33750,3,0,65380,neos-pseudoapplication-15,benchmark_suitable precedence variable_bound set_packing set_covering binpacking
+ns1456591,open,8399,8000,19,380,1997,neos-pseudoapplication-52,set_partitioning cardinality mixed_binary general_linear
+set3-20,hard,4019,1424,0,2595,3747,set3,precedence variable_bound mixed_binary
+neos-5273874-yomtsa,easy,136971,232,0,136739,486492,neos-pseudoapplication-19,aggregations variable_bound set_partitioning set_packing cardinality mixed_binary
+beasleyC3,easy,2500,1250,0,1250,1750,beasley,benchmark decomposition benchmark_suitable aggregations variable_bound mixed_binary
+csched008,easy,1536,1284,0,252,351,csched,benchmark benchmark_suitable aggregations variable_bound set_partitioning mixed_binary general_linear
+rmine25,open,326599,326599,0,0,2953849,rmine,binary precedence mixed_binary
+rmatr100-p10,easy,7359,100,0,7259,7260,rmatr,benchmark benchmark_suitable cardinality mixed_binary
+nursesched-sprint-hidden09,easy,11650,11630,20,0,4872,nursescheduling,benchmark_suitable set_partitioning set_packing cardinality invariant_knapsack general_linear
+nursesched-sprint-late03,easy,11690,11670,20,0,5032,nursescheduling,decomposition benchmark_suitable set_partitioning set_packing cardinality invariant_knapsack general_linear
+nursesched-sprint02,easy,10250,10230,20,0,3522,nursescheduling,benchmark benchmark_suitable set_partitioning set_packing cardinality invariant_knapsack general_linear
+nursesched-medium-hint03,hard,34248,34170,78,0,14062,nursescheduling,benchmark decomposition benchmark_suitable set_partitioning set_packing cardinality invariant_knapsack general_linear
+nursesched-medium04,easy,29667,29613,54,0,8668,nursescheduling,decomposition benchmark_suitable set_partitioning set_packing set_covering cardinality invariant_knapsack general_linear
+sing17,open,452787,432541,0,20246,266802,sing,aggregations variable_bound set_partitioning cardinality mixed_binary
+sing326,easy,55156,40010,0,15146,50781,sing,benchmark decomposition benchmark_suitable aggregations variable_bound set_partitioning cardinality mixed_binary
+sing11,open,175352,165337,0,10015,105858,sing,decomposition aggregations variable_bound set_partitioning cardinality mixed_binary
+sing44,easy,59708,43524,0,16184,54745,sing,benchmark decomposition benchmark_suitable aggregations variable_bound set_partitioning cardinality mixed_binary
+sing5,open,154463,146210,0,8253,92183,sing,decomposition aggregations variable_bound set_partitioning cardinality mixed_binary
+set3-10,hard,4019,1424,0,2595,3747,set3,precedence variable_bound mixed_binary
+bmocbd2,easy,403771,125467,0,278304,152791,bmocbd,decomposition numerics aggregations variable_bound set_packing mixed_binary
+set3-15,hard,4019,1424,0,2595,3747,set3,precedence variable_bound mixed_binary
+bab3,open,393800,393800,0,0,23069,bab,binary decomposition aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack knapsack mixed_binary
+sp97ar,easy,14101,14101,0,0,1761,sp9,benchmark binary benchmark_suitable variable_bound set_packing set_covering mixed_binary
+rvb-sub,hard,33765,33763,0,2,225,–,binary set_partitioning knapsack
+thor50dday,easy,106261,53131,0,53130,53360,–,benchmark decomposition benchmark_suitable variable_bound mixed_binary
+map18,easy,164547,146,0,164401,328818,map,benchmark_suitable precedence variable_bound knapsack mixed_binary
+blp-ic97,easy,9845,9753,0,92,923,blp,decomposition benchmark_suitable set_packing mixed_binary general_linear
+dc1l,open,37297,35638,0,1659,1653,–,mixed_binary general_linear
+neos-1337307,easy,2840,2840,0,0,5687,neos-pseudoapplication-13,binary decomposition benchmark_suitable precedence set_partitioning invariant_knapsack knapsack mixed_binary
+core4872-1529,open,24656,24645,0,11,4875,core,binary variable_bound set_covering invariant_knapsack
+lectsched-4-obj,easy,7901,7665,236,0,14163,lectsched,benchmark_suitable aggregations precedence variable_bound set_covering integer_knapsack general_linear
+atlanta-ip,easy,48738,46667,106,1965,21732,–,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_covering cardinality invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+graph40-40-1rand,hard,102600,102600,0,0,360900,graphs,binary precedence set_partitioning invariant_knapsack
+graph20-80-1rand,hard,16263,16263,0,0,55107,graphs,binary decomposition precedence set_partitioning invariant_knapsack
+graph40-20-1rand,open,31243,31243,0,0,99067,graphs,binary decomposition precedence set_partitioning invariant_knapsack
+graph20-20-1rand,easy,2183,2183,0,0,5587,graphs,benchmark binary decomposition benchmark_suitable precedence set_partitioning invariant_knapsack
+graph40-80-1rand,hard,283648,283648,0,0,1050112,graphs,binary precedence set_partitioning invariant_knapsack
+sct5,open,37265,23004,0,14261,13304,sct,decomposition aggregations precedence invariant_knapsack knapsack mixed_binary general_linear
+wachplan,easy,3361,3360,1,0,1553,–,benchmark benchmark_suitable variable_bound set_partitioning set_packing set_covering invariant_knapsack mixed_binary general_linear
+supportcase42,easy,19466,0,1026,18440,18439,–,benchmark benchmark_suitable precedence variable_bound general_linear
+lectsched-2,easy,17656,17287,369,0,30738,lectsched,feasibility benchmark_suitable aggregations precedence variable_bound integer_knapsack general_linear
+csched010,easy,1758,1457,0,301,351,csched,benchmark_suitable aggregations variable_bound set_partitioning general_linear
+decomp2,easy,14387,14387,0,0,10765,–,benchmark binary decomposition benchmark_suitable precedence set_partitioning set_packing invariant_knapsack binpacking mixed_binary
+lr2-22dr3-333vc4v17a-t60,open,109519,92865,0,16654,108566,maritime,decomposition aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack mixed_binary
+neos18,easy,3312,3312,0,0,11402,neos-pseudoapplication-49,binary decomposition benchmark_suitable precedence variable_bound set_covering invariant_knapsack
+supportcase39,open,1025,0,1024,1,16384,–,general_linear
+ns930473,open,11328,11176,0,152,23240,neos-pseudoapplication-46,variable_bound set_partitioning cardinality mixed_binary
+reblock354,hard,3540,3540,0,0,19906,reblock,binary precedence knapsack
+b-ball,easy,100,88,0,12,30,–,benchmark_suitable precedence cardinality mixed_binary
+comp16-3idx,hard,64193,56745,14,7434,71594,coursetimetabling,decomposition aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack mixed_binary general_linear
+woodlands09,hard,382147,382119,28,0,194599,timetabling,aggregations variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack general_linear
+kottenpark09,open,2893026,2892333,693,0,325547,timetabling,aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack mixed_binary general_linear
+kosova1,hard,614253,609591,4662,0,304931,timetabling,aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack binpacking general_linear
+highschool1-aigio,easy,320404,319686,718,0,92568,timetabling,benchmark benchmark_suitable aggregations variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack general_linear
+brazil3,easy,23968,23874,94,0,14646,timetabling,benchmark decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+mad,easy,220,200,0,20,51,–,benchmark benchmark_suitable set_partitioning set_packing invariant_knapsack mixed_binary
+bppc8-09,easy,431,423,6,2,67,bppc,benchmark_suitable set_partitioning mixed_binary
+bppc4-08,easy,1456,1454,0,2,111,bppc,benchmark benchmark_suitable set_partitioning mixed_binary
+bppc8-02,easy,232,229,1,2,59,bppc,aggregations set_partitioning mixed_binary
+bppc6-02,hard,4784,4782,0,2,309,bppc,set_partitioning mixed_binary
+bppc6-06,open,3922,3920,0,2,273,bppc,set_partitioning mixed_binary
+germanrr,easy,10813,5323,5251,239,10779,–,benchmark decomposition benchmark_suitable precedence variable_bound set_partitioning general_linear
+ns1208400,easy,2883,2880,0,3,4289,neos-pseudoapplication-108,benchmark benchmark_suitable variable_bound set_partitioning set_covering invariant_knapsack mixed_binary general_linear
+queens-30,hard,900,900,0,0,960,–,binary knapsack
+atm20-100,hard,6480,2220,0,4260,4380,–,decomposition variable_bound set_partitioning invariant_knapsack mixed_binary
+supportcase35,hard,12941,576,0,12365,6334,–,numerics precedence variable_bound mixed_binary
+decomp1,easy,10735,10735,0,0,8357,–,binary decomposition precedence set_partitioning set_packing invariant_knapsack binpacking mixed_binary
+newdano,easy,505,56,0,449,576,dano,decomposition benchmark_suitable precedence variable_bound cardinality mixed_binary
+mine-90-10,easy,900,900,0,0,6270,mine,binary benchmark_suitable precedence knapsack
+neos-1171737,easy,2340,1170,0,1170,4179,neos-pseudoapplication-80,benchmark benchmark_suitable variable_bound set_packing mixed_binary
+ns2122698,open,155103,16447,0,138656,139280,neos-pseudoapplication-93,decomposition aggregations set_partitioning set_packing cardinality mixed_binary general_linear
+eilA101-2,easy,65832,65832,0,0,100,eil,benchmark binary benchmark_suitable set_partitioning
+dc1c,hard,10039,8380,0,1659,1649,–,mixed_binary general_linear
+supportcase34,easy,17879,11196,6682,1,15170,–,benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack knapsack integer_knapsack mixed_binary general_linear
+supportcase30,open,1024,1024,0,0,1028,–,no_solution binary feasibility set_covering cardinality
+glass4,easy,322,302,0,20,396,–,benchmark benchmark_suitable precedence set_partitioning mixed_binary
+n3seq24,easy,119856,119856,0,0,6044,nseq,binary benchmark_suitable set_packing set_covering invariant_knapsack knapsack
+bmoipr2,easy,20503,8434,0,12069,13897,–,decomposition numerics aggregations variable_bound set_packing mixed_binary
+bg512142,hard,792,240,0,552,1307,–,aggregations precedence variable_bound mixed_binary
+shipsched,open,13594,10549,0,3045,45554,–,aggregations precedence mixed_binary
+ds-big,open,174997,174997,0,0,1042,–,binary set_partitioning
+gmu-35-50,easy,1919,1914,0,5,435,gmu,benchmark benchmark_suitable variable_bound set_packing mixed_binary
+net12,easy,14115,1603,0,12512,14021,–,benchmark decomposition benchmark_suitable precedence set_packing cardinality invariant_knapsack mixed_binary
+30n20b8,easy,18380,18318,62,0,576,–,benchmark benchmark_suitable precedence set_partitioning general_linear
+scpk4,open,1e+05,1e+05,0,0,2000,scp,binary set_covering
+scpm1,open,5e+05,5e+05,0,0,5000,scp,binary set_covering
+scpn2,open,1e+06,1e+06,0,0,5000,scp,binary set_covering
+scpj4scip,open,99947,99947,0,0,1000,scp,binary set_covering
+scpl4,open,2e+05,2e+05,0,0,2000,scp,binary set_covering
+air04,easy,8904,8904,0,0,823,air,binary benchmark_suitable aggregations set_partitioning
+uc720-7-4-4-8,easy,1405278,269009,0,1136269,4308353,–,infeasible numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack binpacking mixed_binary
+neos-824661,easy,45390,15640,0,29750,18804,neos-pseudoapplication-93,decomposition benchmark_suitable set_partitioning set_packing cardinality binpacking mixed_binary
+rmine11,open,12292,12292,0,0,97389,rmine,binary precedence mixed_binary
+supportcase4,easy,3162,3162,0,0,9492,–,binary feasibility benchmark_suitable aggregations precedence variable_bound invariant_knapsack knapsack mixed_binary
+supportcase18,easy,13410,13410,0,0,240,–,benchmark binary benchmark_suitable set_partitioning binpacking
+supportcase23,open,24275,6250,0,18025,40502,–,decomposition precedence mixed_binary
+supportcase6,easy,130052,130051,1,0,771,–,benchmark benchmark_suitable set_partitioning cardinality general_linear
+supportcase1,easy,29999,29799,200,0,59997,–,numerics aggregations precedence invariant_knapsack binpacking knapsack general_linear
+supportcase20,easy,903,300,0,603,903,–,benchmark_suitable aggregations variable_bound mixed_binary general_linear
+supportcase22,open,7129,7129,0,0,260602,–,benchmark binary benchmark_suitable aggregations set_covering invariant_knapsack binpacking knapsack
+supportcase11,easy,8066286,8066286,0,0,15270211,–,binary numerics aggregations variable_bound
+supportcase16,easy,319,319,0,0,130,–,binary aggregations variable_bound set_partitioning set_packing cardinality
+supportcase10,easy,14770,14770,0,0,165684,–,benchmark binary benchmark_suitable aggregations precedence variable_bound set_covering invariant_knapsack
+supportcase2,hard,2912,2912,0,0,597385,–,binary aggregations set_covering invariant_knapsack binpacking
+supportcase12,easy,799616,0,200,799416,166781,–,benchmark benchmark_suitable aggregations variable_bound integer_knapsack mixed_binary general_linear
+supportcase14,easy,304,304,0,0,234,–,binary aggregations variable_bound set_partitioning set_packing cardinality
+supportcase17,easy,1381,732,235,414,2108,–,benchmark_suitable aggregations precedence variable_bound set_partitioning mixed_binary general_linear
+supportcase25,easy,6769,576,0,6193,6673,–,decomposition numerics aggregations variable_bound mixed_binary
+supportcase3,easy,4191,4191,0,0,12702,–,binary feasibility aggregations precedence variable_bound invariant_knapsack knapsack mixed_binary
+supportcase26,easy,436,396,0,40,870,–,benchmark benchmark_suitable precedence mixed_binary
+supportcase19,easy,1429098,1311292,117806,0,10713,–,benchmark benchmark_suitable variable_bound set_partitioning set_covering general_linear
+supportcase7,easy,138844,451,14,138379,6532,–,benchmark benchmark_suitable precedence variable_bound invariant_knapsack mixed_binary
+ramos3,open,2187,2187,0,0,2187,–,binary set_covering
+splan1,open,1317382,90810,1978,1224594,572800,–,numerics aggregations variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack integer_knapsack mixed_binary general_linear
+neos-5260764-orauea,hard,12940,12580,0,360,12304,neos-pseudoapplication-102,decomposition variable_bound set_partitioning cardinality binpacking knapsack mixed_binary
+neos-5261882-treska,hard,2900,2730,0,170,2971,neos-pseudoapplication-102,decomposition precedence set_partitioning cardinality binpacking knapsack mixed_binary
+neos-5266653-tugela,open,23310,22662,0,648,23458,neos-pseudoapplication-102,decomposition precedence set_partitioning cardinality binpacking knapsack mixed_binary
+neos-5221106-oparau,open,25445,25120,0,325,13897,neos-pseudoapplication-46,precedence variable_bound set_partitioning cardinality knapsack mixed_binary
+nag,open,2884,1350,35,1499,5840,–,aggregations precedence variable_bound set_partitioning mixed_binary general_linear
+neos-1396125,easy,1161,129,0,1032,1494,neos-pseudoapplication-96,benchmark_suitable precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+rmine13,open,23980,23980,0,0,197155,rmine,binary precedence mixed_binary
+n3div36,easy,22120,22120,0,0,4484,nseq,benchmark binary decomposition benchmark_suitable set_packing set_covering mixed_binary
+cvs16r128-89,easy,3472,3472,0,0,4633,cvs,benchmark binary decomposition benchmark_suitable precedence set_packing invariant_knapsack
+nj2,open,85224,14280,0,70944,118975,nj,decomposition precedence variable_bound set_partitioning mixed_binary
+nj1,open,78084,14280,0,63804,97579,nj,decomposition variable_bound set_partitioning mixed_binary
+nj3,open,85224,14280,0,70944,118986,nj,decomposition precedence variable_bound set_partitioning mixed_binary
+dws012-03,open,76068,44616,0,31452,38484,dws,precedence variable_bound set_partitioning set_packing invariant_knapsack mixed_binary
+dws012-01,open,26148,15576,0,10572,14280,dws,decomposition precedence variable_bound set_partitioning set_packing mixed_binary
+dws012-02,open,51108,30096,0,21012,26382,dws,aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack mixed_binary
+dws008-01,easy,11096,6608,0,4488,6064,dws,benchmark decomposition benchmark_suitable precedence variable_bound set_partitioning set_packing mixed_binary
+dws008-03,hard,32280,18928,0,13352,16344,dws,decomposition precedence variable_bound set_partitioning set_packing invariant_knapsack mixed_binary
+tanglegram6,easy,9182,9182,0,0,17712,huefner,binary benchmark_suitable set_covering invariant_knapsack
+cmflsp40-36-2-10,open,28152,1512,0,26640,4266,cmflsp,precedence variable_bound mixed_binary
+cmflsp60-36-2-6,open,42192,2232,0,39960,6388,cmflsp,precedence variable_bound mixed_binary
+cmflsp50-24-10-4,easy,16440,1440,0,15000,3527,cmflsp,numerics precedence variable_bound mixed_binary
+cmflsp50-24-8-8,easy,16392,1392,0,15000,3520,cmflsp,benchmark benchmark_suitable precedence variable_bound mixed_binary
+cmflsp40-24-10-7,easy,13200,1200,0,12000,2825,cmflsp,precedence variable_bound mixed_binary
+co-100,easy,48417,48417,0,0,2187,–,benchmark binary benchmark_suitable precedence set_partitioning set_packing binpacking knapsack
+eva1aprime5x5opt,open,1712,400,0,1312,11929,evaprime,aggregations variable_bound set_packing mixed_binary
+eva1aprime6x6opt,open,3514,836,0,2678,34872,evaprime,aggregations variable_bound set_packing mixed_binary
+lectsched-5-obj,easy,21805,21389,416,0,38884,lectsched,benchmark benchmark_suitable aggregations precedence variable_bound set_covering invariant_knapsack integer_knapsack general_linear
+supportcase43,easy,209232,201,0,209031,215032,–,feasibility benchmark_suitable variable_bound mixed_binary
+rococoC11-011100,easy,6491,6325,166,0,2367,rococo,decomposition benchmark_suitable aggregations precedence set_partitioning cardinality invariant_knapsack general_linear
+pigeon-13,easy,754,637,0,117,1561,pigeon,benchmark_suitable set_partitioning cardinality invariant_knapsack mixed_binary
+tw-myciel4,hard,760,759,1,0,8146,–,aggregations precedence variable_bound invariant_knapsack general_linear
+siena1,open,13741,11775,0,1966,2220,–,numerics set_covering mixed_binary general_linear
+neos-5223573-tarwin,hard,158244,190,0,158054,560182,neos-pseudoapplication-19,feasibility aggregations variable_bound set_partitioning set_packing cardinality mixed_binary
+dano3mip,open,13873,552,0,13321,3202,dano,variable_bound cardinality mixed_binary
+neos-1112782,easy,4140,2070,0,2070,2115,neos-pseudoapplication-89,decomposition numerics variable_bound mixed_binary
+rail03,hard,758775,758775,0,0,253905,rail0,binary numerics aggregations variable_bound set_partitioning set_packing cardinality knapsack
+nb10tb,open,73340,16880,0,56460,150495,–,decomposition numerics aggregations precedence variable_bound set_packing invariant_knapsack binpacking knapsack mixed_binary
+cvs16r70-62,easy,2112,2112,0,0,3278,cvs,binary decomposition benchmark_suitable precedence set_packing invariant_knapsack
+n3700,open,10000,5000,0,5000,5150,n37,decomposition variable_bound mixed_binary
+rail507,easy,63019,63009,0,10,509,–,benchmark binary benchmark_suitable variable_bound set_covering invariant_knapsack
+v150d30-2hopcds,hard,150,150,0,0,7822,2hopcds,binary variable_bound set_covering
+roll3000,easy,1166,246,492,428,2295,–,benchmark benchmark_suitable precedence variable_bound set_packing set_covering invariant_knapsack binpacking integer_knapsack mixed_binary general_linear
+umts,easy,2947,2802,72,73,4465,–,decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning set_covering cardinality invariant_knapsack knapsack mixed_binary general_linear
+neos-5189128-totara,open,36025,35640,0,385,213702,neos-pseudoapplication-101,set_partitioning set_packing cardinality mixed_binary
+neos-4360552-sangro,open,10272,9696,576,0,46012,neos-pseudoapplication-62,decomposition precedence variable_bound set_packing set_covering cardinality invariant_knapsack equation_knapsack binpacking knapsack integer_knapsack general_linear
+neos-3372571-onahau,hard,13086,185,0,12901,29487,neos-pseudoapplication-93,variable_bound mixed_binary
+neos-4760493-puerua,easy,53593,53592,0,1,106954,neos-pseudoapplication-106,benchmark_suitable precedence variable_bound set_partitioning cardinality
+neos-4797081-pakoka,easy,12393,9930,2463,0,7147,neos-pseudoapplication-51,feasibility benchmark_suitable precedence set_packing cardinality general_linear
+neos-4165869-wannon,easy,31728,480,31248,0,85865,neos-pseudoapplication-44,precedence variable_bound set_partitioning set_packing invariant_knapsack integer_knapsack general_linear
+neos-3555904-turama,easy,37461,37461,0,0,146493,neos-pseudoapplication-81,benchmark binary benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack
+neos-4647027-thurso,hard,9800,4200,0,5600,8382,neos-pseudoapplication-29,set_packing mixed_binary
+neos-4647030-tutaki,hard,12600,7000,0,5600,8382,neos-pseudoapplication-29,benchmark benchmark_suitable set_packing mixed_binary
+neos-3631363-vilnia,easy,15755,755,0,15000,15960,neos-pseudoapplication-12,infeasible precedence variable_bound set_packing mixed_binary
+neos-3025225-shelon,easy,69846,69845,0,1,91572,neos-pseudoapplication-64,benchmark_suitable variable_bound set_packing cardinality invariant_knapsack knapsack mixed_binary
+neos-4382714-ruvuma,easy,6562,6561,0,1,3645,neos-pseudoapplication-103,infeasible binary feasibility benchmark_suitable set_partitioning
+neos-4763324-toguru,easy,53593,53592,0,1,106954,neos-pseudoapplication-106,benchmark benchmark_suitable precedence variable_bound set_partitioning cardinality
+neos-3695882-vesdre,open,6135,5955,0,180,191504,neos-pseudoapplication-71,decomposition variable_bound set_partitioning cardinality invariant_knapsack knapsack mixed_binary
+neos-3988577-wolgan,easy,25870,25870,0,0,44662,neos-pseudoapplication-64,benchmark infeasible binary decomposition benchmark_suitable precedence set_packing cardinality invariant_knapsack binpacking knapsack
+neos-4647032-veleka,open,18200,12600,0,5600,8382,neos-pseudoapplication-29,set_packing mixed_binary
+neos-3355120-tarago,open,7800,4700,3100,0,86633,neos-pseudoapplication-52,decomposition numerics aggregations precedence variable_bound set_partitioning set_packing cardinality binpacking integer_knapsack mixed_binary general_linear
+neos-2075418-temuka,easy,122304,122304,0,0,349602,neos-pseudoapplication-62,benchmark infeasible binary benchmark_suitable precedence variable_bound set_covering invariant_knapsack knapsack
+neos-3682128-sandon,open,7880,7870,10,0,14920,neos-pseudoapplication-10,aggregations variable_bound set_packing cardinality invariant_knapsack equation_knapsack knapsack integer_knapsack general_linear
+neos-4408804-prosna,easy,66612,33306,0,33306,67161,neos-pseudoapplication-56,decomposition benchmark_suitable variable_bound set_partitioning mixed_binary
+neos-3615091-sutlej,open,205141,153520,0,51621,449690,neos-pseudoapplication-45,numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack mixed_binary
+ns1116954,easy,12648,7482,0,5166,131991,neos-pseudoapplication-51,benchmark feasibility benchmark_suitable precedence set_partitioning set_packing cardinality binpacking knapsack mixed_binary
+cdma,open,7891,4235,0,3656,9095,–,numerics aggregations variable_bound set_packing invariant_knapsack binpacking mixed_binary
+enlight9,easy,162,81,81,0,81,enlight,infeasible equation_knapsack general_linear
+hgms62,open,48597,547,0,48050,582237,hgms,aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack equation_knapsack mixed_binary
+hgms30,open,23797,547,0,23250,281917,hgms,aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack equation_knapsack mixed_binary
+hgms-det,hard,1322,547,0,775,9752,hgms,aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack equation_knapsack mixed_binary
+sct32,hard,9767,7728,0,2039,5440,sct,decomposition aggregations precedence set_partitioning set_covering invariant_knapsack knapsack mixed_binary general_linear
+milo-v12-6-r2-40-1,easy,2688,840,0,1848,5628,milo,benchmark decomposition benchmark_suitable aggregations precedence variable_bound mixed_binary general_linear
+milo-v12-6-r1-75-1,open,5698,1925,0,3773,12243,milo,decomposition aggregations precedence variable_bound mixed_binary general_linear
+milo-v12-6-r1-58-1,easy,4440,1500,0,2940,9540,milo,decomposition aggregations precedence variable_bound mixed_binary general_linear
+milo-v13-4-3d-3-0,hard,516,120,0,396,996,milo,aggregations variable_bound mixed_binary general_linear
+milo-v13-4-3d-4-0,open,688,160,0,528,1328,milo,aggregations variable_bound mixed_binary general_linear
+shiftreg1-4,easy,10008,3912,0,6096,8136,shiftreg,decomposition numerics aggregations set_partitioning cardinality equation_knapsack binpacking knapsack mixed_binary
+ofi2,hard,420434,18632,11073,390729,422587,–,numerics aggregations precedence variable_bound set_partitioning set_covering binpacking knapsack mixed_binary
+tanglegram4,easy,56048,56048,0,0,110404,huefner,binary benchmark_suitable set_covering invariant_knapsack
+bmocbd3,open,403771,125467,0,278304,152791,bmocbd,numerics aggregations variable_bound set_packing mixed_binary
+zeil,open,70116,5314,0,64802,81558,–,precedence variable_bound mixed_binary
+iis-glass-cov,easy,214,214,0,0,5375,iis,binary benchmark_suitable set_covering
+iis-hc-cov,easy,297,297,0,0,9727,iis,binary benchmark_suitable set_covering
+f2000,open,4000,4000,0,0,10500,–,binary variable_bound set_covering
+van,hard,12481,192,0,12289,27331,–,precedence variable_bound mixed_binary
+bab1,easy,61152,61152,0,0,60680,bab,binary decomposition aggregations set_packing set_covering cardinality invariant_knapsack knapsack mixed_binary
+rmatr200-p20,easy,29605,200,0,29405,29406,rmatr,cardinality mixed_binary
+pigeon-10,easy,490,400,0,90,931,pigeon,benchmark_suitable set_partitioning cardinality invariant_knapsack mixed_binary
+neos-1112787,easy,3280,1640,0,1640,1680,neos-pseudoapplication-89,decomposition numerics variable_bound mixed_binary
+genus-sym-g62-2,open,12912,12910,1,1,78472,genus,precedence set_partitioning set_covering cardinality invariant_knapsack knapsack general_linear
+genus-g31-8,open,3484,3482,1,1,32047,genus,numerics set_partitioning set_covering cardinality invariant_knapsack knapsack general_linear
+genus-sym-grafo5708-48,open,3379,3377,1,1,20538,genus,precedence set_partitioning set_covering cardinality invariant_knapsack knapsack general_linear
+genus-sym-g31-8,open,3484,3482,1,1,32073,genus,numerics precedence set_partitioning set_covering cardinality invariant_knapsack knapsack general_linear
+genus-g61-25,open,14380,14378,1,1,94735,genus,numerics set_partitioning set_covering cardinality invariant_knapsack knapsack general_linear
+xmas10,open,8100,900,0,7200,9080,–,aggregations variable_bound cardinality invariant_knapsack binpacking knapsack mixed_binary
+moj-mining,hard,67519,5171,0,62348,49916,–,numerics precedence mixed_binary
+fhnw-binpack4-4,easy,520,481,0,39,620,binpack,benchmark infeasible feasibility benchmark_suitable precedence variable_bound invariant_knapsack mixed_binary
+fhnw-binpack4-18,easy,520,481,0,39,650,binpack,infeasible feasibility benchmark_suitable invariant_knapsack mixed_binary
+fhnw-binpack4-58,hard,7550,7400,0,150,9900,binpack,infeasible feasibility precedence variable_bound invariant_knapsack mixed_binary
+fhnw-binpack4-48,easy,3710,3605,0,105,4480,binpack,benchmark feasibility benchmark_suitable precedence variable_bound invariant_knapsack mixed_binary
+fhnw-binpack4-77,easy,3924,3816,0,108,4922,binpack,feasibility precedence variable_bound invariant_knapsack mixed_binary
+n3705,open,10000,5000,0,5000,5150,n37,decomposition variable_bound mixed_binary
+splice1k1,easy,3253,3252,1,0,6505,splice,benchmark benchmark_suitable set_covering binpacking general_linear
+proteindesign121hz512p19,open,2589931,2589840,91,0,301,proteindesign,numerics set_partitioning general_linear
+hypothyroid-k1,easy,2602,2601,1,0,5195,hypothyroid,benchmark benchmark_suitable aggregations precedence set_covering binpacking general_linear
+cryptanalysiskb128n5obj16,easy,48950,47830,1120,0,98021,cryptanalysis,benchmark feasibility benchmark_suitable aggregations precedence variable_bound set_covering cardinality invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+proteindesign121hz512p9,easy,159145,159054,91,0,301,proteindesign,benchmark benchmark_suitable set_partitioning general_linear
+l2p12,easy,11786,10906,590,290,21315,l2p,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack general_linear
+gfd-schedulen180f7d50m30k18,easy,227535,192408,2025,33102,457985,gfd-schedule,benchmark feasibility benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+k1mushroom,easy,8211,8210,1,0,16419,k1mushroom,benchmark benchmark_suitable set_covering binpacking general_linear
+cryptanalysiskb128n5obj14,easy,48950,47830,1120,0,98021,cryptanalysis,benchmark infeasible feasibility benchmark_suitable aggregations precedence variable_bound set_covering cardinality invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+radiationm18-12-05,easy,40623,14688,11247,14688,40935,radiation,benchmark decomposition benchmark_suitable aggregations precedence variable_bound integer_knapsack mixed_binary general_linear
+traininstance6,easy,10218,4154,2056,4008,12309,traininstance,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+traininstance2,easy,12890,5278,2602,5010,15603,traininstance,benchmark decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+proteindesign121pgb11p9,easy,132672,132594,78,0,254,proteindesign,benchmark_suitable set_partitioning general_linear
+proteindesign122trx11p8,easy,127326,127248,78,0,254,proteindesign,benchmark benchmark_suitable set_partitioning general_linear
+radiationm40-10-02,easy,172013,62400,47213,62400,173603,radiation,benchmark decomposition benchmark_suitable aggregations precedence variable_bound integer_knapsack mixed_binary general_linear
+mcsched,easy,1747,1745,0,2,2107,–,benchmark decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack general_linear
+satellites2-60-fs,easy,35378,34324,0,1054,16516,satellites,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality knapsack mixed_binary
+uct-subprob,easy,2256,379,0,1877,1973,–,benchmark benchmark_suitable aggregations variable_bound set_partitioning set_packing mixed_binary
+peg-solitaire-a3,easy,4552,4552,0,0,4587,pegsolitaire,benchmark binary benchmark_suitable aggregations variable_bound set_partitioning cardinality binpacking
+ns1904248,open,38458,38416,0,42,149437,neos-pseudoapplication-6,precedence variable_bound set_covering invariant_knapsack mixed_binary
+neos-5251015-ogosta,hard,136971,232,0,136739,486531,neos-pseudoapplication-19,feasibility aggregations variable_bound set_partitioning set_packing cardinality mixed_binary
+cod105,easy,1024,1024,0,0,1024,–,benchmark binary benchmark_suitable set_packing
+lr1dr02vc05v8a-t360,open,20810,12174,6471,2165,7560,maritime,aggregations variable_bound set_partitioning set_packing cardinality mixed_binary general_linear
+lr1dr12vc10v70b-t360,open,193525,90670,93480,9375,56160,maritime,aggregations variable_bound set_partitioning set_packing integer_knapsack mixed_binary general_linear
+lr1dr04vc05v17a-t360,open,36912,15326,17979,3607,12600,maritime,aggregations variable_bound set_partitioning set_packing integer_knapsack mixed_binary general_linear
+supportcase33,easy,20203,20102,101,0,20489,–,benchmark benchmark_suitable precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack integer_knapsack general_linear
+ns1856153,open,11998,11956,0,42,35407,neos-pseudoapplication-6,precedence variable_bound set_covering invariant_knapsack binpacking mixed_binary
+qiu,easy,840,48,0,792,1192,–,benchmark_suitable precedence variable_bound mixed_binary
+neos-826650,easy,5912,5792,0,120,2414,neos-pseudoapplication-87,decomposition benchmark_suitable aggregations set_partitioning set_packing cardinality binpacking mixed_binary general_linear
+neos-859770,easy,2504,2504,0,0,2065,neos-pseudoapplication-81,infeasible binary benchmark_suitable set_partitioning invariant_knapsack mixed_binary
+momentum2,easy,3732,1808,1,1923,24237,momentum,numerics aggregations precedence variable_bound set_partitioning invariant_knapsack binpacking mixed_binary general_linear
+circ10-3,open,2700,2700,0,0,42620,–,binary decomposition precedence variable_bound set_partitioning set_packing invariant_knapsack knapsack mixed_binary
+ivu52,hard,157591,157591,0,0,2116,ivu,binary set_partitioning invariant_knapsack knapsack mixed_binary
+usAbbrv-8-25_70,hard,2312,1681,0,631,3291,–,precedence invariant_knapsack knapsack mixed_binary
+lotsize,easy,2985,1195,0,1790,1920,–,benchmark decomposition benchmark_suitable variable_bound set_packing invariant_knapsack mixed_binary
+rail02,easy,270869,270869,0,0,95791,rail0,benchmark binary benchmark_suitable aggregations set_partitioning set_packing cardinality
+gmu-35-40,easy,1205,1200,0,5,424,gmu,benchmark benchmark_suitable variable_bound set_packing mixed_binary
+gus-sch,easy,5475,2736,2736,3,5984,–,decomposition aggregations precedence variable_bound set_packing set_covering cardinality invariant_knapsack integer_knapsack mixed_binary general_linear
+s82,open,1690631,1690577,0,54,87878,Spinoza,numerics aggregations set_partitioning set_packing cardinality invariant_knapsack binpacking knapsack mixed_binary
+ns1952667,easy,13264,0,13264,0,41,neos-pseudoapplication-78,benchmark feasibility benchmark_suitable integer_knapsack general_linear
+ger50_17_trans,hard,22414,0,18062,4352,499,ger50,numerics mixed_binary general_linear
+seymour,easy,1372,1372,0,0,4944,–,benchmark binary benchmark_suitable variable_bound set_covering
+shiftreg2-7,easy,11404,4152,0,7252,8540,shiftreg,decomposition numerics aggregations set_partitioning cardinality equation_knapsack binpacking knapsack mixed_binary
+gmut-75-50,hard,68865,68859,0,6,2565,gmu,variable_bound set_packing mixed_binary
+rfds-4-days,open,2184028,190080,0,1993948,1766257,–,numerics aggregations mixed_binary general_linear
+neos-885524,easy,91670,91670,0,0,65,neos-pseudoapplication-100,binary benchmark_suitable set_covering mixed_binary
+neos-1601936,easy,4446,3906,0,540,3131,neos-pseudoapplication-5,benchmark_suitable set_partitioning set_covering invariant_knapsack mixed_binary
+toll-like,easy,2883,2883,0,0,4408,huefner,binary benchmark_suitable set_covering invariant_knapsack
+supportcase37,easy,20047,1484,0,18563,59023,–,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack mixed_binary
+pythago7824,easy,3740,3740,0,0,14652,–,binary feasibility set_covering invariant_knapsack
+pythago7825,hard,3745,3745,0,0,14672,–,infeasible binary feasibility set_covering invariant_knapsack
+neos-738098,easy,9093,8946,0,147,25849,neos-pseudoapplication-15,benchmark_suitable precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack binpacking mixed_binary general_linear
+supportcase41,open,4725,2000,0,2725,28923,–,precedence variable_bound mixed_binary
+biella1,easy,7328,6110,0,1218,1203,–,benchmark_suitable mixed_binary general_linear
+vpphard2,easy,199999,199999,0,0,198450,–,binary decomposition benchmark_suitable set_partitioning cardinality invariant_knapsack
+bienst2,easy,505,35,0,470,576,–,decomposition benchmark_suitable precedence variable_bound cardinality mixed_binary
+ex10,easy,17680,0,17680,0,69608,–,benchmark binary benchmark_suitable precedence set_partitioning invariant_knapsack
+supportcase28i,easy,7560,24,7536,0,15073,–,indicator numerics set_covering invariant_knapsack general_linear
+supportcase21i,easy,27,24,3,0,7540,–,indicator numerics set_covering invariant_knapsack general_linear
+supportcase27i,easy,3185,912,1675,598,3912,–,indicator numerics aggregations precedence variable_bound set_partitioning mixed_binary general_linear
+seqsolve1,open,207665,123834,82835,996,242243,seqsolve,aggregations variable_bound set_packing invariant_knapsack binpacking knapsack integer_knapsack general_linear
+seqsolve3short4288excess384,open,207665,123834,82835,996,242245,seqsolve,aggregations variable_bound set_packing invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+seqsolve2short4288,open,207665,123834,82835,996,242244,seqsolve,aggregations variable_bound set_packing invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+rococoC10-001000,easy,3117,2993,124,0,1293,rococo,benchmark benchmark_suitable precedence set_partitioning cardinality general_linear
+f2gap801600,easy,1600,1600,0,0,80,f2gap,binary knapsack mixed_binary
+f2gap401600,easy,1600,1600,0,0,40,f2gap,binary mixed_binary
+f2gap40400,easy,400,400,0,0,40,f2gap,binary knapsack mixed_binary
+f2gap201600,easy,1600,1600,0,0,20,f2gap,binary mixed_binary
+irish-electricity,easy,61728,9888,0,51840,104259,–,benchmark benchmark_suitable precedence variable_bound invariant_knapsack binpacking knapsack mixed_binary
+triptim7,easy,27342,18619,8716,7,14427,triptim,aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack mixed_binary general_linear
+triptim4,hard,27226,18537,8682,7,14361,triptim,aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack general_linear
+triptim8,hard,27342,18619,8716,7,14427,triptim,aggregations variable_bound set_partitioning set_packing set_covering invariant_knapsack mixed_binary general_linear
+n2seq36f,easy,8100,8100,0,0,285,nseq,binary decomposition benchmark_suitable set_packing set_covering mixed_binary
+triptim2,hard,27326,20776,6543,7,14427,triptim,aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack general_linear
+n2seq36q,easy,22480,22480,0,0,2565,nseq,benchmark binary benchmark_suitable set_packing set_covering invariant_knapsack binpacking knapsack
+triptim1,easy,30055,20456,9592,7,15706,triptim,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack general_linear
+npmv07,easy,220686,1880,0,218806,76342,–,numerics aggregations variable_bound mixed_binary
+tpl-tub-ws1617,open,747601,713749,0,33852,1154615,–,aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking knapsack mixed_binary
+tpl-tub-ss16,hard,595066,570303,0,24763,901872,–,aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack binpacking knapsack mixed_binary
+piperout-03,easy,9526,9373,129,24,12246,piperout,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack equation_knapsack integer_knapsack mixed_binary general_linear
+piperout-08,easy,10399,10245,130,24,14589,piperout,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack equation_knapsack integer_knapsack mixed_binary general_linear
+piperout-d27,easy,13104,12931,149,24,17470,piperout,decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+piperout-d20,easy,11961,11788,149,24,15562,piperout,decomposition benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack binpacking knapsack integer_knapsack mixed_binary general_linear
+piperout-27,easy,11659,11514,121,24,18442,piperout,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing set_covering invariant_knapsack equation_knapsack integer_knapsack mixed_binary general_linear
+unitcal_7,easy,25755,2856,0,22899,48939,–,benchmark benchmark_suitable precedence variable_bound mixed_binary general_linear
+cdc7-4-3-2,open,11811,11811,0,0,14478,–,binary set_packing
+rmine15,open,42438,42438,0,0,358395,rmine,binary precedence mixed_binary
+bnatt500,easy,4500,4500,0,0,7029,bnatt,benchmark infeasible binary benchmark_suitable precedence set_covering invariant_knapsack binpacking knapsack
+shiftreg5-1,hard,48736,10608,0,38128,31424,shiftreg,numerics aggregations set_partitioning cardinality equation_knapsack binpacking knapsack mixed_binary
+neos-520729,easy,91149,30708,0,60441,31178,neos-pseudoapplication-50,numerics aggregations set_partitioning mixed_binary
+dg012142,hard,2080,640,0,1440,6310,–,aggregations precedence variable_bound mixed_binary
+core2536-691,easy,15293,15284,0,9,2539,core,binary benchmark_suitable variable_bound set_covering invariant_knapsack
+fastxgemm-n3r21s3t6,open,18684,378,0,18306,219368,fastxgemm,decomposition variable_bound set_partitioning set_covering mixed_binary general_linear
+fastxgemm-n3r22s4t6,open,19539,396,0,19143,229742,fastxgemm,decomposition variable_bound set_partitioning set_covering mixed_binary general_linear
+fastxgemm-n2r7s4t1,easy,904,56,0,848,6972,fastxgemm,decomposition benchmark_suitable variable_bound set_partitioning set_covering mixed_binary general_linear
+fastxgemm-n3r23s5t6,open,20394,414,0,19980,240116,fastxgemm,decomposition variable_bound set_partitioning set_covering mixed_binary general_linear
+fastxgemm-n2r6s0t2,easy,784,48,0,736,5998,fastxgemm,benchmark decomposition benchmark_suitable variable_bound set_partitioning set_covering mixed_binary general_linear
+k1mushroomi,easy,48104,16419,31685,0,56312,k1mushroom,indicator numerics aggregations precedence variable_bound general_linear
+cvrpp-n16k8vrpi,open,18294,2832,531,14931,31615,vrp,indicator numerics aggregations precedence variable_bound set_partitioning set_packing mixed_binary general_linear
+mspsphard01i,easy,21531,10868,10663,0,32864,mspsp,indicator numerics aggregations precedence variable_bound set_packing invariant_knapsack general_linear
+shipschedule6shipsmixi,easy,18770,10310,7104,1356,27823,shipschedule,indicator numerics aggregations precedence variable_bound set_partitioning invariant_knapsack integer_knapsack mixed_binary general_linear
+cvrpsimple2i,easy,4166,648,243,3275,7023,vrp,indicator numerics aggregations precedence variable_bound set_partitioning set_packing mixed_binary general_linear
+cvrpa-n64k9vrpi,open,312726,48192,2259,262275,550111,vrp,indicator numerics aggregations precedence variable_bound set_partitioning set_packing mixed_binary general_linear
+ghoulomb4-9-10i,easy,43424,15590,27834,0,56330,ghoulomb,indicator numerics aggregations precedence variable_bound invariant_knapsack integer_knapsack general_linear
+stoch-vrpvrp-s5v2c8vrp-v2c8i,hard,8436,1485,734,6217,13813,vrp,indicator numerics aggregations precedence variable_bound set_partitioning set_packing mixed_binary general_linear
+mrcpspj30-53-3i,easy,24220,6020,8938,9262,32618,mrcpspj,indicator numerics aggregations precedence variable_bound set_partitioning invariant_knapsack integer_knapsack mixed_binary general_linear
+gfd-schedulen25f5d20m10k3i,easy,30916,14783,14556,1577,47093,gfd-schedule,indicator numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+diameterc-mstc-v20a190d5i,easy,10613,5053,4352,1208,19686,diameterc,indicator numerics aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+mspsphard03i,easy,32266,18603,13663,0,56333,mspsp,indicator numerics aggregations precedence variable_bound set_packing set_covering invariant_knapsack binpacking knapsack mixed_binary general_linear
+mario-t-hard5i,easy,73475,31022,30948,11505,85190,mario,indicator numerics aggregations precedence variable_bound set_partitioning set_packing invariant_knapsack mixed_binary general_linear
+diameterc-msts-v40a100d5i,easy,14629,5611,5304,3714,21131,diameterc,indicator numerics aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+amaze22012-06-28i,easy,12691,4376,914,7401,17319,amaze,feasibility indicator numerics aggregations precedence variable_bound set_partitioning cardinality integer_knapsack mixed_binary general_linear
+l2p2i,easy,38196,13113,24938,145,47653,l2p,indicator numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack general_linear
+gfd-schedulen55f2d50m30k3i,easy,90158,40622,42209,7327,129102,gfd-schedule,indicator numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+shipschedule3shipsi,easy,10513,4817,4343,1353,16727,shipschedule,indicator numerics aggregations precedence variable_bound set_partitioning invariant_knapsack integer_knapsack mixed_binary general_linear
+elitserienhandball14i,easy,32541,16938,6938,8665,35328,elitserienhandball,indicator numerics aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+gfd-schedulen180f7d50m30k18-16i,hard,2226625,1055523,1103442,67660,3447025,gfd-schedule,indicator numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+shipschedule8shipsmixuci,easy,25206,13635,9763,1808,37821,shipschedule,indicator numerics aggregations precedence variable_bound set_partitioning invariant_knapsack integer_knapsack mixed_binary general_linear
+rpp22falsei,easy,25462,10276,15056,130,33269,rpp,feasibility indicator numerics aggregations precedence variable_bound set_partitioning set_covering invariant_knapsack mixed_binary general_linear
+mappingmesh3x3mpeg2i,easy,10470,4739,4369,1362,17055,mapping,indicator numerics aggregations precedence variable_bound set_partitioning cardinality integer_knapsack mixed_binary general_linear
+amaze22012-07-04i,easy,31237,10654,1603,18980,42328,amaze,feasibility indicator numerics aggregations precedence variable_bound set_partitioning cardinality integer_knapsack mixed_binary general_linear
+mrcpspj30-15-5i,easy,24376,6192,8921,9263,32659,mrcpspj,indicator numerics aggregations precedence variable_bound set_partitioning invariant_knapsack integer_knapsack mixed_binary general_linear
+elitserienhandball3i,easy,32807,16966,6973,8868,35804,elitserienhandball,indicator numerics aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+elitserienhandball11i,easy,32679,16944,6952,8783,35580,elitserienhandball,indicator numerics aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+l2p1i,easy,317369,301560,15689,120,30784,l2p,indicator numerics aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack general_linear
+cvrpb-n45k5vrpi,open,153202,23625,1575,128002,268835,pb-,indicator numerics aggregations precedence variable_bound set_partitioning set_packing mixed_binary general_linear
+pizza78i,open,385067,143886,241181,0,443776,pizza,indicator numerics aggregations precedence variable_bound set_partitioning cardinality binpacking general_linear
+oocsp-racks030e6cci,easy,50862,32783,18079,0,92737,oocsp-racks,feasibility indicator numerics aggregations precedence variable_bound set_partitioning set_covering cardinality invariant_knapsack integer_knapsack general_linear
+elitserienhandball13i,easy,32791,16976,6976,8839,35758,elitserienhandball,indicator numerics aggregations precedence variable_bound set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack mixed_binary general_linear
+fillomino7x7-0i,easy,12877,4821,4443,3613,17518,fillomino,feasibility indicator numerics aggregations precedence variable_bound set_partitioning cardinality invariant_knapsack mixed_binary general_linear
+amaze22012-03-15i,easy,94351,31870,2770,59711,126975,amaze,feasibility indicator numerics aggregations precedence variable_bound set_partitioning cardinality equation_knapsack integer_knapsack mixed_binary general_linear
+mrcpspj30-17-10i,easy,26381,7386,10901,8094,34490,mrcpspj,indicator numerics aggregations precedence variable_bound set_partitioning invariant_knapsack integer_knapsack mixed_binary general_linear
+oocsp-racks030f7cci,easy,50859,32779,18080,0,92792,oocsp-racks,infeasible feasibility indicator numerics aggregations precedence variable_bound set_partitioning set_covering cardinality invariant_knapsack integer_knapsack general_linear
+fjspeasy01i,easy,17847,8849,8998,0,27264,fjsp,indicator numerics aggregations precedence variable_bound set_packing invariant_knapsack general_linear
+splice1k1i,hard,19513,6504,13009,0,22765,splice,indicator numerics aggregations precedence variable_bound general_linear
+pizza27i,open,311316,115831,195485,0,359835,pizza,indicator numerics aggregations precedence variable_bound set_partitioning cardinality binpacking general_linear
+maritime-jg3d9,easy,92261,36960,0,55301,126621,maritime,infeasible decomposition aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack mixed_binary general_linear
+mc11,easy,3040,1520,0,1520,1920,mc,benchmark decomposition benchmark_suitable variable_bound mixed_binary
+graphdraw-domain,easy,254,180,20,54,865,graphdraw,benchmark benchmark_suitable variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+graphdraw-mainerd,open,2050,1860,62,128,20661,graphdraw,variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+graphdraw-gemcutter,easy,166,112,16,38,474,graphdraw,benchmark_suitable variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+graphdraw-opmanager,open,4812,4512,96,204,75395,graphdraw,variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+graphdraw-grafo2,open,9258,8844,134,280,203455,graphdraw,variable_bound set_partitioning invariant_knapsack mixed_binary general_linear
+danoint,easy,521,56,0,465,664,dano,benchmark_suitable variable_bound cardinality mixed_binary
+s100,hard,364417,364417,0,0,14733,Spinoza,benchmark binary benchmark_suitable aggregations set_partitioning set_packing cardinality invariant_knapsack knapsack
+gsvm2rl12,open,2001,500,0,1501,1500,supportvectormachine,numerics precedence variable_bound mixed_binary
+gsvm2rl9,open,801,200,0,601,600,supportvectormachine,numerics precedence variable_bound mixed_binary
+gsvm2rl5,easy,401,100,0,301,300,supportvectormachine,precedence variable_bound mixed_binary
+gsvm2rl3,easy,241,60,0,181,180,supportvectormachine,benchmark_suitable precedence variable_bound mixed_binary
+gsvm2rl11,open,2001,500,0,1501,1500,supportvectormachine,numerics precedence variable_bound mixed_binary
+gmut-76-40,open,24338,24332,0,6,2586,gmu,variable_bound set_packing mixed_binary
+gmut-76-50,open,68865,68859,0,6,2586,gmu,variable_bound set_packing mixed_binary
+opm2-z12-s8,easy,10800,10800,0,0,319508,opm2,binary precedence knapsack
+opm2-z10-s4,easy,6250,6250,0,0,160633,opm2,benchmark binary benchmark_suitable precedence knapsack
+opm2-z8-s0,easy,3200,3200,0,0,63608,opm2,binary benchmark_suitable precedence knapsack
+opm2-z7-s8,easy,2023,2023,0,0,31798,opm2,binary benchmark_suitable precedence knapsack
+opm2-z6-s1,easy,1350,1350,0,0,15533,opm2,binary benchmark_suitable precedence knapsack
+pw-myciel4,easy,1059,1058,1,0,8164,–,benchmark_suitable precedence variable_bound set_partitioning general_linear
+shs1023,hard,444625,1296,440899,2430,133944,shs,aggregations variable_bound set_partitioning set_packing invariant_knapsack integer_knapsack general_linear
+reblock166,easy,1660,1660,0,0,17024,reblock,binary benchmark_suitable precedence knapsack
+a2864-99blp,hard,200787,200787,0,0,22117,selofsubspaces,binary set_packing invariant_knapsack
+timtab1,easy,397,77,94,226,171,timtab,benchmark benchmark_suitable aggregations mixed_binary general_linear
+n9-3,easy,7644,0,252,7392,2364,nxy-z,decomposition benchmark_suitable aggregations mixed_binary general_linear
+square47,easy,95030,94987,43,0,61591,square,benchmark benchmark_suitable set_partitioning general_linear
+square31,easy,28860,28830,30,0,19435,square,benchmark_suitable set_partitioning general_linear
+square41,easy,62234,62197,37,0,40160,square,benchmark benchmark_suitable set_partitioning general_linear
+square37,easy,49320,49284,36,0,33150,square,benchmark_suitable set_partitioning general_linear
+square23,easy,11660,11638,22,0,7887,square,benchmark_suitable set_partitioning general_linear
+neos-952987,hard,31329,31329,0,0,354,neos-pseudoapplication-22,infeasible binary set_covering equation_knapsack knapsack
+t11nonreg,easy,4596905,4570985,8640,17280,27375,–,aggregations set_partitioning general_linear
+gasprod2-1,easy,29568,7389,0,22179,73448,gasprod,numerics aggregations precedence variable_bound invariant_knapsack binpacking mixed_binary
+gasprod2-2,easy,29568,6826,0,22742,72728,gasprod,numerics aggregations precedence variable_bound set_packing invariant_knapsack binpacking mixed_binary
+ej,easy,3,0,3,0,1,–,numerics general_linear
+rail01,easy,117527,117527,0,0,46843,rail0,benchmark binary benchmark_suitable aggregations variable_bound set_partitioning set_packing cardinality knapsack
+pg,easy,2700,100,0,2600,125,–,benchmark decomposition benchmark_suitable mixed_binary
+fhnw-binschedule0,open,319319,316270,3048,1,58085,fhnw-bin,decomposition variable_bound set_partitioning set_packing invariant_knapsack binpacking mixed_binary general_linear
+fhnw-binschedule1,open,1141653,1137008,4644,1,772872,fhnw-bin,variable_bound set_partitioning set_packing invariant_knapsack binpacking mixed_binary general_linear
+fhnw-binschedule2,open,30973,30504,468,1,6503,fhnw-bin,decomposition variable_bound set_partitioning set_packing invariant_knapsack binpacking mixed_binary general_linear
+pigeon-16,easy,1072,928,0,144,2353,pigeon,benchmark_suitable set_partitioning cardinality invariant_knapsack mixed_binary
+pigeon-20,easy,1580,1400,0,180,3661,pigeon,benchmark_suitable set_partitioning cardinality invariant_knapsack mixed_binary
+pigeon-08,easy,344,272,0,72,601,pigeon,benchmark_suitable set_partitioning cardinality invariant_knapsack mixed_binary
+csched007,easy,1758,1457,0,301,351,csched,benchmark benchmark_suitable aggregations variable_bound set_partitioning mixed_binary general_linear
+rococoB10-011000,easy,4456,4320,136,0,1667,rococo,benchmark decomposition benchmark_suitable precedence set_partitioning cardinality general_linear
+a1c1s1,easy,3648,192,0,3456,3312,c1s1,benchmark_suitable aggregations variable_bound mixed_binary
+uccase10,open,110818,16800,0,94018,196498,uccase,aggregations precedence variable_bound mixed_binary
+uccase9,easy,33242,8064,0,25178,49565,uccase,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning invariant_knapsack binpacking knapsack mixed_binary
+uccase12,easy,62529,9072,0,53457,121161,uccase,benchmark benchmark_suitable aggregations precedence variable_bound mixed_binary
+uccase8,easy,37413,9576,0,27837,53709,uccase,benchmark_suitable aggregations variable_bound set_partitioning invariant_knapsack binpacking knapsack mixed_binary
+uccase7,easy,33020,7224,0,25796,47132,uccase,aggregations precedence variable_bound set_partitioning invariant_knapsack binpacking knapsack mixed_binary
+neos-631710,easy,167056,167056,0,0,169576,neos-pseudoapplication-75,benchmark binary benchmark_suitable precedence set_partitioning set_packing binpacking
+set3-09,open,4019,1424,0,2595,3747,set3,precedence variable_bound mixed_binary
+set3-16,open,4019,1424,0,2595,3747,set3,precedence variable_bound mixed_binary
+satellites2-40,easy,35378,34324,0,1054,20916,satellites,benchmark benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+satellites2-25,easy,35378,34324,0,1054,20916,satellites,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+satellites3-25,easy,81681,79961,0,1720,44804,satellites,benchmark_suitable aggregations precedence variable_bound set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+satellites4-25,easy,95637,93747,0,1890,51712,satellites,benchmark_suitable aggregations precedence set_partitioning set_packing cardinality invariant_knapsack knapsack mixed_binary
+ns1644855,easy,30200,10000,0,20200,40698,neos-pseudoapplication-76,benchmark benchmark_suitable variable_bound set_partitioning mixed_binary general_linear
+polygonpack4-15,open,44237,44207,0,30,144478,polygonpack,numerics set_packing invariant_knapsack mixed_binary
+polygonpack3-15,open,44237,44207,0,30,144478,polygonpack,numerics precedence variable_bound set_packing invariant_knapsack mixed_binary
+polygonpack4-7,open,10788,10774,0,14,34529,polygonpack,numerics set_packing invariant_knapsack mixed_binary
+polygonpack5-15,open,48163,48133,0,30,163429,polygonpack,numerics precedence variable_bound set_packing invariant_knapsack mixed_binary
+polygonpack4-10,open,20537,20517,0,20,65935,polygonpack,numerics set_packing invariant_knapsack mixed_binary
+bab2,easy,147912,147912,0,0,17245,bab,benchmark binary decomposition benchmark_suitable aggregations set_partitioning set_packing set_covering cardinality invariant_knapsack equation_knapsack knapsack mixed_binary
+ns2124243,open,156083,16447,0,139636,139280,neos-pseudoapplication-93,decomposition aggregations variable_bound set_partitioning cardinality mixed_binary general_linear
+shs1042,open,467589,864,464295,2430,133377,shs,aggregations variable_bound set_partitioning integer_knapsack general_linear
+chromaticindex256-8,easy,18432,18432,0,0,16895,chromaticindex,binary benchmark_suitable set_partitioning set_packing
+chromaticindex32-8,easy,2304,2304,0,0,2111,chromaticindex,binary benchmark_suitable set_partitioning set_packing
+chromaticindex128-5,easy,9216,9216,0,0,8447,chromaticindex,binary benchmark_suitable set_partitioning set_packing
+chromaticindex512-7,easy,36864,36864,0,0,33791,chromaticindex,benchmark binary benchmark_suitable set_partitioning set_packing
+chromaticindex1024-7,easy,73728,73728,0,0,67583,chromaticindex,benchmark binary benchmark_suitable set_partitioning set_packing
+assign1-10-4,open,572,520,0,52,582,assign1,set_partitioning cardinality mixed_binary
+assign1-5-8,easy,156,130,0,26,161,assign1,benchmark benchmark_suitable set_partitioning cardinality mixed_binary
+control30-5-10-4,easy,1960,150,0,1810,3640,control,infeasible decomposition numerics variable_bound set_partitioning mixed_binary
+control20-5-10-5,easy,1310,100,0,1210,2430,control,decomposition numerics variable_bound set_partitioning mixed_binary
+control30-3-2-3,easy,332,90,0,242,512,control,decomposition numerics variable_bound set_partitioning mixed_binary
+binkar10_1,easy,2298,170,0,2128,1026,–,benchmark benchmark_suitable aggregations mixed_binary
+blp-ar98,easy,16021,15806,0,215,1128,blp,benchmark decomposition benchmark_suitable variable_bound set_packing equation_knapsack mixed_binary general_linear
+hanoi5,easy,3862,3862,0,0,16399,–,binary variable_bound set_covering
+bley_xl1,easy,5831,5831,0,0,175620,bley_x,binary numerics aggregations variable_bound set_partitioning set_packing cardinality invariant_knapsack binpacking knapsack mixed_binary
+snip10x10-35r1budget17,hard,47611,63,0,47548,213801,–,aggregations variable_bound invariant_knapsack mixed_binary
+istanbul-no-cutoff,easy,5282,30,0,5252,20346,–,benchmark benchmark_suitable aggregations variable_bound knapsack mixed_binary
+30_70_45_095_100,easy,10976,10975,0,1,12526,30_70,binary decomposition benchmark_suitable precedence variable_bound set_covering mixed_binary
+leo1,easy,6731,6730,0,1,593,–,benchmark benchmark_suitable variable_bound set_packing set_covering mixed_binary
+rmatr200-p5,easy,37816,200,0,37616,37617,rmatr,benchmark benchmark_suitable cardinality mixed_binary
+pg5_34,easy,2600,100,0,2500,225,–,benchmark decomposition benchmark_suitable mixed_binary
+rwth-timetable,open,923564,317079,0,606485,440134,–,aggregations precedence variable_bound set_partitioning set_packing mixed_binary
+shs1014,open,444474,1296,440754,2424,134322,shs,aggregations variable_bound set_partitioning set_packing invariant_knapsack integer_knapsack general_linear
+2club200v15p5scn,hard,200,200,0,0,17013,–,binary variable_bound invariant_knapsack
+eil33-2,easy,4516,4516,0,0,32,eil,benchmark binary benchmark_suitable set_partitioning
+snp-10-004-052,open,538777,815,815,537147,300348,supplynetworkplanning,numerics aggregations variable_bound mixed_binary general_linear
+snp-04-052-052,open,221438,4546,4546,212346,129662,supplynetworkplanning,numerics aggregations variable_bound mixed_binary general_linear
+snp-06-004-052,open,328461,494,494,327473,183168,supplynetworkplanning,numerics aggregations variable_bound mixed_binary general_linear
+snp-10-052-052,open,549021,11059,11059,526903,320836,supplynetworkplanning,numerics aggregations variable_bound mixed_binary general_linear
+snp-02-004-104,easy,228350,167,167,228016,126512,supplynetworkplanning,benchmark benchmark_suitable aggregations variable_bound mixed_binary general_linear
+map10,easy,164547,146,0,164401,328818,map,benchmark benchmark_suitable precedence variable_bound knapsack mixed_binary
+supportcase40,easy,16440,2000,0,14440,38192,–,benchmark decomposition benchmark_suitable precedence variable_bound set_packing mixed_binary
+bharat,open,590519,122614,0,467905,1299953,–,numerics aggregations precedence variable_bound mixed_binary
+s1234,hard,2945,2945,0,0,8418,SiweiSun,binary precedence set_covering invariant_knapsack binpacking knapsack
+reblock420,easy,4200,4200,0,0,62800,reblock,binary benchmark_suitable precedence knapsack
+supportcase31,open,488882,488760,0,122,26195,–,decomposition numerics precedence set_packing invariant_knapsack knapsack mixed_binary

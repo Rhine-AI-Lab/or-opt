@@ -1,7 +1,11 @@
+# Environment .venv (Python 3.12): runs the methods and the analysis. The solves use requirements-solver.txt.
 gurobipy==13.0.2
-numpy
-scipy
-gdown
-openai
-matplotlib
-smac
+numpy==2.5.5
+scipy==1.18.1
+openai==3.60.0
+smac==2.4.1
+ConfigSpace==1.2.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+gdown==6.5.2
+pytest==9.2.0

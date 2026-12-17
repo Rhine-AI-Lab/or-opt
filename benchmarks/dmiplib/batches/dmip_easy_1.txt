@@ -1,0 +1,11 @@
+# Distributional MIPLIB, easy track, batch 1: drawn by scripts/dmiplib_batches.py (seed 0)
+data/raw/dmiplib/CA_medium_009.lp.gz
+data/raw/dmiplib/GISP_medium_007.mps.gz
+data/raw/dmiplib/MIS_medium_003.lp.gz
+data/raw/dmiplib/MMCN_medium-BI_009.lp.gz
+data/raw/dmiplib/MVC_hard_003.lp.gz
+data/raw/dmiplib/SC_medium_004.lp.gz
+data/raw/dmiplib/SRPN_hard_009.lp.gz
+data/raw/dmiplib/CA_medium_011.lp.gz
+data/raw/dmiplib/GISP_medium_005.mps.gz
+data/raw/dmiplib/MIS_medium_006.lp.gz

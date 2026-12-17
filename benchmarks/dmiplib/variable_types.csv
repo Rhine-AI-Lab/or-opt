@@ -1,0 +1,117 @@
+instance,binaries,integers,continuous,variable_type
+CA_medium_000,1500,0,0,pure binary
+CA_medium_001,1500,0,0,pure binary
+CA_medium_002,1500,0,0,pure binary
+CA_medium_008,1500,0,0,pure binary
+CA_medium_009,1500,0,0,pure binary
+CA_medium_010,1500,0,0,pure binary
+CA_medium_011,1500,0,0,pure binary
+CA_very-hard_001,4000,0,0,pure binary
+CA_very-hard_002,4000,0,0,pure binary
+CA_very-hard_003,4000,0,0,pure binary
+CA_very-hard_005,4000,0,0,pure binary
+CA_very-hard_007,4000,0,0,pure binary
+CA_very-hard_008,4000,0,0,pure binary
+CA_very-hard_009,4000,0,0,pure binary
+CA_very-hard_010,4000,0,0,pure binary
+EXAM_hard_000,43488,173,0,general integer
+EXAM_hard_001,43488,173,0,general integer
+EXAM_hard_002,43488,173,0,general integer
+EXAM_hard_003,43488,173,0,general integer
+EXAM_hard_004,43488,173,0,general integer
+EXAM_hard_005,43488,173,0,general integer
+GISP_hard_000,1277,0,0,pure binary
+GISP_hard_001,1285,0,0,pure binary
+GISP_hard_003,1330,0,0,pure binary
+GISP_hard_005,1341,0,0,pure binary
+GISP_hard_006,1333,0,0,pure binary
+GISP_hard_007,1352,0,0,pure binary
+GISP_hard_010,1316,0,0,pure binary
+GISP_hard_011,1300,0,0,pure binary
+GISP_medium_000,1015,0,0,pure binary
+GISP_medium_001,1015,0,0,pure binary
+GISP_medium_002,978,0,0,pure binary
+GISP_medium_004,962,0,0,pure binary
+GISP_medium_005,1011,0,0,pure binary
+GISP_medium_007,972,0,0,pure binary
+GISP_medium_009,950,0,0,pure binary
+GISP_medium_011,990,0,0,pure binary
+IP_very-hard_000,1050,0,33,binary + continuous
+IP_very-hard_001,1050,0,33,binary + continuous
+IP_very-hard_002,1050,0,33,binary + continuous
+IP_very-hard_004,1050,0,33,binary + continuous
+IP_very-hard_007,1050,0,33,binary + continuous
+IP_very-hard_008,1050,0,33,binary + continuous
+IP_very-hard_009,1050,0,33,binary + continuous
+IP_very-hard_010,1050,0,33,binary + continuous
+LB_hard_000,1000,0,60000,binary + continuous
+MIRP_medium_000,405,0,3994,binary + continuous
+MIRP_medium_001,11095,10760,2171,general integer
+MIS_medium_001,1500,0,0,pure binary
+MIS_medium_002,1500,0,0,pure binary
+MIS_medium_003,1500,0,0,pure binary
+MIS_medium_006,1500,0,0,pure binary
+MIS_medium_008,1500,0,0,pure binary
+MIS_medium_009,1500,0,0,pure binary
+MIS_medium_010,1500,0,0,pure binary
+MIS_very-hard_000,6000,0,0,pure binary
+MIS_very-hard_001,6000,0,0,pure binary
+MIS_very-hard_004,6000,0,0,pure binary
+MIS_very-hard_005,6000,0,0,pure binary
+MIS_very-hard_008,6000,0,0,pure binary
+MMCN_hard-BI_000,1767,341,0,general integer
+MMCN_hard-BI_001,2288,346,0,general integer
+MMCN_hard-BI_002,2073,353,0,general integer
+MMCN_hard-BI_004,1918,330,0,general integer
+MMCN_hard-BI_006,2112,341,0,general integer
+MMCN_hard-BI_007,2527,365,0,general integer
+MMCN_hard-BI_008,2017,333,0,general integer
+MMCN_hard-BI_009,2595,363,0,general integer
+MMCN_hard-BI_010,2031,332,0,general integer
+MMCN_hard-BI_011,2265,360,0,general integer
+MMCN_medium-BI_007,1428,276,0,general integer
+MMCN_medium-BI_009,1282,263,0,general integer
+MVC_hard_000,500,0,0,pure binary
+MVC_hard_001,500,0,0,pure binary
+MVC_hard_002,500,0,0,pure binary
+MVC_hard_003,500,0,0,pure binary
+MVC_hard_004,500,0,0,pure binary
+MVC_hard_005,500,0,0,pure binary
+MVC_hard_006,500,0,0,pure binary
+MVC_hard_008,500,0,0,pure binary
+MVC_hard_009,500,0,0,pure binary
+MVC_hard_010,500,0,0,pure binary
+MVC_medium_000,2000,0,0,pure binary
+MVC_medium_006,2000,0,0,pure binary
+MVC_medium_010,2000,0,0,pure binary
+SC_hard_000,1000,0,0,pure binary
+SC_hard_001,1000,0,0,pure binary
+SC_hard_002,1000,0,0,pure binary
+SC_hard_003,1000,0,0,pure binary
+SC_hard_004,1000,0,0,pure binary
+SC_hard_005,1000,0,0,pure binary
+SC_hard_006,1000,0,0,pure binary
+SC_hard_007,1000,0,0,pure binary
+SC_hard_008,1000,0,0,pure binary
+SC_hard_009,1000,0,0,pure binary
+SC_hard_011,1000,0,0,pure binary
+SC_medium_002,1000,0,0,pure binary
+SC_medium_003,1000,0,0,pure binary
+SC_medium_004,1000,0,0,pure binary
+SC_medium_006,1000,0,0,pure binary
+SRPN_hard_000,11830,0,11830,binary + continuous
+SRPN_hard_001,15734,0,15734,binary + continuous
+SRPN_hard_002,8756,0,8756,binary + continuous
+SRPN_hard_003,9762,0,9762,binary + continuous
+SRPN_hard_004,10564,0,10564,binary + continuous
+SRPN_hard_005,10002,0,10002,binary + continuous
+SRPN_hard_006,9040,0,9040,binary + continuous
+SRPN_hard_007,17746,0,17746,binary + continuous
+SRPN_hard_008,10334,0,10334,binary + continuous
+SRPN_hard_009,8134,0,8134,binary + continuous
+SRPN_hard_010,7022,0,7022,binary + continuous
+SRPN_hard_011,14884,0,14884,binary + continuous
+WF_OTS_medium_000,7895,0,32456,binary + continuous
+WF_OTS_medium_001,7953,0,32456,binary + continuous
+WF_OTS_medium_002,7958,0,32456,binary + continuous
+WF_OTS_medium_003,7960,0,32456,binary + continuous

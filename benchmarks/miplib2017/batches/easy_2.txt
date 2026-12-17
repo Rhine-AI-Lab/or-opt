@@ -1,0 +1,11 @@
+# easy batch 2, drawn by scripts/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/aflow40b.mps.gz
+data/raw/miplib2017/instances/neos-4736745-arroux.mps.gz
+data/raw/miplib2017/instances/neos-3555904-turama.mps.gz
+data/raw/miplib2017/instances/neos-4760493-puerua.mps.gz
+data/raw/miplib2017/instances/timtab1.mps.gz
+data/raw/miplib2017/instances/neos-5052403-cygnet.mps.gz
+data/raw/miplib2017/instances/neos-4322846-ryton.mps.gz
+data/raw/miplib2017/instances/neos-2746589-doon.mps.gz
+data/raw/miplib2017/instances/fast0507.mps.gz
+data/raw/miplib2017/instances/mcsched.mps.gz

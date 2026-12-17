@@ -1,0 +1,6 @@
+# Pilot: 5 of the 99 problems in easy_selected.txt other than aflow40b (used for testing); random.Random(0).sample(sorted(pool), 5), drawn before any pilot run
+data/raw/miplib2017/instances/blp-ic98.mps.gz
+data/raw/miplib2017/instances/mappingmesh3x3mpeg2i.mps.gz
+data/raw/miplib2017/instances/neos-4306827-ravan.mps.gz
+data/raw/miplib2017/instances/neos-4408804-prosna.mps.gz
+data/raw/miplib2017/instances/tr12-30.mps.gz

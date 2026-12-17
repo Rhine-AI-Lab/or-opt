@@ -22,8 +22,8 @@ run_one() {   # $1 = instance, $2 = port
 
     # Codex's folder (TASK.md, orc), with orc pointed at this laptop's end of the tunnel.
     mkdir -p "$RUN"
-    scp -q -r "jed:or-opt/$RUN/work" "$RUN/"
-    sed -i "s#^BACKEND = .*#BACKEND = os.environ.get(\"ORC_BACKEND\", \"http://127.0.0.1:$PORT\")#" "$RUN/work/orc"
+    mkdir -p "$RUN/episodes/$N"; scp -q -r "jed:or-opt/$RUN/episodes/$N/work" "$RUN/episodes/$N/"
+    sed -i "s#^BACKEND = .*#BACKEND = os.environ.get(\"ORC_BACKEND\", \"http://127.0.0.1:$PORT\")#" "$RUN/episodes/$N/work/orc"
 
     # Tunnel laptop:PORT -> NODE:PORT. If the network drops, ssh exits and the loop reopens it.
     ( while true; do
@@ -35,7 +35,7 @@ run_one() {   # $1 = instance, $2 = port
     sleep 5
 
     echo "$(date +%H:%M) $N: Codex started (port $PORT, node $NODE)"
-    ( cd "$RUN/work" && ~/.codex-alibaba/codex-alibaba exec --skip-git-repo-check \
+    ( cd "$RUN/episodes/$N/work" && ~/.codex-alibaba/codex-alibaba exec --skip-git-repo-check \
         -c sandbox_mode=workspace-write -c sandbox_workspace_write.network_access=true \
         "Follow the instructions in TASK.md. Use only ./orc. You are done when ./orc submit prints submitted." \
     ) > "$LOGS/$N.log" 2>&1

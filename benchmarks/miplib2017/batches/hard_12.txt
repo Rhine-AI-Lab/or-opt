@@ -1,0 +1,11 @@
+# hard batch 12, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/ns1111636.mps.gz
+data/raw/miplib2017/instances/seqsolve1.mps.gz
+data/raw/miplib2017/instances/neos-4647027-thurso.mps.gz
+data/raw/miplib2017/instances/adult-regularized.mps.gz
+data/raw/miplib2017/instances/sing11.mps.gz
+data/raw/miplib2017/instances/nursesched-medium-hint03.mps.gz
+data/raw/miplib2017/instances/ns1849932.mps.gz
+data/raw/miplib2017/instances/allcolor10.mps.gz
+data/raw/miplib2017/instances/moj-mining.mps.gz
+data/raw/miplib2017/instances/supportcase39.mps.gz

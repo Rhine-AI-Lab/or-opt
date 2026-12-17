@@ -17,10 +17,10 @@ echo "Backend is on $NODE, port $PORT"
 
 # 1. Bring Codex's folder (TASK.md and orc) to the laptop.
 mkdir -p "$RUN"
-scp -q -r "jed:or-opt/$RUN/work" "$RUN/"
+mkdir -p "$RUN/episodes/$N"; scp -q -r "jed:or-opt/$RUN/episodes/$N/work" "$RUN/episodes/$N/"
 
 # 2. Make orc talk to the tunnel's end on this laptop.
-sed -i "s#^BACKEND = .*#BACKEND = os.environ.get(\"ORC_BACKEND\", \"http://127.0.0.1:$PORT\")#" "$RUN/work/orc"
+sed -i "s#^BACKEND = .*#BACKEND = os.environ.get(\"ORC_BACKEND\", \"http://127.0.0.1:$PORT\")#" "$RUN/episodes/$N/work/orc"
 
 # 3. Open the tunnel: laptop port -> Jed node port. It closes when this script ends.
 ssh -q -N -o ServerAliveInterval=30 -o ServerAliveCountMax=4 -L "$PORT:$NODE:$PORT" jed &   # keepalive: notices a dead link instead of hanging
@@ -30,6 +30,6 @@ sleep 4
 curl -sf "http://127.0.0.1:$PORT/health" > /dev/null && echo "Tunnel OK" || { echo "Tunnel failed"; exit 1; }
 
 # 4. Start Codex in the folder, with its first instruction already typed.
-cd "$RUN/work"
+cd "$RUN/episodes/$N/work"
 ~/.codex-alibaba/codex-alibaba -c sandbox_workspace_write.network_access=true \
     "Follow the instructions in TASK.md. Use only ./orc."

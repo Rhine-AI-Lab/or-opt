@@ -1,0 +1,11 @@
+# hard batch 3, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+data/raw/miplib2017/instances/cvrpp-n16k8vrpi.mps.gz
+data/raw/miplib2017/instances/neos-3322547-alsek.mps.gz
+data/raw/miplib2017/instances/dc1l.mps.gz
+data/raw/miplib2017/instances/ger50-17-trans-dfn-3t.mps.gz
+data/raw/miplib2017/instances/ivu52.mps.gz
+data/raw/miplib2017/instances/gsvm2rl9.mps.gz
+data/raw/miplib2017/instances/pizza78i.mps.gz
+data/raw/miplib2017/instances/rmine11.mps.gz
+data/raw/miplib2017/instances/van.mps.gz
+data/raw/miplib2017/instances/ger50_17_trans.mps.gz

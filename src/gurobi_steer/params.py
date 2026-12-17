@@ -32,13 +32,13 @@ class ParamSpec:
         return value
 
 
-_LEVELS = "-1=auto, 0=off, 1=conservative, 2=aggressive"
+_LEVELS = "-1=auto, 0=off, 1=moderate, 2=aggressive"
 GRIMIP_POOL = {
     spec.name: spec
     for spec in [
         ParamSpec("MIPFocus", int, 0, 3, "MIP solution strategy (0=balance, 1=feasibility, 2=optimality, 3=bound)"),
         ParamSpec("Heuristics", float, 0.0, 1.0, "Fraction of time spent on MIP heuristics (default 0.05)"),
-        ParamSpec("Cuts", int, -1, 3, "Global cut aggressiveness (-1=auto, 0=off, 1=conservative, 2=moderate, 3=aggressive)"),
+        ParamSpec("Cuts", int, -1, 3, "Global cut aggressiveness (-1=auto, 0=off, 1=moderate, 2=aggressive, 3=very aggressive)"),
         ParamSpec("Presolve", int, -1, 2, "Presolve level (-1=auto, 0=off, 1=conservative, 2=aggressive)"),
         ParamSpec("Method", int, -1, 2, "Algorithm for LP/root relaxation (-1=auto, 0=primal simplex, 1=dual simplex, 2=barrier)"),
         ParamSpec("VarBranch", int, -1, 3, "Variable branching (-1=auto, 0=pseudo reduced-cost, 1=pseudo shadow price, 2=max infeasibility, 3=strong branching)"),
@@ -53,6 +53,11 @@ GRIMIP_POOL = {
         ParamSpec("NodeMethod", int, 0, 2, "Algorithm for non-root nodes (0=primal simplex, 1=dual simplex, 2=barrier)"),
     ]
 }
+
+# The screen: Gurobi's defaults, then 8 one-parameter changes that Gurobi's MIP "Parameter Guidelines"
+# recommend for a stated situation. Heuristics=0.2 is our choice of value.
+SCREEN = [{}, {"MIPFocus": 1}, {"MIPFocus": 2}, {"MIPFocus": 3}, {"Method": 2}, {"Heuristics": 0.2},
+          {"Cuts": 0}, {"Cuts": 2}, {"Presolve": 2}]
 
 HARNESS_OWNED = {
     "TimeLimit", "NodeLimit", "IterationLimit", "SolutionLimit", "WorkLimit", "BestObjStop", "BestBdStop", "Cutoff",
@@ -80,9 +85,23 @@ def validate_params(params: dict, pool: dict[str, ParamSpec] = GRIMIP_POOL) -> d
     return clean
 
 
+# Gurobi 11 defaults of the pool parameters.
+GUROBI_DEFAULTS = {"MIPFocus": 0, "Heuristics": 0.05, "Cuts": -1, "Presolve": -1, "Method": -1, "VarBranch": -1,
+                   "GomoryPasses": -1, "CoverCuts": -1, "FlowCoverCuts": -1, "MIRCuts": -1, "CliqueCuts": -1,
+                   "ZeroHalfCuts": -1, "BranchDir": 0, "Symmetry": -1, "NodeMethod": -1}
+assert set(GUROBI_DEFAULTS) == set(GRIMIP_POOL)
+
+
 def describe_pool(pool: dict[str, ParamSpec] = GRIMIP_POOL) -> str:
     lines = []
     for spec in pool.values():
         rng = f"integer in [{int(spec.low)}, {int(spec.high)}]" if spec.kind is int else f"float in [{spec.low}, {spec.high}]"
-        lines.append(f"- {spec.name}: {rng}. {spec.description}")
+        default = GUROBI_DEFAULTS.get(spec.name)
+        if default is None:
+            note = ""
+        elif spec.low <= default <= spec.high:
+            note = f". Gurobi default: {default}."
+        else:  # e.g. NodeMethod: automatic, which is not one of the values that can be set
+            note = f". Gurobi default: {default} (automatic choice; leave the parameter unset to keep it)."
+        lines.append(f"- {spec.name}: {rng}. {spec.description}{note}")
     return "\n".join(lines)

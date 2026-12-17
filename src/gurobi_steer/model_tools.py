@@ -17,6 +17,11 @@ from .features import static_features
 _NUM = re.compile(r"(?<![A-Za-z])-?\d+(?:\.\d+)?")
 
 
+def literal_brackets(pattern: str) -> str:
+    """Make '[' match itself: model names such as x[r,Client] use brackets, which fnmatch reads as a character set."""
+    return pattern.replace("[", "[[]")
+
+
 def name_template(name: str) -> str:
     return _NUM.sub("#", name)
 
@@ -127,7 +132,7 @@ class ModelInspector:
     def show_rows(self, pattern: str, limit: int = 5, max_terms: int = 25) -> list[str]:
         out = []
         for i, name in enumerate(self.con_names):
-            if not fnmatch.fnmatchcase(name, pattern):
+            if not fnmatch.fnmatchcase(name, literal_brackets(pattern)):
                 continue
             cols, coefs = self._row(i)
             terms = [f"{_fmt(c)} {self.var_names[j]}" for j, c in zip(cols[:max_terms], coefs[:max_terms])]
@@ -141,7 +146,7 @@ class ModelInspector:
     def show_columns(self, pattern: str, limit: int = 5, max_entries: int = 15) -> list[str]:
         out = []
         for j, name in enumerate(self.var_names):
-            if not fnmatch.fnmatchcase(name, pattern):
+            if not fnmatch.fnmatchcase(name, literal_brackets(pattern)):
                 continue
             v = self.vars[j]
             start, end = self.Ac.indptr[j], self.Ac.indptr[j + 1]

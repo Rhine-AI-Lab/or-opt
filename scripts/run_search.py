@@ -12,7 +12,10 @@ agent's. For each objective the best probe (lowest score on seed 0) among the
 first n probes is selected and evaluated on `--eval-seeds`; the seed-0 result of
 the selected configuration is the probe itself and is copied as seed 0.
 
+With `--probes 15 --objective pdi` every instance gets 15 probes instead, without an agent run.
+
 Methods:
+- screen: the 9 configurations of params.SCREEN (the defaults first), whatever the budget.
 - random: k ~ U{1..6} parameters drawn uniformly from GRIMIP's 15-parameter pool
   (GRIMIP selects at most 6), each set to a uniform value in its range. The
   probes do not depend on the objective, so one probe set serves every --match.
@@ -38,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
+from gurobi_steer.params import GRIMIP_POOL, SCREEN  # noqa: E402
 from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, scores_of  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 from run_config import expand_instances  # noqa: E402
@@ -68,15 +71,17 @@ def agent_budget(agent_run: Path, name: str) -> int | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--method", choices=["random"], required=True)
+    parser.add_argument("--method", choices=["random", "screen"], required=True)
     parser.add_argument("--instances", required=True)
-    parser.add_argument("--match", action="append", required=True, help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--match", action="append", default=[], help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--probes", type=int, default=None, help="fixed probe budget per instance, instead of --match")
+    parser.add_argument("--objective", default=None, help="objective of a fixed budget (--probes or the screen)")
     parser.add_argument("--reference", default=None)
     parser.add_argument("--time-limit", type=float, default=300.0)
     parser.add_argument("--probe-seeds", "--probe-seed", dest="probe_seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--aggregate", choices=AGGREGATES, default="mean")
     parser.add_argument("--holdout-seeds", type=int, nargs="*", default=[])
-    parser.add_argument("--eval-seeds", type=int, nargs="+", default=[1, 2, 3, 4])
+    parser.add_argument("--eval-seeds", type=int, nargs="*", default=[1, 2, 3, 4])
     parser.add_argument("--search-seed", type=int, default=0, help="seed of the random configuration sampler")
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--cores", type=int, nargs="*", default=None)
@@ -89,6 +94,13 @@ def main() -> None:
     out = Path(args.out).resolve()
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     matches = {obj: Path(run).resolve() for obj, run in (m.split("=", 1) for m in args.match)}
+    fixed = len(SCREEN) if args.method == "screen" else args.probes
+    if fixed is not None:
+        if matches or not args.objective:
+            parser.error("a fixed budget (--probes or the screen) needs --objective and no --match")
+        matches = {args.objective: None}
+    elif not matches:
+        parser.error("give --match or --probes")
     pool = SolverPool(args.gurobi, cores=args.cores or default_cores(per_group=args.slots_per_group))
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
@@ -98,12 +110,13 @@ def main() -> None:
     specs, models = [], {}
     for model in expand_instances(args.instances):
         name = model.name.split(".")[0]
-        per_obj = {obj: agent_budget(run, name) for obj, run in matches.items()}
+        per_obj = {obj: fixed if fixed is not None else agent_budget(run, name) for obj, run in matches.items()}
         if any(b is None for b in per_obj.values()):
             print(f"skip {name}: no finished agent episode for {per_obj}", file=sys.stderr)
             continue
         budgets[name], models[name] = per_obj, model
-        for k, params in enumerate(random_sequence(name, max(per_obj.values()), args.search_seed)):
+        configs = SCREEN if args.method == "screen" else random_sequence(name, max(per_obj.values()), args.search_seed)
+        for k, params in enumerate(configs):
             specs += probe_specs(model, params, out / "probes" / name / f"probe_{k:02d}", args.probe_seeds, args.time_limit)
     print(f"{len(models)} instances, {len(specs)} probe solves on {len(pool.cores)} slots", file=sys.stderr)
     results = pool.run_all(specs, label=f"{out.name}-probes")

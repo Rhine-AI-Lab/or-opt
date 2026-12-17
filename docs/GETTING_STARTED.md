@@ -1,5 +1,8 @@
 # Getting started
 
+> This guide was first written by the lab for its own server and its first experiments (October 2026), and later
+> extended with Codex and Jed (section 7). For the experiments of the report, start with the [README](../README.md).
+
 A guide for new people on the project: what it is, how to set it up, how to
 handle keys, and how to run and read experiments.
 
@@ -48,7 +51,7 @@ scripts/            run_config.py  fixed configuration (e.g. default) on many in
                     jed_*.sh, codex_*_laptop.sh    Slurm jobs on Jed and the laptop side of a Codex run
 benchmarks/         instance lists and reference values (published MIPLIB optima)
 results/            write-ups and figures
-tests/              unit tests:  PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+tests/              unit tests:  PYTHONPATH=src .venv/bin/python -m pytest tests
 ```
 
 **Not in git:** `data/` (instances), `runs/` (experiment outputs), `models/` (LLM
@@ -63,9 +66,9 @@ git clone https://github.com/Rhine-AI-Lab/or-opt.git && cd or-opt
 uv venv --python 3.12 .venv                      # harness, agent, analysis (gurobipy 13)
 uv pip install --python .venv/bin/python -r requirements.txt
 uv venv --python 3.11 .venv-grb11                # solver workers for GRIMIP-comparable runs
-uv pip install --python .venv-grb11/bin/python gurobipy==11.0.1 numpy scipy
+uv pip install --python .venv-grb11/bin/python -r requirements-solver.txt
 cp .env.example .env                             # then fill in what you need (section 4)
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests   # 9 tests, should pass
+PYTHONPATH=src .venv/bin/python -m pytest tests   # should all pass
 ```
 
 The solver version is chosen per run with `--gurobi 11.0.1` (default) or `13.0.2`.
@@ -83,6 +86,9 @@ but `SolverPool` does not.
 
 Put the instances under `data/raw/`; the paths in the benchmark lists and
 pipelines assume this layout.
+
+For the problems of the report, run `.venv/bin/python scripts/download_instances.py` (1.5 GB). The lab's earlier
+experiments need these sets:
 
 - **MIPLIB 2017** (https://miplib.zib.de/download.html):
   - `collection.zip` (all 1,065 instances), unpacked into `data/raw/miplib2017/instances/`;
@@ -348,10 +354,13 @@ model.
 4. Jobs run on the `academic` partition and are billed to the account
    `ee-452`.
 
-`runner.py` checks for `SLURM_JOB_ID` (or `OROPT_NO_SYSTEMD`). Inside a Slurm
-job it pins each solve with `taskset` only, because `systemd-run --user` has
-no user session there. Slurm's cgroup already caps the job's CPUs and memory.
-Outside Slurm nothing changes.
+`runner.py` checks for `SLURM_JOB_ID`. Inside a Slurm job, `systemd-run --user`
+has no user session, so each solve runs as its own Slurm step
+(`srun --overlap ... taskset -c <core>`). The step has a memory cap of 16G, or
+the job's whole memory if the job has less, and a time limit, so Slurm itself
+ends a solve that runs too long. Outside Slurm, `OROPT_NO_SYSTEMD=1` pins each
+solve with `taskset` only, with no memory cap, on machines without a user
+systemd session.
 
 ### Running
 
@@ -401,7 +410,13 @@ probe seeds 5 6 7, evaluation seeds 1–4, PDI.
 ## 8. Contributing
 
 - Branch from `main`, open a pull request, keep commits small and described.
-- Run the unit tests before pushing (`PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`).
+- Run the unit tests before pushing (`PYTHONPATH=src .venv/bin/python -m pytest tests`).
 - Results go in `results/` (write-up + figures); raw outputs stay in `runs/` and
   out of git. If others need your raw outputs, share them on the server or as an
   archive, not in the repository.
+
+## 9. Work of the lab before this repository
+
+Everything from before 15 October 2026 (benchmark analysis, first agent experiments) is not in this repository. The lab
+keeps it on its server in `or-opt-archive-2026-10-15/`, next to its copy of this repository. Two public sources used
+there: [FrontierOR](https://github.com/Minw913/FrontierOR) and [OPTEngine](https://github.com/Cardinal-Operations/OPTEngine).

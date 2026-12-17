@@ -7,7 +7,7 @@
 
 One SMAC3 search (HPO facade: random forest + EI, deterministic, seed 0) per
 objective and instance, with exactly as many probes as the agent used on it
-(`--match objective=agent_run`). Probes are solves with the evaluation setting
+(`--match objective=agent_run`), or `--probes 15 --objective pdi` for a fixed budget. Probes are solves with the evaluation setting
 on seed 0; the first one is Gurobi's defaults (SMAC's initial design starts with
 the default configuration), like the agent's and random search's. The best probe
 (lowest score on seed 0, ties: earliest) is evaluated on `--eval-seeds`; its
@@ -54,21 +54,22 @@ from smac.runhistory.enumerations import StatusType
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from gurobi_steer.metrics import PAR_FACTOR  # noqa: E402
-from gurobi_steer.params import GRIMIP_POOL  # noqa: E402
+from gurobi_steer.params import GRIMIP_POOL, GUROBI_DEFAULTS  # noqa: E402
 from gurobi_steer.probing import AGGREGATES, aggregate, check_seeds, holdout_check, probe_specs, run_specs, scores_of, set_aside_stale  # noqa: E402
 from gurobi_steer.runner import SolverPool, default_cores  # noqa: E402
 from run_config import expand_instances  # noqa: E402
 from run_search import agent_budget  # noqa: E402
 
-# Gurobi 11 defaults of the pool parameters.
-GUROBI_DEFAULTS = {"MIPFocus": 0, "Heuristics": 0.05, "Cuts": -1, "Presolve": -1, "Method": -1, "VarBranch": -1,
-                   "GomoryPasses": -1, "CoverCuts": -1, "FlowCoverCuts": -1, "MIRCuts": -1, "CliqueCuts": -1,
-                   "ZeroHalfCuts": -1, "BranchDir": 0, "Symmetry": -1, "NodeMethod": -1}
-assert set(GUROBI_DEFAULTS) == set(GRIMIP_POOL)
 
 
-def config_space(seed: int) -> ConfigurationSpace:
+def config_space(seed: int, space: dict | None = None) -> ConfigurationSpace:
+    """The full 15-parameter space, or with `space` (run_narrow.py) only those parameters and values."""
     cs = ConfigurationSpace(seed=seed)
+    if space:
+        for name, values in space.items():
+            default = GUROBI_DEFAULTS[name]
+            cs.add(Categorical(name, sorted(set(values) | {default}), default=default))
+        return cs
     for name, spec in sorted(GRIMIP_POOL.items()):
         default = GUROBI_DEFAULTS[name]
         if spec.kind is float:
@@ -79,6 +80,14 @@ def config_space(seed: int) -> ConfigurationSpace:
             choices = sorted(set(range(int(spec.low), int(spec.high) + 1)) | {default})
             cs.add(Categorical(name, choices, default=default))
     return cs
+
+
+def narrowed_space(args, name: str) -> dict | None:
+    """The LLM's space for this instance (run_narrow.py), or None for the full space."""
+    if not args.space:
+        return None
+    f = Path(args.space) / f"{name}.json"
+    return json.loads(f.read_text()).get("params") if f.exists() else None
 
 
 def to_params(config) -> dict:
@@ -117,7 +126,7 @@ def search(pool, obj, name, model, n, args, out, reference, log_lock):
         return _evaluate(pool, obj, name, n, [(aggregate(per_seed, args.aggregate), 0, pspecs)], args, out, ref)
     # SMAC's model cannot fit an infinite cost; the time objectives score PAR2 when unsolved
     worst = {"quality": 1.0, "pdi": args.time_limit, "runtime": PAR_FACTOR * args.time_limit, "ttb": PAR_FACTOR * args.time_limit}[obj]
-    scenario = Scenario(config_space(args.search_seed), deterministic=True, n_trials=n, seed=args.search_seed,
+    scenario = Scenario(config_space(args.search_seed, narrowed_space(args, name)), deterministic=True, n_trials=n, seed=args.search_seed,
                         crash_cost=worst, output_directory=out / obj / "smac" / name, name=name)
     default = scenario.configspace.get_default_configuration()
     initial = HyperparameterOptimizationFacade.get_initial_design(scenario, additional_configs=[default])
@@ -175,18 +184,21 @@ def _evaluate(pool, obj, name, n, probes, args, out, ref):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--instances", required=True)
-    parser.add_argument("--match", action="append", required=True, help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--match", action="append", default=[], help="objective=agent_run_dir (probe budget per instance)")
+    parser.add_argument("--probes", type=int, default=None, help="fixed probe budget per instance, instead of --match")
+    parser.add_argument("--objective", default=None, help="objective of a fixed budget")
     parser.add_argument("--reference", default=None)
     parser.add_argument("--default-probes", default=None, help="probes dir of a run whose probe_00 is the default on the probe seed")
     parser.add_argument("--time-limit", type=float, default=300.0)
     parser.add_argument("--probe-seeds", "--probe-seed", dest="probe_seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--aggregate", choices=AGGREGATES, default="mean")
     parser.add_argument("--holdout-seeds", type=int, nargs="*", default=[])
-    parser.add_argument("--eval-seeds", type=int, nargs="+", default=[1, 2, 3, 4])
+    parser.add_argument("--eval-seeds", type=int, nargs="*", default=[1, 2, 3, 4])
     parser.add_argument("--search-seed", type=int, default=0, help="SMAC's seed")
     parser.add_argument("--slots-per-group", type=int, default=2)
     parser.add_argument("--cores", type=int, nargs="*", default=None)
     parser.add_argument("--gurobi", default="11.0.1")
+    parser.add_argument("--space", default=None, help="run_narrow.py output: search only the LLM's space per instance")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     logging.getLogger("smac").setLevel(logging.ERROR)
@@ -196,6 +208,12 @@ def main() -> None:
     out = Path(args.out).resolve()
     reference = json.loads(Path(args.reference).read_text()) if args.reference else None
     matches = {obj: Path(run).resolve() for obj, run in (m.split("=", 1) for m in args.match)}
+    if args.probes is not None:
+        if matches or not args.objective:
+            parser.error("--probes needs --objective and no --match")
+        matches = {args.objective: None}
+    elif not matches:
+        parser.error("give --match or --probes")
     pool = SolverPool(args.gurobi, cores=args.cores or default_cores(per_group=args.slots_per_group))
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=1))
@@ -204,7 +222,7 @@ def main() -> None:
     for model in expand_instances(args.instances):
         name = model.name.split(".")[0]
         for obj, run in matches.items():
-            n = agent_budget(run, name)
+            n = args.probes if run is None else agent_budget(run, name)
             if n is None:
                 print(f"skip {obj}/{name}: no finished agent episode", file=sys.stderr)
                 continue
