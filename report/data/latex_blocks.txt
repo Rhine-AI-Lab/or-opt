@@ -1,0 +1,197 @@
+### fig_hard
+(-12.9,7) += (3.1,0) -= (3.4,0)
+(-14.7,6) += (3.5,0) -= (3.7,0)
+(-17.8,5) += (3.6,0) -= (3.9,0)
+(-16.0,4) += (3.7,0) -= (4.0,0)
+(-14.5,3) += (3.9,0) -= (4.4,0)
+(-11.1,2) += (5.8,0) -= (4.6,0)
+(-16.3,1) += (4.2,0) -= (4.6,0)
+
+### fig_easy
+(-4.7,7) += (14.3,0) -= (11.3,0)
+(-7.2,6) += (12.9,0) -= (10.4,0)
+(-12.1,5) += (11.8,0) -= (10.2,0)
+(-11.1,4) += (13.0,0) -= (11.0,0)
+(-13.0,3) += (7.4,0) -= (7.7,0)
+(-16.0,2) += (7.7,0) -= (7.2,0)
+(-10.5,1) += (10.7,0) -= (11.3,0)
+
+### tab_main
+Defaults & 1 & 129.2 & -- & -- & 178.4 & -- & -- & 5 \\
+\midrule
+Screen & 9 & 116.0 & 85 & 7 & 172.9 & 29 & 9 & 10 \\
+LLM & 15 & 114.6 & 84 & 6 & 166.7 & 28 & 11 & 8 \\
+Screen+LLM & 15 & 112.2 & 95 & 8 & 161.1 & 32 & 10 & 9 \\
+LLM batch & 15 & 113.5 & 88 & 9 & 160.5 & 27 & 11 & 8 \\
+LLM space+SMAC & 15 & 114.4 & 73 & 6 & 146.1 & 24 & 5 & 2 \\
+Random & 15 & 117.1 & 82 & 8 & 148.9 & 30 & 5 & 4 \\
+SMAC & 15 & 113.4 & 81 & 10 & 161.7 & 9 & 4 & 4 \\
+
+### tab_pairs
+Screen & $-$3.9 [$-$5.5, $-$2.4] & $-$11.8 [$-$25.3, $-$0.3] \\
+Screen+6 random$^{a}$ & $-$2.5 [$-$5.2, $+$0.3] (147) & $-$1.9 [$-$18.4, $+$14.6] (47) \\
+Random & $-$4.9 [$-$9.0, $-$1.1] & $+$12.3 [$-$9.7, $+$38.4] \\
+LLM & $-$2.4 [$-$4.9, $+$0.3] & $-$5.6 [$-$19.9, $+$8.8] \\
+SMAC & $-$1.2 [$-$5.1, $+$2.6] & $-$0.6 [$-$31.5, $+$37.0] \\
+
+### tab_apps_hard
+Only yes/no & 53 & 101.8 & $-$13 & $-$12 & $-$19 & $-$14 & $-$10 & $-$10 & $-$11 \\
+Yes/no + continuous & 59 & 145.5 & $-$12 & $-$18 & $-$18 & $-$19 & $-$16 & $-$15 & $-$22 \\
+General integers & 44 & 140.2 & $-$15 & $-$13 & $-$17 & $-$14 & $-$17 & $-$7 & $-$15 \\
+\addlinespace
+MIPLIB 2017 (mixed) & 79 & 184.1 & $-$12 & $-$13 & $-$14 & $-$12 & $-$13 & $-$10 & $-$16 \\
+Combinatorial auctions & 8 & 39.5 & $-$9 & $-$7 & $-$9 & $-$4 & $-$4 & $-$8 & $-$4 \\
+Course exam scheduling & 6 & 25.8 & $-$30 & $-$27 & $-$30 & $-$31 & $-$30 & $-$27 & $-$33 \\
+Generalized independent set & 8 & 145.2 & $-$11 & $-$10 & $-$24 & $-$18 & $-$13 & $-$18 & $-$26 \\
+Item placement & 8 & 196.8 & $-$5 & $-$14 & $-$15 & $-$19 & $-$15 & $-$11 & $-$35 \\
+Load balancing & 1 & 6.2 & $-$28 & $-$32 & $-$20 & $+$13 & $+$13 & $-$29 & $+$13 \\
+Maritime inventory routing & 2 & 116.0 & $-$14 & $-$7 & $-$30 & $-$26 & $+$8 & $-$21 & $+$15 \\
+Maximum independent set & 8 & 109.7 & $-$20 & $-$13 & $-$20 & $-$22 & $-$9 & $-$12 & $-$5 \\
+Middle-mile network design & 8 & 11.6 & $-$5 & $-$5 & $-$3 & $-$6 & $-$5 & 0 & $+$3 \\
+Minimum vertex cover & 8 & 14.2 & $-$8 & $-$8 & $-$22 & $-$13 & $-$1 & $-$7 & $-$2 \\
+Set covering & 8 & 32.8 & $-$8 & $-$11 & $-$18 & $-$6 & $-$17 & $-$7 & $-$7 \\
+Seismic-resilient pipes & 8 & 49.1 & $-$18 & $-$21 & $-$21 & $-$22 & $-$30 & $-$15 & $-$18 \\
+Wildfire-aware line switching & 4 & 105.5 & $-$33 & $-$63 & $-$65 & $-$67 & $-$57 & $-$24 & $-$58 \\
+
+### tab_effects_hard
+Only yes/no & 53 & $+$12 & $+$9 & $+$14 & \textbf{$-$5} & 0 & $+$6 & $+$3 & $+$5 \\
+Yes/no + continuous & 59 & $+$3 & $+$3 & $+$21 & \textbf{$-$6} & \textbf{$-$5} & $+$37 & 0 & $+$6 \\
+General integers & 44 & $+$1 & $-$1 & $+$5 & $+$7 & $-$3 & $+$38 & $-$3 & $+$13 \\
+\addlinespace
+MIPLIB 2017 (mixed) & 79 & $-$3 & $+$5 & $+$14 & \textbf{$-$5} & $-$3 & $+$7 & $+$2 & $+$7 \\
+Combinatorial auctions & 8 & $+$4 & $+$6 & $+$19 & \textbf{$-$7} & $+$2 & $-$3 & $+$2 & $+$1 \\
+Course exam scheduling & 6 & \textbf{$-$9} & \textbf{$-$24} & \textbf{$-$21} & $+$101 & $-$3 & $+$3 & \textbf{$-$32} & $+$57 \\
+Generalized independent set & 8 & $+$28 & $+$5 & $+$18 & 0 & $+$4 & \textbf{$-$7} & $+$3 & $-$1 \\
+Item placement & 8 & $-$3 & \textbf{$-$6} & \textbf{$-$5} & $+$1 & \textbf{$-$8} & $-$2 & 0 & $-$4 \\
+Load balancing & 1 & $+$53 & $+$41 & $+$174 & \textbf{$-$11} & $+$10 & \textbf{$-$28} & $+$11 & $+$27 \\
+Maritime inventory routing & 2 & $+$40 & $+$11 & $+$127 & \textbf{$-$18} & \textbf{$-$12} & \textbf{$-$22} & $+$4 & $-$2 \\
+Maximum independent set & 8 & $+$17 & $+$11 & $+$5 & 0 & $+$1 & $+$14 & $+$9 & $-$1 \\
+Middle-mile network design & 8 & $+$40 & \textbf{$-$5} & $+$2 & $-$4 & 0 & $+$436 & $-$1 & $-$4 \\
+Minimum vertex cover & 8 & $+$26 & $+$39 & $+$33 & \textbf{$-$10} & $+$2 & $+$65 & $+$6 & $+$38 \\
+Set covering & 8 & $+$17 & $-$4 & $+$1 & $+$4 & $+$1 & \textbf{$-$7} & $-$2 & $-$1 \\
+Seismic-resilient pipes & 8 & $+$24 & $-$1 & $+$42 & \textbf{$-$6} & \textbf{$-$28} & $+$471 & \textbf{$-$6} & $+$19 \\
+Wildfire-aware line switching & 4 & \textbf{$-$16} & $+$5 & $+$16 & \textbf{$-$25} & $+$7 & $-$1 & $+$5 & $+$5 \\
+
+### tab_groups
+Only yes/no & 53 & $-$19 & $+$12 & \textbf{$-$5} & 0 & $+$6 & $+$3 \\
+Yes/no + continuous & 59 & $-$18 & $+$3 & \textbf{$-$6} & \textbf{$-$5} & $+$37 & 0 \\
+General integers & 44 & $-$17 & $+$1 & $+$7 & $-$3 & $+$38 & $-$3 \\
+\midrule
+Wildfire & 4 & $-$65 & \textbf{$-$16} & \textbf{$-$25} & $+$7 & $-$1 & $+$5 \\
+Exam timetables & 6 & $-$30 & \textbf{$-$9} & $+$101 & $-$3 & $+$3 & \textbf{$-$32} \\
+Indep. set, general & 8 & $-$24 & $+$28 & 0 & $+$4 & \textbf{$-$7} & $+$3 \\
+Vertex cover & 8 & $-$22 & $+$26 & \textbf{$-$10} & $+$2 & $+$65 & $+$6 \\
+Pipe network & 8 & $-$21 & $+$24 & \textbf{$-$6} & \textbf{$-$28} & $+$471 & \textbf{$-$6} \\
+Indep. set, maximum & 8 & $-$20 & $+$17 & 0 & $+$1 & $+$14 & $+$9 \\
+Set covering & 8 & $-$18 & $+$17 & $+$4 & $+$1 & \textbf{$-$7} & $-$2 \\
+Item placement & 8 & $-$15 & $-$3 & $+$1 & \textbf{$-$8} & $-$2 & 0 \\
+MIPLIB & 79 & $-$14 & $-$3 & \textbf{$-$5} & $-$3 & $+$7 & $+$2 \\
+Auctions & 8 & $-$9 & $+$4 & \textbf{$-$7} & $+$2 & $-$3 & $+$2 \\
+Truck network & 8 & $-$3 & $+$40 & $-$4 & 0 & $+$436 & $-$1 \\
+
+### tab_apps_easy
+Only yes/no & 31 & 201.4 & 0 & $-$6 & $-$11 & $-$10 & $-$17 & $-$16 & $-$8 \\
+Yes/no + continuous & 13 & 104.6 & $-$22 & $-$17 & $-$24 & $-$24 & $-$14 & $-$22 & $-$22 \\
+General integers & 4 & 239.3 & $+$23 & $+$23 & $+$23 & $+$38 & $+$25 & $+$8 & $+$11 \\
+\addlinespace
+MIPLIB 2017 (mixed) & 9 & 98.0 & $-$30 & $-$24 & $-$32 & $-$27 & $-$21 & $-$25 & $-$38 \\
+Combinatorial auctions & 7 & 107.5 & $-$9 & $-$3 & $-$16 & $-$9 & $-$9 & $-$13 & 0 \\
+Generalized independent set & 8 & 279.7 & $-$14 & $-$24 & $-$18 & $-$21 & $-$19 & $-$30 & $-$7 \\
+Maximum independent set & 4 & 161.9 & $+$184 & $+$100 & $+$91 & $+$68 & $-$9 & $-$1 & $-$33 \\
+Middle-mile network design & 4 & 239.3 & $+$23 & $+$23 & $+$23 & $+$38 & $+$25 & $+$8 & $+$11 \\
+Minimum vertex cover & 5 & 372.2 & $-$15 & $-$30 & $-$26 & $-$38 & $-$40 & $-$19 & $-$6 \\
+Set covering & 7 & 106.4 & $-$19 & $-$8 & $-$22 & $-$8 & $-$4 & $-$8 & 0 \\
+Seismic-resilient pipes & 4 & 119.5 & $-$1 & $+$2 & 0 & $-$16 & $+$4 & $-$12 & $+$33 \\
+
+### tab_effects_easy
+Only yes/no & 31 & $+$87 & $+$36 & $+$111 & $+$7 & $+$18 & $+$68 & $+$39 & $-$3 \\
+Yes/no + continuous & 13 & $+$395 & $+$53 & $+$160 & $+$61 & $+$22 & $+$181 & $+$31 & $+$34 \\
+General integers & 4 & $+$208 & $+$11 & $+$48 & \textbf{$-$20} & $+$1 & $+$542 & $+$7 & \textbf{$-$8} \\
+\addlinespace
+MIPLIB 2017 (mixed) & 9 & $+$247 & $+$37 & $+$130 & $+$71 & $+$21 & $+$63 & $+$23 & $+$24 \\
+Combinatorial auctions & 7 & $+$62 & $+$5 & $+$95 & $+$53 & $+$11 & \textbf{$-$11} & $+$14 & $-$1 \\
+Generalized independent set & 8 & $+$34 & $+$8 & $+$60 & $-$1 & $+$21 & \textbf{$-$10} & $+$3 & $+$3 \\
+Maximum independent set & 4 & $+$111 & $+$371 & $+$221 & \textbf{$-$47} & $+$14 & $+$1308 & $+$413 & \textbf{$-$37} \\
+Middle-mile network design & 4 & $+$208 & $+$11 & $+$48 & \textbf{$-$20} & $+$1 & $+$542 & $+$7 & \textbf{$-$8} \\
+Minimum vertex cover & 5 & $+$106 & $+$48 & $+$20 & \textbf{$-$7} & $+$33 & $+$404 & $+$34 & $+$15 \\
+Set covering & 7 & $+$170 & $+$3 & $+$265 & $+$41 & $+$11 & \textbf{$-$20} & $+$10 & $+$3 \\
+Seismic-resilient pipes & 4 & $+$1338 & $+$113 & $+$276 & $+$34 & $+$22 & $+$1338 & $+$57 & $+$70 \\
+
+### tab_combo
+Wildfire & 4 & \texttt{MIPFocus=1} & \texttt{Method=2} & $-$16 & $-$25 & $-$54 \\
+Set covering & 5 & \texttt{Cuts=0} & \texttt{MIPFocus=3} & $-$8 & $+$1 & $-$27 \\
+Indep. set, general & 3 & \texttt{Cuts=0} & \texttt{MIPFocus=3} & $-$9 & $+$16 & $-$27 \\
+
+### tab_outcomes
+Defaults & 4 & 1244 & 4 & 16.2 & 35.5 & 379 & 5 & 101.0 & 164.9 \\
+Screen & 6 & 1242 & 6 & 13.8 & 31.8 & 374 & 10 & 101.1 & 145.4 \\
+LLM & 6 & 1242 & 4 & 13.6 & 31.0 & 376 & 8 & 100.9 & 144.7 \\
+Screen+LLM & 2 & 1246 & 6 & 12.1 & 30.7 & 375 & 9 & 83.7 & 136.2 \\
+LLM batch & 10 & 1238 & 5 & 12.9 & 31.0 & 376 & 8 & 97.0 & 138.3 \\
+LLM space+SMAC & 8 & 1240 & 0 & 12.2 & 31.1 & 382 & 2 & 105.1 & 140.6 \\
+Random & 5 & 1243 & 2 & 12.9 & 32.2 & 380 & 4 & 90.8 & 137.8 \\
+SMAC & 9 & 1239 & 0 & 13.4 & 30.7 & 380 & 4 & 89.0 & 150.8 \\
+
+### tab_solves
+\multicolumn{8}{l}{\emph{Hard problems (time limit 300\,s)}} \\
+\texttt{adult-regularized} & defaults & time limit & 7525.32 & 1540.86 & 79.52 & 300.0 & 241.2 \\
+ & MIPFocus=3, Method=2, NodeMethod=1 & time limit & 7525.32 & 4926.07 & 34.54 & 300.0 & 161.3 \\
+\texttt{CA\_very-hard\_001} & defaults & time limit & 115380.03 & 126190.89 & 9.37 & 300.0 & 37.0 \\
+ & Cuts=2, Method=2 & time limit & 115630.84 & 126236.01 & 9.17 & 300.0 & 31.2 \\
+\texttt{EXAM\_hard\_000} & defaults & time limit & 21572 & 19960 & 7.47 & 300.0 & 25.5 \\
+ & Cuts=2, Heuristics=0.1 & time limit & 21369 & 20644 & 3.39 & 300.0 & 15.4 \\
+\texttt{GISP\_hard\_000} & defaults & time limit & $-$2184 & $-$2685 & 22.94 & 300.0 & 135.9 \\
+ & BranchDir=1, Cuts=0, MIPFocus=2 & time limit & $-$2184 & $-$2627 & 20.28 & 300.0 & 103.3 \\
+\texttt{IP\_very-hard\_000} & defaults & time limit & 10.4280 & 4.4285 & 57.53 & 300.0 & 192.4 \\
+ & Heuristics=0.3, MIPFocus=3 & time limit & 10.6788 & 5.2023 & 51.28 & 300.0 & 173.7 \\
+\texttt{LB\_hard\_000} & defaults & time limit & 649 & 647 & 0.31 & 300.0 & 14.4 \\
+ & Cuts=0, Heuristics=0.15, Method=2 & time limit & 649 & 647 & 0.31 & 300.0 & 8.5 \\
+\texttt{MIRP\_medium\_000} & defaults & optimal & 9225 & 9225.00 & 0.00 & 219.3 & 30.8 \\
+ & Cuts=1, Method=2 & time limit & 9225.00 & 9138.66 & 0.94 & 300.0 & 24.1 \\
+\texttt{MIS\_medium\_001} & defaults & time limit & 675 & 682 & 1.04 & 300.0 & 4.0 \\
+ & Heuristics=0.2 & time limit & 675 & 682 & 1.04 & 300.0 & 4.0 \\
+\texttt{MMCN\_hard-BI\_001} & defaults & time limit & 163808.22 & 158507.74 & 3.24 & 300.0 & 11.7 \\
+ & Method=2 & time limit & 163869.54 & 159675.09 & 2.56 & 300.0 & 10.6 \\
+\texttt{MVC\_hard\_000} & defaults & time limit & 209.3160 & 197.7868 & 5.51 & 300.0 & 19.8 \\
+ & GomoryPasses=100, MIPFocus=3, Method=2, Presolve=1, Symmetry=2 & time limit & 209.3160 & 201.9788 & 3.51 & 300.0 & 14.0 \\
+\texttt{SC\_hard\_000} & defaults & time limit & 429 & 403 & 6.06 & 300.0 & 24.8 \\
+ & Cuts=0, MIPFocus=3 & time limit & 426 & 413 & 3.05 & 300.0 & 16.5 \\
+\texttt{SRPN\_hard\_001} & defaults & time limit & 62770035.5 & 59986646.2 & 4.43 & 300.0 & 33.8 \\
+ & Method=2, Symmetry=2 & time limit & 62753439.6 & 60472957.4 & 3.63 & 300.0 & 30.3 \\
+\texttt{WF\_OTS\_medium\_000} & defaults & optimal & $-$78.1500 & $-$78.1578 & 0.01 & 248.3 & 25.6 \\
+ & Heuristics=0.1, MIPFocus=1, Method=2, NodeMethod=2 & time limit & $-$78.1466 & $-$78.1590 & 0.02 & 300.0 & 7.3 \\
+\midrule
+\multicolumn{8}{l}{\emph{Easy problems (time limit 600\,s)}} \\
+\texttt{bienst2} & defaults & optimal & 54.6000 & 54.6000 & 0.00 & 77.2 & -- \\
+ & Cuts=0, MIPFocus=2 & optimal & 54.6000 & 54.6000 & 0.00 & 96.5 & -- \\
+\texttt{CA\_medium\_000} & defaults & optimal & 22800.87 & 22803.14 & 0.01 & 88.8 & -- \\
+ & Presolve=2 & optimal & 22800.87 & 22803.13 & 0.01 & 110.6 & -- \\
+\texttt{GISP\_medium\_000} & defaults & optimal & $-$2084 & $-$2084 & 0.00 & 224.0 & -- \\
+ & Cuts=0, Heuristics=0.0, Method=2 & optimal & $-$2084 & $-$2084 & 0.00 & 158.6 & -- \\
+\texttt{MIS\_medium\_003} & defaults & optimal & 683 & 683 & 0.00 & 34.8 & -- \\
+ & Presolve=2, Symmetry=2 & optimal & 683 & 683 & 0.00 & 32.7 & -- \\
+\texttt{MMCN\_hard-BI\_000} & defaults & optimal & 138232.07 & 138218.43 & 0.01 & 388.0 & -- \\
+ & Method=2, Presolve=2 & optimal & 138232.07 & 138218.51 & 0.01 & 234.7 & -- \\
+\texttt{MVC\_hard\_001} & defaults & optimal & 204.5057 & 204.4960 & 0.00 & 514.3 & -- \\
+ & CliqueCuts=2, Method=2, NodeMethod=1 & optimal & 204.5057 & 204.4898 & 0.01 & 419.2 & -- \\
+\texttt{SC\_hard\_001} & defaults & optimal & 326 & 326 & 0.00 & 85.0 & -- \\
+ & Cuts=0 & optimal & 326 & 326 & 0.00 & 56.4 & -- \\
+\texttt{SRPN\_hard\_000} & defaults & optimal & 45727852.6 & 45723696.8 & 0.01 & 127.6 & -- \\
+ & VarBranch=2 & optimal & 45727852.6 & 45727852.6 & 0.00 & 145.0 & -- \\
+
+### tab_cost
+Hard & Screen & 2.25 & -- & -- & -- \\
+ & LLM & 3.66 & 21.9 & 35/157 & 12/1410 \\
+ & Screen+LLM & 3.69 & 13.4 & 24/157 & 10/726 \\
+ & LLM batch & 3.72 & 14.6 & 5/157 & 7/1080 \\
+ & LLM space+SMAC & 3.74 & -- & -- & -- \\
+ & Random & 3.74 & -- & -- & -- \\
+ & SMAC & 3.73 & -- & -- & -- \\
+\midrule
+Easy & Screen & 1.77 & -- & -- & -- \\
+ & LLM & 2.68 & 7.2 & 9/49 & 0/368 \\
+ & Screen+LLM & 2.90 & 7.1 & 5/49 & 0/187 \\
+ & LLM batch & 2.77 & 6.3 & 1/49 & 0/315 \\
+ & LLM space+SMAC & 3.51 & -- & -- & -- \\
+ & Random & 3.41 & -- & -- & -- \\
+ & SMAC & 5.57 & -- & -- & -- \\

@@ -1,7 +1,7 @@
 # Results summary
 
 Status as of 2026-10-18 (short version: `results/SUMMARY.md`). Raw data in `runs/` (git-ignored); the numbers below come from
-`scripts/compare.py` and the episode files listed in each section.
+`scripts/lab_experiments/compare.py` and the episode files listed in each section.
 
 ## 1. Goal and setting
 
@@ -34,7 +34,7 @@ not used because the WLS license allows only 2 sessions.
   2. Incumbents were recorded late: MIPSOL_OBJBST is the value *before* the new solution, which delayed some
      incumbents by up to ~50 s. We now use MIPSOL_OBJ.
 
-  All results from before the fixes were discarded. `scripts/check_trajectory.py` checks recorded incumbent
+  All results from before the fixes were discarded. `scripts/lab_experiments/check_trajectory.py` checks recorded incumbent
   times against the Gurobi log; sampled runs match to within 1 s.
 
 ## 3. Baseline calibration: default Gurobi
@@ -129,7 +129,7 @@ reasoning rather than from the search budget.
 
 ## Figures
 
-Regenerate with `.venv/bin/python scripts/plot_results.py` (writes `results/figures/`). The figures cover all
+Regenerate with `.venv/bin/python scripts/lab_experiments/plot_results.py` (writes `results/figures/`). The figures cover all
 experiments (Load Balancing and MIPLIB); `results/SUMMARY.md` § Figures describes each one, and § "What seed means
 here" defines seeds. Every figure states task, instances, time limit, tuning objective and seeds in its titles.
 
@@ -150,7 +150,7 @@ So we repeat experiments A and B with two other objectives the agent optimizes (
 - **quality:** relative gap of the final (300 s) incumbent to the reference value. 0 = matched, negative =
   beaten, 1 = no solution.
 
-The reference values (`results/lb_test_reference.json`, built by `scripts/build_reference.py`) are frozen: the best
+The reference values (`results/lb_test_reference.json`, built by `scripts/lab_experiments/build_reference.py`) are frozen: the best
 objective over all 4,647 runs we already had per instance. 8 of them are proven optimal. The agent is told the
 target value and the objective (`prompts/objective_*.md`). For ttb, probes stop as soon as the target is reached.
 Evaluations always run the full 300 s, so every method is scored on every metric.
@@ -172,7 +172,7 @@ Caveat on headroom: under `quality`, default already matches the reference on 87
 improvement is small. ttb has more room (12% of default runs miss the reference; the median time is 34 s).
 
 **Stopped (2026-10-16).** Agent runs that *optimize* ttb/quality on LB were started
-(`scripts/lb_objectives_pipeline.sh`) and then stopped: the reference is the best value seen in our own runs, not a
+(`scripts/lab_experiments/lb_objectives_pipeline.sh`) and then stopped: the reference is the best value seen in our own runs, not a
 known optimum, and the agent is told it. That makes the target circular (it depends on which methods ran) and
 for most instances not proven optimal. The cross-metric table above is still valid as a description of the PDI-tuned
 configurations. Partial outputs remain in `runs/lb_test_agent_{single,iterative}_{ttb,quality}`; do not use them.
@@ -265,7 +265,7 @@ Seeds 1–4: pdi_recorded 161.0 vs default 179.9 (**+10.5%**, better 56% / worse
 193.0 (+9.4%, CI −27.1..−10.7); quality 0.352 vs 0.410 (CI −0.101..−0.021); final gap 0.512 vs 0.579. Seed 0
 (probed): pdi_recorded +19.8%. GRIMIP: 12.7%. Median 26 probes, 6,127 s LLM, 7,940 s probing; 7 submitted default.
 
-### Hard, same-budget random search (`scripts/run_search.py --method random`, `runs/miplib_hard_random`)
+### Hard, same-budget random search (`scripts/methods/run_search.py --method random`, `runs/miplib_hard_random`)
 
 Per instance, as many probes as the agent used (separately for each objective; one shared probe sequence, so the
 probes run are the maximum of the two budgets): probe 0 = default, then k ~ U{1..6} pool parameters at uniform
@@ -309,7 +309,7 @@ SoftMemLimit=12 GB (status 17 MEM_LIMIT, incumbent kept), solver cgroups have no
 after 2× the limit + 10 min (commit b7b4be1). The 5 stuck evaluations and one easy iterative episode
 (supportcase11) failed and will be rerun from cache.
 
-Pipeline: `scripts/miplib_screen.sh` then `scripts/miplib_pipeline.sh` (hard chain on 30 cores with Qwen :8000,
+Pipeline: `scripts/lab_experiments/miplib_screen.sh` then `scripts/lab_experiments/miplib_pipeline.sh` (hard chain on 30 cores with Qwen :8000,
 easy chain on 16 cores with Qwen :8001). Outputs `runs/miplib_{hard,easy}_{single,iterative}_<objective>`.
 
 ## File map
@@ -320,4 +320,4 @@ easy chain on 16 cores with Qwen :8001). Outputs `runs/miplib_{hard,easy}_{singl
 | Default, 5 seeds | `runs/lb_test_default` |
 | Single-shot episodes and eval | `runs/lb_test_agent_single/{episodes,eval,summary.csv}` |
 | Iterative episodes and eval | `runs/lb_test_agent_iterative/{episodes,eval,summary.csv}` |
-| Pipeline script / log | `scripts/lb_pipeline.sh`, `runs/lb_pipeline.log` |
+| Pipeline script / log | `scripts/lab_experiments/lb_pipeline.sh`, `runs/lb_pipeline.log` |

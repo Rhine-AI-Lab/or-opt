@@ -1,4 +1,4 @@
-# hard batch 2, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+# hard batch 2, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/ns930473.mps.gz
 data/raw/miplib2017/instances/adult-max5features.mps.gz
 data/raw/miplib2017/instances/scpj4scip.mps.gz

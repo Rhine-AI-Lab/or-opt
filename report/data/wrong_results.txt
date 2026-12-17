@@ -1,0 +1,27 @@
+306 problems
+
+bley_xs1noM: round 2 hard, min, 128 rows, best solution 3994206.9, optimal values from 17933219 to 23728724 in 7 rows; 7 rows with a bound past the best solution
+    {('smac', '2'): 7}
+    smac seed 1 status 2 obj 21330265 bound 21330265 runtime 0.008
+    smac seed 11 status 2 obj 20541435 bound 20541435 runtime 0.008
+    smac seed 12 status 2 obj 19581160 bound 19581160 runtime 0.008
+    smac seed 13 status 2 obj 21147163 bound 21147163 runtime 0.008
+    smac seed 14 status 2 obj 17933219 bound 17933219 runtime 0.008
+    smac seed 2 status 2 obj 23728724 bound 23728724 runtime 0.008
+    smac seed 3 status 2 obj 21980383 bound 21980383 runtime 0.008
+    other status: smac seed 4 status 3 runtime 0.008157014846801758
+
+neos-3762025-ognon: round 2 easy, min, 128 rows, best solution 607171.51, optimal values from 607171.51 to 607979.21 in 128 rows; 1 rows with a bound past the best solution
+    {('llm_batch_retest', '2'): 1}
+    llm_batch_retest seed 1 status 2 obj 607979.21 bound 607979.21 runtime 2.719
+
+supportcase25: round 1 easy, min, 96 rows, best solution 0.025351608, optimal values from 0.025351608 to 0.048292809 in 94 rows; 95 rows with a bound past the best solution
+    {('default', '2'): 8, ('default_repeat', '2'): 8, ('llm', '2'): 8, ('llm_retest', '2'): 8, ('random', '2'): 8, ('random_retest', '2'): 8, ('screen', '2'): 7, ('screen', '9'): 1, ('screen_llm', '2'): 7, ('screen_llm_retest', '2'): 8, ('screen_retest', '2'): 7, ('screen_retest', '9'): 1, ('smac', '2'): 8, ('smac_retest', '2'): 8}
+    default seed 1 status 2 obj 0.045282566 bound 0.045282566 runtime 69.014
+    default seed 11 status 2 obj 0.048292796 bound 0.048288567 runtime 95.107
+    default seed 12 status 2 obj 0.048292809 bound 0.048289829 runtime 134.190
+    default seed 13 status 2 obj 0.04828133 bound 0.048276674 runtime 131.679
+    default seed 14 status 2 obj 0.048292809 bound 0.048288221 runtime 144.854
+    default seed 2 status 2 obj 0.048292809 bound 0.04828839 runtime 221.641
+    default seed 3 status 2 obj 0.048292782 bound 0.048289379 runtime 71.548
+    default seed 4 status 2 obj 0.042203336 bound 0.042203336 runtime 2.686

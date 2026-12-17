@@ -1,4 +1,4 @@
-# hard batch 8, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+# hard batch 8, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/nsr8k.mps.gz
 data/raw/miplib2017/instances/nag.mps.gz
 data/raw/miplib2017/instances/reblock354.mps.gz

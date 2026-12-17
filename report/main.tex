@@ -1,0 +1,610 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{first}{HTML}{2A78D6}
+
+\begin{document}
+
+\title{Can a Language Model Tune Gurobi Better than Standard Search? A Comparison under a Fixed Test Budget}
+
+\author{
+  Youssef Benhayoun Sadafi, Leo Paoletti, Ilyass Bouazza\\
+  \textit{CS-433 Machine Learning, EPFL, Switzerland}\\
+  \textit{Project hosted by the Rhine AI Lab, University of Basel}
+}
+
+\maketitle
+
+\begin{abstract}
+Solvers such as Gurobi have many parameters, and the best values change from one problem to the next. We wanted to know if a large language model (LLM) can find good values for a given problem by trying a few settings and reading what the solver reports. We compared seven ways of doing this on 206 optimisation problems. Each one could try at most 15 settings, and we judged its choice on random seeds that it had never seen. On hard problems, all seven beat Gurobi's defaults. The best average came from first trying eight standard recommendations from Gurobi's manual and then letting the LLM continue. This improved our score by 17.8\% (95\% interval 14.2 to 21.7\%), compared with 12.9\% for the recommendations alone and 11.1\% for random search. SMAC, a standard tuning tool, reached 16.3\%, and this difference is too small to call. One reason why the LLM helps is that it combines changes that do little on their own. The application matters much more than the type of variables: the gain goes from 3\% on truck networks to 65\% on wildfire planning. On easy problems there is no clear winner, and tuning only pays off if the same problem is solved hundreds of times.
+\end{abstract}
+
+\section{Introduction}
+
+Which trucks should drive tonight, which pipes should be replaced, which exam goes in which room? Many questions like these can be written as a \emph{mixed-integer program} (MIP): we look for the cheapest plan that respects a list of linear rules, and some of the variables must be whole numbers. In practice, people give such a problem to a solver like Gurobi~\cite{gurobi11}.
+
+Gurobi has many parameters that control how it searches. The defaults are a good compromise over many problems, but for one given problem another setting can be much faster~\cite{hutter2010automated}. Finding this setting is hyperparameter tuning, as in machine learning: we can only try a setting, wait, and look at the score. Here one try can take many minutes, so we want to find a good setting with very few tries.
+
+Standard methods such as random search or SMAC~\cite{lindauer2022smac3} only see the score of each try. An LLM could do better, because it may already know what the parameters do, and because it can look at the problem and at the solver's report before it picks the next setting. Recent papers report good results with this idea~\cite{lawless2024llms,luo2026grimip}. But it is easy to fool yourself here. A solver makes random decisions that depend on a number called the \emph{seed}, and the same setting can be fast with one seed and slow with another~\cite{lodi2013performance}. If you try many settings and keep the best one, you may just keep the luckiest one.
+
+So we ask three questions. (1)~With the same number of tries, does an LLM find better settings than simple and standard methods? (2)~Which kinds of problems gain from tuning, and why? (3)~Do the gains hold on new seeds, and are they worth the computing time?
+
+\section{The Problem}
+
+\subsection{What the solver does}
+
+A MIP has $n$ variables $x_j$ and $m$ constraints. The set $I$ contains the variables that must be whole numbers. The costs $c_j$, the coefficients $a_{ij}$, the limits $b_i$ and the bounds $l_j\le u_j$ are given. We solve
+\begin{align}
+\min_{x}\quad & \textstyle\sum_{j=1}^{n} c_j x_j \label{eq:obj}\\
+\text{s.t.}\quad & \textstyle\sum_{j=1}^{n} a_{ij}x_j \le b_i, && i=1,\dots,m, \label{eq:con}\\
+& l_j\le x_j\le u_j, && j=1,\dots,n,\\
+& x_j\in\mathbb{Z}, && j\in I. \label{eq:int}
+\end{align}
+Equalities and maximisation can be written in this form too. We never change the problem itself, only the parameters of the solver.
+
+Gurobi works on two sides at the same time. On one side, it looks for good solutions, partly with fast guessing methods called \emph{heuristics}. On the other side, it computes a \emph{bound}, a cost that no solution can beat. To get a bound, it forgets the whole-number rule~\eqref{eq:int} and solves the easier problem that is left, the \emph{relaxation}. Then it improves this bound by adding constraints that cut off fractional answers (\emph{cuts}) and by splitting the problem into smaller cases (\emph{branching}). The parameters decide how much effort goes into each part.
+
+Let $\bar z(t)$ be the cost of the best solution after $t$ seconds, and $\underline z(t)$ the bound. The \emph{gap} $g(t)=\min\{1,|\bar z(t)-\underline z(t)|/|\bar z(t)|\}$ says how far apart they are. It is 1 as long as one of them is missing. When the gap is below $10^{-4}$ (Gurobi's default), the solution counts as optimal.
+
+\subsection{How we score a setting}
+
+\emph{Hard problems} are not finished after our time limit of 300\,s, so we cannot compare solving times. We use the \emph{primal-dual integral} (PDI)~\cite{berthold2013measuring}, $\int_0^{300} g(t)\,dt$, which is the area under the gap curve. It is low when good solutions and good bounds come early. If the gap stays at 10\% during the whole run, the PDI is 30\,s. \emph{Easy problems} are solved within 600\,s, so we use the solving time. If a run does not finish, we count 1200\,s, twice the limit (this rule is called PAR2). For both scores, lower is better.
+
+Let $s_p(\theta,\omega)$ be the score of problem $p$ with setting $\theta$ and seed $\omega$. A method tests a set $C_p$ of at most 15 settings, each with the seeds 5, 6 and 7, and the best average wins:
+\begin{equation}
+\hat\theta_p=\arg\min_{\theta\in C_p}\ \tfrac{1}{3}\left(s_p(\theta,5)+s_p(\theta,6)+s_p(\theta,7)\right). \label{eq:choice}
+\end{equation}
+We then solve the problem again with $\hat\theta_p$ and with the defaults on eight new seeds. All results below use only these new seeds, unless we say otherwise. For each problem we divide the mean score of $\hat\theta_p$ by the mean score of the defaults, and we average these ratios with the geometric mean, so every problem counts the same. A change of $-10\%$ means a score that is 10\% lower.
+
+\section{The Methods, and Why We Chose Them}
+
+All methods may change the same 15 parameters. We took this list from GRIMIP~\cite{luo2026grimip}, the published work that is closest to ours: there, an LLM also tunes Gurobi for one problem at a time (Appendix~\ref{app:space} has the list). The first test is always the defaults, so a method can keep them if it finds nothing better.
+
+Two methods do not use an LLM, and they set the level to beat. \textbf{Random} changes one to six parameters at random. It is the simplest possible search, so a smarter method has to beat it. \textbf{SMAC} is a standard tool for hyperparameter tuning. It trains a random forest on the results so far and uses it to choose the next test.
+
+\textbf{Screen} asks if we need a search at all. Gurobi's manual has a page with tuning advice. For example, it recommends \texttt{MIPFocus}=3 if the bound moves very slowly, and more cuts (\texttt{Cuts}=2) for very difficult models. We took the advice that changes one parameter for a clear reason, and this gave eight settings: \texttt{MIPFocus}=1, 2 or 3, \texttt{Method}=2, \texttt{Heuristics}=0.2, \texttt{Cuts}=0 or 2, and \texttt{Presolve}=2. With the defaults, that makes nine tests. Screen runs all nine and keeps the best one.
+
+Four methods use an LLM. \textbf{LLM} gets the size and structure of the problem and a summary of a 30-second run with the defaults. It picks a setting, reads the results, picks the next one, and stops when it wants, after 15 tests at most. \textbf{Screen+LLM} first reads the nine results of the screen and then runs up to six tests of its own. We added it because in our first trials the best settings were often close to the manual's advice, and we wanted to see what the LLM adds to it. \textbf{LLM batch} may run up to three tests at once, which saves waiting time. \textbf{LLM space+SMAC} splits the work. SMAC needs many results to learn which of the 15 parameters matter, so here the LLM first picks two to five of them (GRIMIP also starts like this), and SMAC searches only among those.
+
+\textbf{Why 15 tests?} One test is three solves, so 15 tests are 45 solves. This is close to the limit of 50 solves in GRIMIP, and it already takes 3.7 hours on one core for a hard problem. We could also have run 45 tests with one seed each. We tried this on five problems. With one seed, the chosen settings were 1.3 times slower on new seeds than in their test (median). With three seeds, the test and the new seeds agreed (ratio 1.01). So we prefer fewer tests that we can trust.
+
+\section{How We Ran the Experiment}
+
+\textbf{Problems.} We use two public collections of problems. MIPLIB~2017~\cite{gleixner2021miplib} contains problems from many fields. They are all different, so they tell us if tuning helps in general. Distributional MIPLIB~\cite{huang2024distributional} contains many similar problems for each application, so it tells us which applications gain. One run with the defaults decides the class. A problem is hard if this run finds a solution but cannot prove that it is optimal, and easy if it needs 30 to 600\,s to prove it. We drew problems at random, balanced over the types of variables in MIPLIB, and at most eight per application and class in the other collection. This gives 157 hard problems (80 from MIPLIB) and 49 easy ones (10 from MIPLIB). We built and corrected the LLM agent on other problems, which are not in our results.
+
+\textbf{Solver and LLM.} We use Gurobi 11.0.1 with one thread, on the EPFL cluster Jed (Intel Xeon Platinum 8360Y). The LLM is Qwen3.8-27B~\cite{qwen38}, an open model that we could run ourselves, on two NVIDIA L40S GPUs with vLLM~\cite{kwon2023vllm}. Each method ran once per problem.
+
+\textbf{Final test.} The eight new seeds are 1 to 4 and 11 to 14. All choices for one problem run in the same job, in random order. We solve the defaults twice to see how much a score moves by itself. The two runs differ by only 0.1\% on hard and 0.2\% on easy problems (median).
+
+\textbf{Intervals.} All intervals in brackets are 95\% bootstrap intervals: we draw the problems again with replacement 10\,000 times and keep the middle 95\% of the averages. If the interval of a difference contains zero, we do not call it a clear difference.
+
+\textbf{Wrong answers.} With some settings, Gurobi reported a wrong solution as optimal. We compared all runs and found this on two problems. We removed them for every method, which leaves 156 hard and 48 easy problems (Appendix~\ref{app:wrong}).
+
+\section{Results}
+
+\begin{table}[t]
+\caption{Scores on the eight new seeds. ``Better'' and ``worse'' count the problems that change by at least 5\% compared with the defaults. ``Failed'' counts the runs that did not finish in 600\,s, out of 384.}
+\label{tab:main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{156 hard problems} & \multicolumn{4}{c}{48 easy problems}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-9}
+Method & Tests & PDI\,[s] & Better & Worse & PAR2\,[s] & Better & Worse & Failed\\
+\midrule
+%BEGIN tab_main
+Defaults & 1 & 129.2 & -- & -- & 178.4 & -- & -- & 5 \\
+\midrule
+Screen & 9 & 116.0 & 85 & 7 & 172.9 & 29 & 9 & 10 \\
+LLM & 15 & 114.6 & 84 & 6 & 166.7 & 28 & 11 & 8 \\
+Screen+LLM & 15 & 112.2 & 95 & 8 & 161.1 & 32 & 10 & 9 \\
+LLM batch & 15 & 113.5 & 88 & 9 & 160.5 & 27 & 11 & 8 \\
+LLM space+SMAC & 15 & 114.4 & 73 & 6 & 146.1 & 24 & 5 & 2 \\
+Random & 15 & 117.1 & 82 & 8 & 148.9 & 30 & 5 & 4 \\
+SMAC & 15 & 113.4 & 81 & 10 & 161.7 & 9 & 4 & 4 \\
+%END tab_main
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=hard, width=4.55cm, height=4.25cm,
+  xmin=-25, xmax=5, ymin=0.4, ymax=7.6,
+  xtick={-20,-10,0},
+  ytick={1,...,7},
+  yticklabels={SMAC,Random,LLM space+SMAC,LLM batch,Screen+LLM,LLM,Screen},
+  tick label style={font=\scriptsize}, title style={font=\footnotesize,yshift=-1ex},
+  title={Hard problems}, xlabel={change in PDI [\%]}, label style={font=\scriptsize},
+  xmajorgrids, grid style={black!10}, tick align=outside, tick pos=left,
+  axis line style={black!40}, tick style={black!40}]
+\draw[black!55] (axis cs:0,0.4) -- (axis cs:0,7.6);
+\addplot[only marks, mark=*, mark size=1.7pt, first, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=0.9pt}]
+coordinates {
+%BEGIN fig_hard
+(-12.9,7) += (3.1,0) -= (3.4,0)
+(-14.7,6) += (3.5,0) -= (3.7,0)
+(-17.8,5) += (3.6,0) -= (3.9,0)
+(-16.0,4) += (3.7,0) -= (4.0,0)
+(-14.5,3) += (3.9,0) -= (4.4,0)
+(-11.1,2) += (5.8,0) -= (4.6,0)
+(-16.3,1) += (4.2,0) -= (4.6,0)
+%END fig_hard
+};
+\end{axis}
+\begin{axis}[
+  at={(hard.south east)}, anchor=south west, xshift=2.5mm,
+  width=4.35cm, height=4.25cm,
+  xmin=-27, xmax=15, ymin=0.4, ymax=7.6,
+  xtick={-20,-10,0,10}, ytick={1,...,7}, yticklabels={},
+  tick label style={font=\scriptsize}, title style={font=\footnotesize,yshift=-1ex},
+  title={Easy problems}, xlabel={change in PAR2 [\%]}, label style={font=\scriptsize},
+  xmajorgrids, grid style={black!10}, tick align=outside, tick pos=left,
+  axis line style={black!40}, tick style={black!40}]
+\draw[black!55] (axis cs:0,0.4) -- (axis cs:0,7.6);
+\addplot[only marks, mark=*, mark size=1.7pt, first, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=0.9pt}]
+coordinates {
+%BEGIN fig_easy
+(-4.7,7) += (14.3,0) -= (11.3,0)
+(-7.2,6) += (12.9,0) -= (10.4,0)
+(-12.1,5) += (11.8,0) -= (10.2,0)
+(-11.1,4) += (13.0,0) -= (11.0,0)
+(-13.0,3) += (7.4,0) -= (7.7,0)
+(-16.0,2) += (7.7,0) -= (7.2,0)
+(-10.5,1) += (10.7,0) -= (11.3,0)
+%END fig_easy
+};
+\end{axis}
+\end{tikzpicture}
+\caption{How much each method improves the score, compared with the defaults, on eight seeds that the search never saw. Dots are averages over the problems (geometric mean), lines are 95\% intervals. Left of zero is better.}
+\label{fig:change}
+\end{figure}
+
+\subsection{Hard problems: every method beats the defaults}
+
+Figure~\ref{fig:change} and Table~\ref{tab:main} show the main result. On hard problems, all seven methods are clearly better than the defaults, on seeds they had never seen. Screen+LLM has the best average, with a PDI that is 17.8\% lower. It improves 95 of the 156 problems by at least 5\% and makes 8 worse. These runs almost never finish within 300\,s, so a better score means a smaller gap along the way, not a proof. At the end of the run, the median gap is 12.1\% instead of 16.2\%.
+
+\subsection{What does the LLM add?}
+\label{sec:add}
+
+Screen+LLM is clearly better than Screen (3.9\,s less PDI [2.4, 5.5]) and than Random (4.9\,s [1.1, 9.0]). It is not clearly better than SMAC (1.2\,s [$-2.6$, 5.1]). The LLM without the screen is not clearly better than Random either (2.5\,s [$-0.8$, 6.2]). So the LLM works best when it starts from the manual's advice (Appendix~\ref{app:pairs}).
+
+Screen+LLM also has six more tests than Screen. Could any six tests do the same? We replaced the six tests of the LLM by six tests of Random, using saved results. On the 147 problems where we know the final score, this gains 13.2\%, exactly like Screen alone, while Screen+LLM gains 18.2\%. So the extra tests alone do not explain the gain.
+
+\begin{table}[t]
+\caption{Two changes alone and together: change of the PDI in percent on the three test seeds, for the $n$ problems where a method tried both together.}
+\label{tab:combo}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcllccc@{}}
+\toprule
+Application & $n$ & Change A & Change B & A alone & B alone & Together\\
+\midrule
+%BEGIN tab_combo
+Wildfire & 4 & \texttt{MIPFocus=1} & \texttt{Method=2} & $-$16 & $-$25 & $-$54 \\
+Set covering & 5 & \texttt{Cuts=0} & \texttt{MIPFocus=3} & $-$8 & $+$1 & $-$27 \\
+Indep. set, general & 3 & \texttt{Cuts=0} & \texttt{MIPFocus=3} & $-$9 & $+$16 & $-$27 \\
+%END tab_combo
+\bottomrule
+\end{tabular}
+\end{table}
+
+One wildfire problem (\texttt{WF\_OTS\_medium\_002}) shows what the LLM does differently. In the tests, the defaults have a PDI of 68\,s. Two changes of the screen help, \texttt{MIPFocus}=1 (48\,s) and \texttt{Method}=2 (50\,s), and Screen has to keep one of them. The LLM sees both results, and its first own test is the two together: 27\,s. On the new seeds, the defaults get 67\,s, Screen 47\,s and Screen+LLM 29\,s.
+
+Table~\ref{tab:combo} shows that this is not a single case. On set covering, \texttt{MIPFocus}=3 alone does nothing, and switching off the cuts gains 8\%. Together they gain 27\%. We think that Gurobi can check more cases in the same time when it skips the cuts, and that \texttt{MIPFocus}=3 uses this time to push the bound. On the generalized independent set problem, \texttt{MIPFocus}=3 alone even makes things worse. A method that tests one change at a time would throw it away, and Screen can never find the pair. On all four wildfire problems, Screen+LLM combines \texttt{MIPFocus}=1 with \texttt{Method}=2, and it gains 65\% where Screen gains 33\%.
+
+\subsection{Which problems gain, and why?}
+\label{sec:which}
+
+\begin{table}[t]
+\caption{Hard problems by type of variables and by application ($n$ problems each): gain of Screen+LLM on the new seeds, and effect of five single changes on the test seeds (change of the PDI in percent, negative is better, bold: at least 5\% better). Appendix~\ref{app:apps} has the rest.}
+\label{tab:groups}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & Screen & Solutions & Barrier & More & No & More\\
+Group & $n$ & +LLM & first$^{a}$ & method$^{b}$ & heuristics$^{c}$ & cuts$^{d}$ & cuts$^{e}$\\
+\midrule
+%BEGIN tab_groups
+Only yes/no & 53 & $-$19 & $+$12 & \textbf{$-$5} & 0 & $+$6 & $+$3 \\
+Yes/no + continuous & 59 & $-$18 & $+$3 & \textbf{$-$6} & \textbf{$-$5} & $+$37 & 0 \\
+General integers & 44 & $-$17 & $+$1 & $+$7 & $-$3 & $+$38 & $-$3 \\
+\midrule
+Wildfire & 4 & $-$65 & \textbf{$-$16} & \textbf{$-$25} & $+$7 & $-$1 & $+$5 \\
+Exam timetables & 6 & $-$30 & \textbf{$-$9} & $+$101 & $-$3 & $+$3 & \textbf{$-$32} \\
+Indep. set, general & 8 & $-$24 & $+$28 & 0 & $+$4 & \textbf{$-$7} & $+$3 \\
+Vertex cover & 8 & $-$22 & $+$26 & \textbf{$-$10} & $+$2 & $+$65 & $+$6 \\
+Pipe network & 8 & $-$21 & $+$24 & \textbf{$-$6} & \textbf{$-$28} & $+$471 & \textbf{$-$6} \\
+Indep. set, maximum & 8 & $-$20 & $+$17 & 0 & $+$1 & $+$14 & $+$9 \\
+Set covering & 8 & $-$18 & $+$17 & $+$4 & $+$1 & \textbf{$-$7} & $-$2 \\
+Item placement & 8 & $-$15 & $-$3 & $+$1 & \textbf{$-$8} & $-$2 & 0 \\
+MIPLIB & 79 & $-$14 & $-$3 & \textbf{$-$5} & $-$3 & $+$7 & $+$2 \\
+Auctions & 8 & $-$9 & $+$4 & \textbf{$-$7} & $+$2 & $-$3 & $+$2 \\
+Truck network & 8 & $-$3 & $+$40 & $-$4 & 0 & $+$436 & $-$1 \\
+%END tab_groups
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{\columnwidth}{$^{a}$\,\texttt{MIPFocus}=1. $^{b}$\,\texttt{Method}=2, another algorithm for the first relaxation. $^{c}$\,\texttt{Heuristics}=0.2 (default 0.05). $^{d}$\,\texttt{Cuts}=0. $^{e}$\,\texttt{Cuts}=2.}
+\end{table}
+
+\textbf{Type of variables.} We first split the problems by their variables: only yes/no variables, yes/no and continuous variables, or also general integers such as a number of trucks. We expected clear differences, but Screen+LLM gains almost the same in the three groups, 17\% to 19\% (Table~\ref{tab:groups}). The type matters mostly for the cuts. Without cuts, the PDI gets about 37\% worse when there are continuous or general integer variables (for the integers, this comes mostly from the truck networks), but only 6\% worse when everything is yes/no. There, switching them off even helps on 23 of 53 problems.
+
+We think the reason is the relaxation. In a truck or pipe network, you pay for a whole truck or a whole pipe before anything can move. The relaxation may pay for a tenth of a truck, so its bound is far too low, and cuts repair this. Without them, the PDI is more than five times as high on both applications. In yes/no problems like set covering (choose the cheapest sets that together contain everything), the cuts seem to bring less, and they make every relaxation slower to solve. This is not a rule, though: vertex cover has only yes/no variables and still needs its cuts ($+65\%$ without them).
+
+\textbf{Application.} The application tells us much more than the type. It explains 46\% of the differences in gain between the problems of Distributional MIPLIB, and the type explains 6\%. The same change can also have opposite effects: \texttt{Method}=2 gains 10\% on vertex cover and doubles the PDI on exam timetables, so no single default can be right for both. We see three situations.
+
+\emph{The bound is stuck.} On exam timetables (which exam takes place when), the gap quickly falls to about 7\% and then hardly moves. Everything that pushes the bound helps: more cuts ($-32\%$), \texttt{MIPFocus}=2 ($-24\%$) and \texttt{MIPFocus}=3 ($-21\%$). One change is enough, so the LLM adds nothing to Screen (both gain 30\%).
+
+\emph{The start is slow.} In wildfire planning, we choose which power lines to switch off when the fire risk is high. In pipe networks, we choose which water pipes must resist an earthquake. On both, the gap usually ends near 2\%, but it stays large for a long time before that. What helps is a faster start: on wildfire planning, looking for solutions first ($-16\%$) or solving the first relaxation with another algorithm ($-25\%$), and on pipe networks, more time for heuristics ($-28\%$).
+
+\emph{There is little left to gain.} On truck networks (how to group shipments between warehouses), the defaults already reach a gap of 2.8\%, and no single change gains more than about 5\%.
+
+Item placement (how to spread items evenly over containers) is the one case where the LLM is far behind: SMAC gains 35\% and Screen+LLM 15\%. SMAC gives more than 85\% of the time to heuristics on all eight problems, and Screen+LLM never more than 30\%. The LLM stays close to the usual values: only 1\% of the tests of Screen+LLM go above 50\%, against 62\% for SMAC. This caution may cost it good settings, but SMAC changes many parameters at once, so we cannot be sure.
+
+\textbf{Can we reuse a setting?} If the application decides what works, then a change that helps on one problem should also help on similar ones. We checked this with the tests of Screen. For each problem, we took the single change that works best on the \emph{other} problems of the same application. Without any test on the problem itself, this gains 10.3\% [6.3, 14.9]. If we choose with the other problems of the same variable type, we gain 6.1\% [2.3, 10.0], and with all other problems 3.2\% [$-0.6$, 8.0].
+
+\subsection{Easy problems: no clear winner}
+
+On easy problems the intervals are wide. Random has the best average ($-16.0\%$ [$-23.2$, $-8.4$]), and Screen, LLM, LLM batch and SMAC are not clearly better than the defaults. We see two reasons. First, the defaults already work well here: each of the eight changes of Screen makes the problems slower on average. Second, three seeds are too few, because the solving time jumps a lot from seed to seed. On one truck network, \texttt{Method}=2 looked better than the defaults in the tests (711\,s against 929\,s) and was worse on the new seeds (718\,s against 523\,s).
+
+\subsection{Is it worth it?}
+
+On hard problems the gains are real: the score on the new seeds is almost the same as in the tests (median ratio 1.00 to 1.03). But the search is expensive (Appendix~\ref{app:cost}). On an easy problem, Screen+LLM needs 2.9 hours and then saves 17\,s per solve, so we must solve the same problem about 600 times to get the time back. For the other methods it is 390 to 1200 times.
+
+\section{Conclusion}
+
+Tuning Gurobi for one hard problem works, even with only 15 tests. The LLM has the best average when it starts from the manual's advice, because it finds good combinations, but SMAC is about as good. The application matters more than the type of the variables, and also more than the choice of the tuning method. For someone who solves the same hard problem again and again, we would try the eight changes first (this already gives about 70\% of the best gain), then let an LLM combine them, and reuse the result on similar problems. For easy problems, the defaults are hard to beat.
+
+Our results have limits. Each search ran once, with one LLM. Most applications have only eight problems. A better PDI is not a faster proof of optimality. We did not compare with Gurobi's own tuning tool. The reasons we give in Section~\ref{sec:which} fit the numbers, but we did not test them. A good next step is to record what limits each run (the first relaxation, the first solution or the bound) and to check if it predicts the best change. Another one is to test if a full setting of the LLM, and not only a single change, also works on similar problems.
+
+\clearpage
+
+\section*{Ethical Risks}
+
+The main risk of this work is wasted computing time and energy. With our methods, tuning one problem means solving it 27 to 45 times instead of once, and the LLM also needs GPUs. If people tune every problem by habit, most of this energy brings nothing. The people affected are the other users of a shared cluster, who wait longer, and more widely everyone who is affected by the emissions of electricity production. The harm of one search is small, but it is likely to happen, because the person who starts the search does not see its cost. We evaluated the risk with the running time on processor cores, which is the first thing one needs to estimate the carbon footprint of a computation~\cite{lannelongue2021green}. The solver runs behind our results took about 7400 core-hours, and the runs we used to develop the agent about 2200 more. On easy problems, a search pays off only after 390 to 1200 solves of the same problem. We did not measure electricity, so we do not give a number in kilograms of CO$_2$.
+
+We did three things to limit this cost. We stopped every search after 15 tests, we let the LLM stop earlier, and in the final test we solved identical settings only once, which needed 16\,504 solves instead of 26\,368. We also report how many solves are needed to pay back a search, so that a reader can decide not to tune at all, and we show that a simple change can be reused on similar problems without a new search. We could not remove the risk completely. A cheaper tool can also lead people to tune more often, and nothing in our code prevents this. There is also a smaller risk of trusting a wrong answer: in our tests, one tuned setting declared a wrong solution optimal after less than 0.01\,s. Before real use, a solution found with tuned parameters should be checked against the original constraints and against a run with the defaults.
+
+\section*{Acknowledgements}
+
+We thank Robin Faro (Rhine AI Lab, University of Basel), who proposed the project, supervised it and wrote the first version of the code. The runs used the Jed and Kuma clusters of SCITAS, EPFL.
+
+\bibliographystyle{IEEEtran}
+\bibliography{literature}
+
+\appendices
+
+\section{Use of AI Tools}
+
+We used Claude (Anthropic) through the program Claude Code during the whole project. Claude wrote much of the code: 53 of the 55 commits up to \texttt{fc335be} name it as a co-author, including those of the first version by Robin Faro. Claude also helped to plan the experiments, started and monitored runs on the cluster under our instructions, wrote internal notes and the documentation of the code, computed the statistics, and drafted this report, including its tables and its figure. The supervisor and the authors decided on the research questions, the methods to compare, the mix of problems and the test budget.
+
+Separately, a language model is the object of the study: Qwen3.8-27B proposed parameter settings inside the experiment.
+
+\section{Details to Repeat the Experiment}
+\label{app:space}
+
+\textbf{Code and data.} The code is at \url{https://github.com/Rhine-AI-Lab/or-opt}. Its README explains the installation, the download of the problems and every step. The file \texttt{results/batches/final\_solves.csv} has one row per method, problem and seed, with status, objective value, bound, gap and runtime, and \texttt{results/batches/choices.csv} has every chosen setting. In both files, the rows of this report have the value 2 in the column \texttt{round}. The other rows are the problems on which we developed the agent. Methods with the ending \texttt{\_retest} are a second way to choose a setting, with three more seeds. Many of these extra solves were lost, so we do not use them. The script \texttt{report/scripts/make\_all.sh} computes all numbers and tables of this report again from saved results.
+
+\textbf{Problems.} A problem of Distributional MIPLIB is hard if the defaults do not prove optimality within 600\,s. We drew its problems at random among the first ones of each test set. From MIPLIB we took at most two problems of the same family. The run that decides the class uses seed~5.
+
+\textbf{Solver.} Only the 15 parameters, the seed, the number of threads, the time limit and a memory limit of 12\,GB differ from Gurobi's defaults. No run of the final test reached a memory limit. If the cost of the best solution is zero, the gap uses the absolute difference. Table~\ref{tab:space} lists the 15 parameters.
+
+\textbf{Methods.} Random draws the number of parameters uniformly from 1 to 6, with a fixed random seed per problem. SMAC is version 2.4.1 (hyperparameter optimisation facade, seed~0). LLM space+SMAC allows at most eight values per parameter and needs at least 20 combinations. The LLM uses temperature 0.6, top-$p$ 0.95 and at most 16\,384 tokens per reply, with reasoning turned on. An LLM agent submits its own choice. In 593 of 618 searches this is the best setting in the sense of Eq.~\eqref{eq:choice}, and in the others its test score is at most 4.1\% worse. The advice behind Screen is in the Parameter Guidelines of Gurobi's manual. The manual gives no value for \texttt{Heuristics}, so 0.2 is our choice. We left out \texttt{NodeMethod}, \texttt{Symmetry} and \texttt{VarBranch}, because the manual says that their defaults are usually best.
+
+\textbf{Lost solves.} Some solves waited for memory inside the cluster job and were stopped before they finished. In the search, 65 of about 60\,800 solves were lost in this way or were not saved (14 of Screen, 22 of Random, 29 of SMAC), and nine tests of the LLM agents failed. A test with a missing seed is not used. In 17 searches of SMAC this was the test of the defaults, so SMAC could not go back to them. If we repair this with the same runs of other methods, SMAC reaches $-16.8\%$ on hard problems instead of $-16.3\%$, and its difference with Screen+LLM stays unclear (1.1\,s [$-2.7$, 4.9]). The final test is complete.
+
+\begin{table}[h]
+\caption{The search space. A value of $-1$ means that Gurobi decides, except for \texttt{BranchDir}, where it means the down branch first.}
+\label{tab:space}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Parameter & Controls & Range & Default\\
+\midrule
+\texttt{MIPFocus} & goal of the search & 0 to 3 & 0\\
+\texttt{Heuristics} & share of time for heuristics & 0 to 1 & 0.05\\
+\texttt{Cuts} & all cuts & $-1$ to 3 & $-1$\\
+\texttt{Presolve} & model simplification & $-1$ to 2 & $-1$\\
+\texttt{Method} & algorithm, first relaxation & $-1$ to 2 & $-1$\\
+\texttt{NodeMethod} & algorithm, later relaxations & 0 to 2 & $-1$\\
+\texttt{VarBranch} & choice of branching variable & $-1$ to 3 & $-1$\\
+\texttt{BranchDir} & branch explored first & $-1$ to 1 & 0\\
+\texttt{Symmetry} & symmetry detection & $-1$ to 2 & $-1$\\
+\texttt{GomoryPasses} & rounds of Gomory cuts & $-1$ to 100 & $-1$\\
+\texttt{CoverCuts} & cover cuts & $-1$ to 2 & $-1$\\
+\texttt{FlowCoverCuts} & flow cover cuts & $-1$ to 2 & $-1$\\
+\texttt{MIRCuts} & mixed-integer rounding cuts & $-1$ to 2 & $-1$\\
+\texttt{CliqueCuts} & clique cuts & $-1$ to 2 & $-1$\\
+\texttt{ZeroHalfCuts} & zero-half cuts & $-1$ to 2 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problems with Wrong Solver Results}
+\label{app:wrong}
+
+The bound must never pass the cost of a known solution. We checked this for all runs and found two problems where it happened. Both have the label ``numerics'' in MIPLIB, which marks models with difficult numbers, so we suspect rounding errors. Solving them again with tighter tolerances (\texttt{FeasibilityTol}, \texttt{IntFeasTol}) and \texttt{NumericFocus}=3 would test this.
+
+\textbf{\texttt{bley\_xs1noM}} (hard). The setting chosen by SMAC, which changes 13 parameters, reports ``optimal'' after 0.008\,s on seven seeds, with costs from 17\,933\,219 to 23\,728\,724. On the eighth seed it reports that the problem has no solution. The best solution of our other runs costs 3\,994\,207, and MIPLIB lists 3\,855\,896. With this problem included, SMAC would reach $-16.6\%$ on hard problems instead of $-16.3\%$.
+
+\textbf{\texttt{neos-3762025-ognon}} (easy). One of 128 results is wrong: it reports an optimum of 607\,979.21. The other results agree with the published optimum 607\,171.50.
+
+\section{Results for Every Group and Method}
+\label{app:apps}
+
+Table~\ref{tab:apps} gives the gain of every method, and Table~\ref{tab:effects} the effect of every single change of Screen. Most groups are small, so one problem can change a value a lot. On easy problems, choosing one change from the other problems of the same application also works better ($-14.2\%$ [$-27.4$, $-2.4$], 36 problems) than choosing it from the same type of variables ($+2.0\%$ [$-5.3$, $+11.1$]). The shares of Section~\ref{sec:which} (46\% and 6\%) are the part of the variance of the log ratios that lies between the groups, for the 74 hard problems in the ten applications with at least four problems. If we mix the group labels at random, the share of the application is reached in none of 5000 trials, and the share of the type in 10\% of them.
+
+\begin{table*}[t]
+\caption{Change compared with the defaults in percent, on the eight new seeds (geometric mean). ``Defaults'' is the mean score of the defaults in seconds.}
+\label{tab:apps}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Group & Problems & Defaults & Screen & LLM & Screen+LLM & LLM batch & LLM space+SMAC & Random & SMAC\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Hard problems, PDI}}\\
+%BEGIN tab_apps_hard
+Only yes/no & 53 & 101.8 & $-$13 & $-$12 & $-$19 & $-$14 & $-$10 & $-$10 & $-$11 \\
+Yes/no + continuous & 59 & 145.5 & $-$12 & $-$18 & $-$18 & $-$19 & $-$16 & $-$15 & $-$22 \\
+General integers & 44 & 140.2 & $-$15 & $-$13 & $-$17 & $-$14 & $-$17 & $-$7 & $-$15 \\
+\addlinespace
+MIPLIB 2017 (mixed) & 79 & 184.1 & $-$12 & $-$13 & $-$14 & $-$12 & $-$13 & $-$10 & $-$16 \\
+Combinatorial auctions & 8 & 39.5 & $-$9 & $-$7 & $-$9 & $-$4 & $-$4 & $-$8 & $-$4 \\
+Course exam scheduling & 6 & 25.8 & $-$30 & $-$27 & $-$30 & $-$31 & $-$30 & $-$27 & $-$33 \\
+Generalized independent set & 8 & 145.2 & $-$11 & $-$10 & $-$24 & $-$18 & $-$13 & $-$18 & $-$26 \\
+Item placement & 8 & 196.8 & $-$5 & $-$14 & $-$15 & $-$19 & $-$15 & $-$11 & $-$35 \\
+Load balancing & 1 & 6.2 & $-$28 & $-$32 & $-$20 & $+$13 & $+$13 & $-$29 & $+$13 \\
+Maritime inventory routing & 2 & 116.0 & $-$14 & $-$7 & $-$30 & $-$26 & $+$8 & $-$21 & $+$15 \\
+Maximum independent set & 8 & 109.7 & $-$20 & $-$13 & $-$20 & $-$22 & $-$9 & $-$12 & $-$5 \\
+Middle-mile network design & 8 & 11.6 & $-$5 & $-$5 & $-$3 & $-$6 & $-$5 & 0 & $+$3 \\
+Minimum vertex cover & 8 & 14.2 & $-$8 & $-$8 & $-$22 & $-$13 & $-$1 & $-$7 & $-$2 \\
+Set covering & 8 & 32.8 & $-$8 & $-$11 & $-$18 & $-$6 & $-$17 & $-$7 & $-$7 \\
+Seismic-resilient pipes & 8 & 49.1 & $-$18 & $-$21 & $-$21 & $-$22 & $-$30 & $-$15 & $-$18 \\
+Wildfire-aware line switching & 4 & 105.5 & $-$33 & $-$63 & $-$65 & $-$67 & $-$57 & $-$24 & $-$58 \\
+%END tab_apps_hard
+\midrule
+\multicolumn{10}{@{}l}{\emph{Easy problems, PAR2}}\\
+%BEGIN tab_apps_easy
+Only yes/no & 31 & 201.4 & 0 & $-$6 & $-$11 & $-$10 & $-$17 & $-$16 & $-$8 \\
+Yes/no + continuous & 13 & 104.6 & $-$22 & $-$17 & $-$24 & $-$24 & $-$14 & $-$22 & $-$22 \\
+General integers & 4 & 239.3 & $+$23 & $+$23 & $+$23 & $+$38 & $+$25 & $+$8 & $+$11 \\
+\addlinespace
+MIPLIB 2017 (mixed) & 9 & 98.0 & $-$30 & $-$24 & $-$32 & $-$27 & $-$21 & $-$25 & $-$38 \\
+Combinatorial auctions & 7 & 107.5 & $-$9 & $-$3 & $-$16 & $-$9 & $-$9 & $-$13 & 0 \\
+Generalized independent set & 8 & 279.7 & $-$14 & $-$24 & $-$18 & $-$21 & $-$19 & $-$30 & $-$7 \\
+Maximum independent set & 4 & 161.9 & $+$184 & $+$100 & $+$91 & $+$68 & $-$9 & $-$1 & $-$33 \\
+Middle-mile network design & 4 & 239.3 & $+$23 & $+$23 & $+$23 & $+$38 & $+$25 & $+$8 & $+$11 \\
+Minimum vertex cover & 5 & 372.2 & $-$15 & $-$30 & $-$26 & $-$38 & $-$40 & $-$19 & $-$6 \\
+Set covering & 7 & 106.4 & $-$19 & $-$8 & $-$22 & $-$8 & $-$4 & $-$8 & 0 \\
+Seismic-resilient pipes & 4 & 119.5 & $-$1 & $+$2 & 0 & $-$16 & $+$4 & $-$12 & $+$33 \\
+%END tab_apps_easy
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Effect of each single change of Screen in percent, on the three test seeds (geometric mean). Bold: at least 5\% better than the defaults.}
+\label{tab:effects}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{\texttt{MIPFocus}} & \texttt{Method} & \texttt{Heuristics} & \multicolumn{2}{c}{\texttt{Cuts}} & \texttt{Presolve}\\
+\cmidrule(lr){3-5}\cmidrule(lr){8-9}
+Group & Problems & 1 & 2 & 3 & 2 & 0.2 & 0 & 2 & 2\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Hard problems, PDI}}\\
+%BEGIN tab_effects_hard
+Only yes/no & 53 & $+$12 & $+$9 & $+$14 & \textbf{$-$5} & 0 & $+$6 & $+$3 & $+$5 \\
+Yes/no + continuous & 59 & $+$3 & $+$3 & $+$21 & \textbf{$-$6} & \textbf{$-$5} & $+$37 & 0 & $+$6 \\
+General integers & 44 & $+$1 & $-$1 & $+$5 & $+$7 & $-$3 & $+$38 & $-$3 & $+$13 \\
+\addlinespace
+MIPLIB 2017 (mixed) & 79 & $-$3 & $+$5 & $+$14 & \textbf{$-$5} & $-$3 & $+$7 & $+$2 & $+$7 \\
+Combinatorial auctions & 8 & $+$4 & $+$6 & $+$19 & \textbf{$-$7} & $+$2 & $-$3 & $+$2 & $+$1 \\
+Course exam scheduling & 6 & \textbf{$-$9} & \textbf{$-$24} & \textbf{$-$21} & $+$101 & $-$3 & $+$3 & \textbf{$-$32} & $+$57 \\
+Generalized independent set & 8 & $+$28 & $+$5 & $+$18 & 0 & $+$4 & \textbf{$-$7} & $+$3 & $-$1 \\
+Item placement & 8 & $-$3 & \textbf{$-$6} & \textbf{$-$5} & $+$1 & \textbf{$-$8} & $-$2 & 0 & $-$4 \\
+Load balancing & 1 & $+$53 & $+$41 & $+$174 & \textbf{$-$11} & $+$10 & \textbf{$-$28} & $+$11 & $+$27 \\
+Maritime inventory routing & 2 & $+$40 & $+$11 & $+$127 & \textbf{$-$18} & \textbf{$-$12} & \textbf{$-$22} & $+$4 & $-$2 \\
+Maximum independent set & 8 & $+$17 & $+$11 & $+$5 & 0 & $+$1 & $+$14 & $+$9 & $-$1 \\
+Middle-mile network design & 8 & $+$40 & \textbf{$-$5} & $+$2 & $-$4 & 0 & $+$436 & $-$1 & $-$4 \\
+Minimum vertex cover & 8 & $+$26 & $+$39 & $+$33 & \textbf{$-$10} & $+$2 & $+$65 & $+$6 & $+$38 \\
+Set covering & 8 & $+$17 & $-$4 & $+$1 & $+$4 & $+$1 & \textbf{$-$7} & $-$2 & $-$1 \\
+Seismic-resilient pipes & 8 & $+$24 & $-$1 & $+$42 & \textbf{$-$6} & \textbf{$-$28} & $+$471 & \textbf{$-$6} & $+$19 \\
+Wildfire-aware line switching & 4 & \textbf{$-$16} & $+$5 & $+$16 & \textbf{$-$25} & $+$7 & $-$1 & $+$5 & $+$5 \\
+%END tab_effects_hard
+\midrule
+\multicolumn{10}{@{}l}{\emph{Easy problems, PAR2}}\\
+%BEGIN tab_effects_easy
+Only yes/no & 31 & $+$87 & $+$36 & $+$111 & $+$7 & $+$18 & $+$68 & $+$39 & $-$3 \\
+Yes/no + continuous & 13 & $+$395 & $+$53 & $+$160 & $+$61 & $+$22 & $+$181 & $+$31 & $+$34 \\
+General integers & 4 & $+$208 & $+$11 & $+$48 & \textbf{$-$20} & $+$1 & $+$542 & $+$7 & \textbf{$-$8} \\
+\addlinespace
+MIPLIB 2017 (mixed) & 9 & $+$247 & $+$37 & $+$130 & $+$71 & $+$21 & $+$63 & $+$23 & $+$24 \\
+Combinatorial auctions & 7 & $+$62 & $+$5 & $+$95 & $+$53 & $+$11 & \textbf{$-$11} & $+$14 & $-$1 \\
+Generalized independent set & 8 & $+$34 & $+$8 & $+$60 & $-$1 & $+$21 & \textbf{$-$10} & $+$3 & $+$3 \\
+Maximum independent set & 4 & $+$111 & $+$371 & $+$221 & \textbf{$-$47} & $+$14 & $+$1308 & $+$413 & \textbf{$-$37} \\
+Middle-mile network design & 4 & $+$208 & $+$11 & $+$48 & \textbf{$-$20} & $+$1 & $+$542 & $+$7 & \textbf{$-$8} \\
+Minimum vertex cover & 5 & $+$106 & $+$48 & $+$20 & \textbf{$-$7} & $+$33 & $+$404 & $+$34 & $+$15 \\
+Set covering & 7 & $+$170 & $+$3 & $+$265 & $+$41 & $+$11 & \textbf{$-$20} & $+$10 & $+$3 \\
+Seismic-resilient pipes & 4 & $+$1338 & $+$113 & $+$276 & $+$34 & $+$22 & $+$1338 & $+$57 & $+$70 \\
+%END tab_effects_easy
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Direct Comparisons with Screen+LLM}
+\label{app:pairs}
+
+Table~\ref{tab:pairs} compares Screen+LLM with other methods problem by problem. The row ``Screen+6 random'' is the check of Section~\ref{sec:add}. As a ratio, Screen+LLM is clearly better than this check on hard problems (5.8\% [0.9, 11.8]), but in seconds the interval contains zero.
+
+\begin{table}[t]
+\caption{Screen+LLM minus another method on the same problems and seeds: mean difference in seconds [95\% interval]. Negative values favour Screen+LLM.}
+\label{tab:pairs}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Compared with & Hard, PDI [s] & Easy, PAR2 [s]\\
+\midrule
+%BEGIN tab_pairs
+Screen & $-$3.9 [$-$5.5, $-$2.4] & $-$11.8 [$-$25.3, $-$0.3] \\
+Screen+6 random$^{a}$ & $-$2.5 [$-$5.2, $+$0.3] (147) & $-$1.9 [$-$18.4, $+$14.6] (47) \\
+Random & $-$4.9 [$-$9.0, $-$1.1] & $+$12.3 [$-$9.7, $+$38.4] \\
+LLM & $-$2.4 [$-$4.9, $+$0.3] & $-$5.6 [$-$19.9, $+$8.8] \\
+SMAC & $-$1.2 [$-$5.1, $+$2.6] & $-$0.6 [$-$31.5, $+$37.0] \\
+%END tab_pairs
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{\columnwidth}{$^{a}$ Uses saved results. The number of problems with a known final score is in brackets.}
+\end{table}
+
+\section{How the Runs Ended}
+\label{app:solves}
+
+Table~\ref{tab:outcomes} counts how the final runs ended. Table~\ref{tab:solves} shows single runs. To avoid picking nice cases, we take the first problem of each application in alphabetical order, always with seed~1. For a maximisation problem the bound is above the objective value. The problem \texttt{MIRP\_medium\_000} shows the limit of the PDI: the tuned setting has the better PDI, but only the defaults prove that the solution is optimal.
+
+\begin{table*}[t]
+\caption{How the final runs ended (1248 hard and 384 easy runs per method). Gaps are limited to 100\%, and a run without a solution counts as 100\%. Times are those of the solved runs.}
+\label{tab:outcomes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{5}{c}{Hard, limit 300\,s} & \multicolumn{4}{c}{Easy, limit 600\,s}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-10}
+Method & Optimal & Time limit & No solution & Median gap [\%] & Mean gap [\%] & Optimal & Time limit & Median time [s] & Mean time [s]\\
+\midrule
+%BEGIN tab_outcomes
+Defaults & 4 & 1244 & 4 & 16.2 & 35.5 & 379 & 5 & 101.0 & 164.9 \\
+Screen & 6 & 1242 & 6 & 13.8 & 31.8 & 374 & 10 & 101.1 & 145.4 \\
+LLM & 6 & 1242 & 4 & 13.6 & 31.0 & 376 & 8 & 100.9 & 144.7 \\
+Screen+LLM & 2 & 1246 & 6 & 12.1 & 30.7 & 375 & 9 & 83.7 & 136.2 \\
+LLM batch & 10 & 1238 & 5 & 12.9 & 31.0 & 376 & 8 & 97.0 & 138.3 \\
+LLM space+SMAC & 8 & 1240 & 0 & 12.2 & 31.1 & 382 & 2 & 105.1 & 140.6 \\
+Random & 5 & 1243 & 2 & 12.9 & 32.2 & 380 & 4 & 90.8 & 137.8 \\
+SMAC & 9 & 1239 & 0 & 13.4 & 30.7 & 380 & 4 & 89.0 & 150.8 \\
+%END tab_outcomes
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\caption{Single final runs (seed~1) with the defaults and with the choice of Screen+LLM. A run that stopped at the time limit is not a proven optimum.}
+\label{tab:solves}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcrrrrr@{}}
+\toprule
+Problem & Setting & Status & Objective & Bound & Gap [\%] & Time [s] & PDI [s]\\
+\midrule
+%BEGIN tab_solves
+\multicolumn{8}{l}{\emph{Hard problems (time limit 300\,s)}} \\
+\texttt{adult-regularized} & defaults & time limit & 7525.32 & 1540.86 & 79.52 & 300.0 & 241.2 \\
+ & MIPFocus=3, Method=2, NodeMethod=1 & time limit & 7525.32 & 4926.07 & 34.54 & 300.0 & 161.3 \\
+\texttt{CA\_very-hard\_001} & defaults & time limit & 115380.03 & 126190.89 & 9.37 & 300.0 & 37.0 \\
+ & Cuts=2, Method=2 & time limit & 115630.84 & 126236.01 & 9.17 & 300.0 & 31.2 \\
+\texttt{EXAM\_hard\_000} & defaults & time limit & 21572 & 19960 & 7.47 & 300.0 & 25.5 \\
+ & Cuts=2, Heuristics=0.1 & time limit & 21369 & 20644 & 3.39 & 300.0 & 15.4 \\
+\texttt{GISP\_hard\_000} & defaults & time limit & $-$2184 & $-$2685 & 22.94 & 300.0 & 135.9 \\
+ & BranchDir=1, Cuts=0, MIPFocus=2 & time limit & $-$2184 & $-$2627 & 20.28 & 300.0 & 103.3 \\
+\texttt{IP\_very-hard\_000} & defaults & time limit & 10.4280 & 4.4285 & 57.53 & 300.0 & 192.4 \\
+ & Heuristics=0.3, MIPFocus=3 & time limit & 10.6788 & 5.2023 & 51.28 & 300.0 & 173.7 \\
+\texttt{LB\_hard\_000} & defaults & time limit & 649 & 647 & 0.31 & 300.0 & 14.4 \\
+ & Cuts=0, Heuristics=0.15, Method=2 & time limit & 649 & 647 & 0.31 & 300.0 & 8.5 \\
+\texttt{MIRP\_medium\_000} & defaults & optimal & 9225 & 9225.00 & 0.00 & 219.3 & 30.8 \\
+ & Cuts=1, Method=2 & time limit & 9225.00 & 9138.66 & 0.94 & 300.0 & 24.1 \\
+\texttt{MIS\_medium\_001} & defaults & time limit & 675 & 682 & 1.04 & 300.0 & 4.0 \\
+ & Heuristics=0.2 & time limit & 675 & 682 & 1.04 & 300.0 & 4.0 \\
+\texttt{MMCN\_hard-BI\_001} & defaults & time limit & 163808.22 & 158507.74 & 3.24 & 300.0 & 11.7 \\
+ & Method=2 & time limit & 163869.54 & 159675.09 & 2.56 & 300.0 & 10.6 \\
+\texttt{MVC\_hard\_000} & defaults & time limit & 209.3160 & 197.7868 & 5.51 & 300.0 & 19.8 \\
+ & GomoryPasses=100, MIPFocus=3, Method=2, Presolve=1, Symmetry=2 & time limit & 209.3160 & 201.9788 & 3.51 & 300.0 & 14.0 \\
+\texttt{SC\_hard\_000} & defaults & time limit & 429 & 403 & 6.06 & 300.0 & 24.8 \\
+ & Cuts=0, MIPFocus=3 & time limit & 426 & 413 & 3.05 & 300.0 & 16.5 \\
+\texttt{SRPN\_hard\_001} & defaults & time limit & 62770035.5 & 59986646.2 & 4.43 & 300.0 & 33.8 \\
+ & Method=2, Symmetry=2 & time limit & 62753439.6 & 60472957.4 & 3.63 & 300.0 & 30.3 \\
+\texttt{WF\_OTS\_medium\_000} & defaults & optimal & $-$78.1500 & $-$78.1578 & 0.01 & 248.3 & 25.6 \\
+ & Heuristics=0.1, MIPFocus=1, Method=2, NodeMethod=2 & time limit & $-$78.1466 & $-$78.1590 & 0.02 & 300.0 & 7.3 \\
+\midrule
+\multicolumn{8}{l}{\emph{Easy problems (time limit 600\,s)}} \\
+\texttt{bienst2} & defaults & optimal & 54.6000 & 54.6000 & 0.00 & 77.2 & -- \\
+ & Cuts=0, MIPFocus=2 & optimal & 54.6000 & 54.6000 & 0.00 & 96.5 & -- \\
+\texttt{CA\_medium\_000} & defaults & optimal & 22800.87 & 22803.14 & 0.01 & 88.8 & -- \\
+ & Presolve=2 & optimal & 22800.87 & 22803.13 & 0.01 & 110.6 & -- \\
+\texttt{GISP\_medium\_000} & defaults & optimal & $-$2084 & $-$2084 & 0.00 & 224.0 & -- \\
+ & Cuts=0, Heuristics=0.0, Method=2 & optimal & $-$2084 & $-$2084 & 0.00 & 158.6 & -- \\
+\texttt{MIS\_medium\_003} & defaults & optimal & 683 & 683 & 0.00 & 34.8 & -- \\
+ & Presolve=2, Symmetry=2 & optimal & 683 & 683 & 0.00 & 32.7 & -- \\
+\texttt{MMCN\_hard-BI\_000} & defaults & optimal & 138232.07 & 138218.43 & 0.01 & 388.0 & -- \\
+ & Method=2, Presolve=2 & optimal & 138232.07 & 138218.51 & 0.01 & 234.7 & -- \\
+\texttt{MVC\_hard\_001} & defaults & optimal & 204.5057 & 204.4960 & 0.00 & 514.3 & -- \\
+ & CliqueCuts=2, Method=2, NodeMethod=1 & optimal & 204.5057 & 204.4898 & 0.01 & 419.2 & -- \\
+\texttt{SC\_hard\_001} & defaults & optimal & 326 & 326 & 0.00 & 85.0 & -- \\
+ & Cuts=0 & optimal & 326 & 326 & 0.00 & 56.4 & -- \\
+\texttt{SRPN\_hard\_000} & defaults & optimal & 45727852.6 & 45723696.8 & 0.01 & 127.6 & -- \\
+ & VarBranch=2 & optimal & 45727852.6 & 45727852.6 & 0.00 & 145.0 & -- \\
+%END tab_solves
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Cost of the Search}
+\label{app:cost}
+
+Table~\ref{tab:cost} gives the cost per problem. The LLM time is the time spent waiting for replies while several searches shared the GPUs, so one search alone would be faster.
+
+\begin{table}[t]
+\caption{Cost per problem: solver hours on one core, median LLM time, searches that stopped before 15 tests, and replies cut off at the token limit.}
+\label{tab:cost}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Class & Method & Solver [h] & LLM [min] & Stopped early & Cut-off replies\\
+\midrule
+%BEGIN tab_cost
+Hard & Screen & 2.25 & -- & -- & -- \\
+ & LLM & 3.66 & 21.9 & 35/157 & 12/1410 \\
+ & Screen+LLM & 3.69 & 13.4 & 24/157 & 10/726 \\
+ & LLM batch & 3.72 & 14.6 & 5/157 & 7/1080 \\
+ & LLM space+SMAC & 3.74 & -- & -- & -- \\
+ & Random & 3.74 & -- & -- & -- \\
+ & SMAC & 3.73 & -- & -- & -- \\
+\midrule
+Easy & Screen & 1.77 & -- & -- & -- \\
+ & LLM & 2.68 & 7.2 & 9/49 & 0/368 \\
+ & Screen+LLM & 2.90 & 7.1 & 5/49 & 0/187 \\
+ & LLM batch & 2.77 & 6.3 & 1/49 & 0/315 \\
+ & LLM space+SMAC & 3.51 & -- & -- & -- \\
+ & Random & 3.41 & -- & -- & -- \\
+ & SMAC & 5.57 & -- & -- & -- \\
+%END tab_cost
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,4 +1,4 @@
-# Distributional MIPLIB, hard track, batch 1: drawn by scripts/dmiplib_batches.py (seed 0)
+# Distributional MIPLIB, hard track, batch 1: drawn by scripts/problems/dmiplib_batches.py (seed 0)
 data/raw/dmiplib/CA_very-hard_001.lp.gz
 data/raw/dmiplib/EXAM_hard_005.lp.gz
 data/raw/dmiplib/GISP_hard_003.mps.gz

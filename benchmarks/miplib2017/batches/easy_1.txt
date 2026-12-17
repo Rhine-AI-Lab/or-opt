@@ -1,4 +1,4 @@
-# easy batch 1, drawn by scripts/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
+# easy batch 1, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/opm2-z8-s0.mps.gz
 data/raw/miplib2017/instances/shiftreg1-4.mps.gz
 data/raw/miplib2017/instances/square23.mps.gz

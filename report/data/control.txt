@@ -1,0 +1,44 @@
+
+round 2 hard: 156 problems, choice is a {'screen setting': 108, 'random setting': 48}; final score known for 147, missing for 9
+   on the 147 known problems, control     change -13.2%
+   on the 147 known problems, screen      change -13.2%
+   on the 147 known problems, screen_llm  change -18.2%
+   on the 147 known problems, random      change -11.1%
+   screen_llm - control: -2.5 [-5.2, +0.3]
+   on the 9 missing problems, screen      change -8.9%
+   on the 9 missing problems, screen_llm  change -11.6%
+   on the 9 missing problems, random      change -12.3%
+   new solves needed: 72, about 6 solve hours
+
+round 2 easy: 48 problems, choice is a {'random setting': 11, 'screen setting': 37}; final score known for 47, missing for 1
+   on the 47 known problems, control     change -10.3%
+   on the 47 known problems, screen      change -4.8%
+   on the 47 known problems, screen_llm  change -12.4%
+   on the 47 known problems, random      change -16.5%
+   screen_llm - control: -1.9 [-18.4, +14.6]
+   on the 1 missing problems, screen      change +0.0%
+   on the 1 missing problems, screen_llm  change +1.7%
+   on the 1 missing problems, random      change +10.9%
+   new solves needed: 8, about 0 solve hours
+
+round 1 hard: 50 problems, choice is a {'screen setting': 39, 'random setting': 11}; final score known for 47, missing for 3
+   on the 47 known problems, control     change -9.0%
+   on the 47 known problems, screen      change -8.7%
+   on the 47 known problems, screen_llm  change -12.6%
+   on the 47 known problems, random      change -8.5%
+   screen_llm - control: -3.2 [-8.3, +0.4]
+   on the 3 missing problems, screen      change -3.7%
+   on the 3 missing problems, screen_llm  change -11.2%
+   on the 3 missing problems, random      change -11.0%
+   new solves needed: 24, about 2 solve hours
+
+round 1 easy: 49 problems, choice is a {'screen setting': 37, 'random setting': 12}; final score known for 48, missing for 1
+   on the 48 known problems, control     change -14.7%
+   on the 48 known problems, screen      change -14.1%
+   on the 48 known problems, screen_llm  change -12.7%
+   on the 48 known problems, random      change -17.3%
+   screen_llm - control: +21.8 [-7.8, +61.6]
+   on the 1 missing problems, screen      change +3.7%
+   on the 1 missing problems, screen_llm  change +22.5%
+   on the 1 missing problems, random      change +28.7%
+   new solves needed: 8, about 0 solve hours

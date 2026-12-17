@@ -1,4 +1,4 @@
-# Distributional MIPLIB, hard track, batch 5: drawn by scripts/dmiplib_batches.py (seed 0)
+# Distributional MIPLIB, hard track, batch 5: drawn by scripts/problems/dmiplib_batches.py (seed 0)
 data/raw/dmiplib/SC_hard_011.lp.gz
 data/raw/dmiplib/SRPN_hard_003.lp.gz
 data/raw/dmiplib/WF_OTS_medium_000.lp.gz

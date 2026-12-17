@@ -40,15 +40,19 @@ src/gurobi_steer/   worker.py   one solve in a separate process; records the inc
                     metrics.py  pdi.py   all metrics (PDI, primal gap, PAR2, time to target, ...)
                     params.py   the 15-parameter GRIMIP pool and the parameters the harness owns
 prompts/            agent prompts (versioned; their hashes are logged with every episode)
-scripts/            run_config.py  fixed configuration (e.g. default) on many instances and seeds
-                    run_agent.py   agent episodes (single-shot or iterative) + evaluation
-                    run_search.py  same-budget random search baseline
-                    run_smac.py    same-budget SMAC baseline
-                    compare.py     paired comparison of methods vs default, with bootstrap CIs
-                    plot_results.py  figures in results/figures/
-                    *_pipeline.sh  the exact command chains of the experiments run so far
-                    orc_backend.py, orc_client.py  the agent's tools as shell commands, for Codex (section 7)
-                    jed_*.sh, codex_*_laptop.sh    Slurm jobs on Jed and the laptop side of a Codex run
+scripts/problems/          download the problems, sort them into hard and easy, draw the batches
+scripts/methods/           run_config.py  fixed configuration (e.g. default) on many instances and seeds
+                           run_agent.py   agent episodes (single-shot or iterative) + evaluation
+                           run_search.py  same-budget random search baseline, and the screen
+                           run_smac.py    same-budget SMAC baseline
+                           run_narrow.py  the LLM chooses a smaller search space for SMAC
+scripts/evaluation/        retest, final test of all methods together, export of the results
+scripts/cluster/           the pipeline of the report's experiment on Jed and Kuma
+scripts/codex/             the agent's tools as shell commands, for Codex (section 7)
+scripts/lab_experiments/   the lab's experiments of October 2026:
+                           compare.py     paired comparison of methods vs default, with bootstrap CIs
+                           plot_results.py  figures in results/figures/
+                           *_pipeline.sh  the exact command chains
 benchmarks/         instance lists and reference values (published MIPLIB optima)
 results/            write-ups and figures
 tests/              unit tests:  PYTHONPATH=src .venv/bin/python -m pytest tests
@@ -87,7 +91,7 @@ but `SolverPool` does not.
 Put the instances under `data/raw/`; the paths in the benchmark lists and
 pipelines assume this layout.
 
-For the problems of the report, run `.venv/bin/python scripts/download_instances.py` (1.5 GB). The lab's earlier
+For the problems of the report, run `.venv/bin/python scripts/problems/download_instances.py` (1.5 GB). The lab's earlier
 experiments need these sets:
 
 - **MIPLIB 2017** (https://miplib.zib.de/download.html):
@@ -108,7 +112,7 @@ experiments need these sets:
   `127.0.0.1:8000`. The weights go in `models/Qwen3.8-27B`, vLLM in its own
   environment:
   ```bash
-  VLLM_BIN=~/micromamba/envs/vllm/bin GPU=1 scripts/serve_qwen.sh
+  VLLM_BIN=~/micromamba/envs/vllm/bin GPU=1 scripts/lab_experiments/serve_qwen.sh
   ```
   It takes about 1–2 minutes to load and needs no key.
 - **Hosted:** any OpenAI-compatible API works. Set `LLM_API_KEY` in `.env`, then
@@ -208,7 +212,7 @@ cores, and 4 GPUs. About 50 other people use it too.
 
 ## 6. Running experiments
 
-Every experiment so far is a command chain in `scripts/*_pipeline.sh`. The usual
+Every experiment of the lab is a command chain in `scripts/lab_experiments/*_pipeline.sh`. The usual
 steps:
 
 ```bash
@@ -216,18 +220,18 @@ PY=.venv/bin/python
 L=@benchmarks/miplib2017/hard_candidates.txt
 R=benchmarks/miplib2017/hard_reference.json
 # 1. 30 s default runs: features the agent sees
-$PY scripts/run_config.py --instances $L --time-limit 30 --features --out runs/hard_features30
+$PY scripts/methods/run_config.py --instances $L --time-limit 30 --features --out runs/hard_features30
 # 2. default baseline on seeds 0-4
-$PY scripts/run_config.py --instances $L --seeds 0 1 2 3 4 --out runs/hard_default
+$PY scripts/methods/run_config.py --instances $L --seeds 0 1 2 3 4 --out runs/hard_default
 # 3. agent: iterative, probes on seed 0, evaluation on seeds 0-4
-$PY scripts/run_agent.py --instances $L --features runs/hard_features30 --reference $R \
+$PY scripts/methods/run_agent.py --instances $L --features runs/hard_features30 --reference $R \
     --mode iterative --objective quality --max-probes 50 --concurrency 46 --out runs/hard_iter_quality
 # 4. baselines with the same number of probes per instance
-$PY scripts/run_search.py --method random --instances $L --reference $R \
+$PY scripts/methods/run_search.py --method random --instances $L --reference $R \
     --match quality=runs/hard_iter_quality --out runs/hard_random
-$PY scripts/run_smac.py --instances $L --reference $R --match quality=runs/hard_iter_quality --out runs/hard_smac
+$PY scripts/methods/run_smac.py --instances $L --reference $R --match quality=runs/hard_iter_quality --out runs/hard_smac
 # 5. compare on the seeds the tuning never saw
-$PY scripts/compare.py --default runs/hard_default --reference $R --seeds 1 2 3 4 \
+$PY scripts/lab_experiments/compare.py --default runs/hard_default --reference $R --seeds 1 2 3 4 \
     --method agent=runs/hard_iter_quality --method random=runs/hard_random/quality --method smac=runs/hard_smac/quality
 ```
 
@@ -297,15 +301,15 @@ options, files, scores and prompts are those of the original protocol.
 ### The pieces
 
 ```text
-scripts/orc_backend.py        serves one Episode over HTTP (POST /call, GET /status, GET /health);
+scripts/codex/orc_backend.py        serves one Episode over HTTP (POST /call, GET /status, GET /health);
                               writes work/TASK.md (prompts + how to use orc) and work/orc, then on
                               submit evaluates the configuration on --eval-seeds and writes summary.json
-scripts/orc_client.py         the `orc` command (standard library only); the backend copies it to work/orc
-scripts/jed_episode.sh        Slurm job for one instance: 30 s features, defaults baseline on seeds 1-4,
+scripts/codex/orc_client.py         the `orc` command (standard library only); the backend copies it to work/orc
+scripts/codex/jed_episode.sh        Slurm job for one instance: 30 s features, defaults baseline on seeds 1-4,
                               then the backend waiting for Codex; prints a RESULT line at the end
-scripts/codex_from_laptop.sh  one instance: waits for the Jed job, opens an SSH tunnel, starts Codex
-scripts/codex_batch_laptop.sh many instances from one terminal, Codex without a window (codex exec)
-scripts/jed_screen.sh         Slurm job: 30 s default run on MIPLIB hard candidates, lists the ones
+scripts/codex/codex_from_laptop.sh  one instance: waits for the Jed job, opens an SSH tunnel, starts Codex
+scripts/codex/codex_batch_laptop.sh many instances from one terminal, Codex without a window (codex exec)
+scripts/codex/jed_screen.sh         Slurm job: 30 s default run on MIPLIB hard candidates, lists the ones
                               worth an episode (a solution within 30 s, gap between 1% and 80%)
 ```
 
@@ -367,17 +371,17 @@ systemd session.
 One instance:
 ```bash
 # on Jed, from ~/or-opt
-sbatch scripts/jed_episode.sh bppc6-02 30 8765        # instance, probes, port
+sbatch scripts/codex/jed_episode.sh bppc6-02 30 8765        # instance, probes, port
 # on the laptop, from the or-opt folder
-bash scripts/codex_from_laptop.sh bppc6-02
+bash scripts/codex/codex_from_laptop.sh bppc6-02
 ```
 
 A batch (ports 8765, 8766, ... in the same order on both sides):
 ```bash
 # on Jed
-i=0; for n in A B C; do sbatch scripts/jed_episode.sh $n 15 $((8765+i)); i=$((i+1)); done
+i=0; for n in A B C; do sbatch scripts/codex/jed_episode.sh $n 15 $((8765+i)); i=$((i+1)); done
 # on the laptop
-nohup bash scripts/codex_batch_laptop.sh A B C > runs/codex_batch.log 2>&1 &
+nohup bash scripts/codex/codex_batch_laptop.sh A B C > runs/codex_batch.log 2>&1 &
 ```
 
 Results, on Jed:

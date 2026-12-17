@@ -1,4 +1,4 @@
-# hard batch 13, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+# hard batch 13, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/dolom1.mps.gz
 data/raw/miplib2017/instances/graphdraw-mainerd.mps.gz
 data/raw/miplib2017/instances/minutedispatchstrategy.mps.gz

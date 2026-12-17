@@ -1,0 +1,14 @@
+round 1 llm         {'searches': 100, 'best mean': 90, 'not the best mean': 7, 'equal to the best mean': 3} largest loss 1.7% (gen-ip021)
+round 1 random      {'searches': 100, 'best mean': 100} 
+round 1 screen      {'searches': 100, 'best mean': 100} 
+round 1 screen_llm  {'searches': 100, 'best mean': 89, 'not the best mean': 7, 'equal to the best mean': 4} largest loss 6.2% (mspsphard03i)
+round 1 smac        {'searches': 100, 'best mean': 100} 
+round 2 llm         {'searches': 206, 'test 0 is not a complete run of the defaults': 2, 'best mean': 192, 'not the best mean': 6, 'equal to the best mean': 8} largest loss 1.2% (GISP_medium_009)
+round 2 llm_batch   {'searches': 206, 'best mean': 192, 'equal to the best mean': 9, 'not the best mean': 5} largest loss 0.2% (ex1010-pi)
+round 2 narrow      {'searches': 206, 'best mean': 206} 
+round 2 random      {'searches': 206, 'test 0 is not a complete run of the defaults': 1, 'best mean': 206} 
+round 2 screen      {'searches': 206, 'test 0 is not a complete run of the defaults': 2, 'best mean': 206} 
+round 2 screen_llm  {'searches': 206, 'best mean': 183, 'not the best mean': 14, 'equal to the best mean': 9} largest loss 4.1% (EXAM_hard_004)
+round 2 smac        {'searches': 206, 'test 0 is not a complete run of the defaults': 17, 'best mean': 206} 
+round 1, LLM agents: searches 200, not the best mean 14, largest loss 6.2%
+round 2, LLM agents: searches 618, not the best mean 25, largest loss 4.1%

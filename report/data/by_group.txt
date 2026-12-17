@@ -1,0 +1,557 @@
+
+### hard: gain on the final seeds
+all pure binary              screen       -12.7% [ -16.2,   -9.4] n=53
+all pure binary              llm          -11.7% [ -15.2,   -8.4] n=53
+all pure binary              screen_llm   -19.1% [ -22.9,  -15.2] n=53
+all pure binary              llm_batch    -14.4% [ -18.2,  -10.5] n=53
+all pure binary              narrow       -10.2% [ -13.8,   -6.7] n=53
+all pure binary              random       -10.1% [ -13.2,   -7.2] n=53
+all pure binary              smac         -11.2% [ -15.3,   -7.2] n=53
+all binary + continuous      screen       -11.6% [ -17.9,   -5.9] n=59
+all binary + continuous      llm          -18.1% [ -25.7,  -11.1] n=59
+all binary + continuous      screen_llm   -17.7% [ -25.3,  -10.6] n=59
+all binary + continuous      llm_batch    -18.8% [ -26.9,  -11.2] n=59
+all binary + continuous      narrow       -16.4% [ -23.7,   -9.7] n=59
+all binary + continuous      random       -14.7% [ -21.2,   -8.7] n=59
+all binary + continuous      smac         -21.9% [ -29.6,  -14.5] n=59
+all general integer          screen       -15.0% [ -22.5,   -8.6] n=44
+all general integer          llm          -13.4% [ -19.9,   -7.6] n=44
+all general integer          screen_llm   -16.5% [ -24.9,   -9.2] n=44
+all general integer          llm_batch    -14.3% [ -21.2,   -8.0] n=44
+all general integer          narrow       -16.9% [ -27.6,   -7.9] n=44
+all general integer          random        -7.4% [ -20.1,  +13.4] n=44
+all general integer          smac         -14.7% [ -25.5,   -6.6] n=44
+MIPLIB pure binary           screen       -17.6% [ -27.4,   -7.9] n=13
+MIPLIB pure binary           llm          -17.0% [ -25.9,   -8.9] n=13
+MIPLIB pure binary           screen_llm   -20.0% [ -29.8,  -10.1] n=13
+MIPLIB pure binary           llm_batch    -18.9% [ -28.3,   -9.1] n=13
+MIPLIB pure binary           narrow       -13.5% [ -23.0,   -4.6] n=13
+MIPLIB pure binary           random        -8.8% [ -16.5,   -1.8] n=13
+MIPLIB pure binary           smac         -17.5% [ -27.3,   -7.6] n=13
+MIPLIB binary + continuous   screen        -8.5% [ -14.4,   -3.7] n=37
+MIPLIB binary + continuous   llm          -11.3% [ -18.3,   -5.2] n=37
+MIPLIB binary + continuous   screen_llm    -9.8% [ -15.6,   -5.0] n=37
+MIPLIB binary + continuous   llm_batch     -9.8% [ -15.6,   -4.9] n=37
+MIPLIB binary + continuous   narrow        -8.8% [ -14.5,   -4.1] n=37
+MIPLIB binary + continuous   random       -14.0% [ -20.9,   -7.5] n=37
+MIPLIB binary + continuous   smac         -16.3% [ -24.8,   -8.6] n=37
+MIPLIB general integer       screen       -13.7% [ -24.3,   -4.9] n=29
+MIPLIB general integer       llm          -12.3% [ -21.7,   -4.1] n=29
+MIPLIB general integer       screen_llm   -15.6% [ -27.3,   -5.4] n=29
+MIPLIB general integer       llm_batch    -12.5% [ -22.5,   -3.7] n=29
+MIPLIB general integer       narrow       -17.1% [ -32.2,   -4.0] n=29
+MIPLIB general integer       random        -4.2% [ -23.1,  +29.2] n=29
+MIPLIB general integer       smac         -15.1% [ -29.6,   -4.5] n=29
+CA                           screen        -9.0% [ -10.4,   -7.4] n=8
+CA                           llm           -7.4% [  -9.7,   -4.8] n=8
+CA                           screen_llm    -9.3% [ -11.3,   -7.5] n=8
+CA                           llm_batch     -3.8% [  -6.7,   -0.8] n=8
+CA                           narrow        -4.4% [  -8.3,   -0.6] n=8
+CA                           random        -8.0% [ -12.1,   -3.8] n=8
+CA                           smac          -3.7% [  -8.4,   +1.2] n=8
+EXAM                         screen       -30.5% [ -31.9,  -29.1] n=6
+EXAM                         llm          -26.9% [ -31.5,  -21.8] n=6
+EXAM                         screen_llm   -29.9% [ -33.4,  -26.1] n=6
+EXAM                         llm_batch    -31.0% [ -35.2,  -26.1] n=6
+EXAM                         narrow       -30.2% [ -32.2,  -28.0] n=6
+EXAM                         random       -26.8% [ -30.5,  -21.4] n=6
+EXAM                         smac         -33.0% [ -37.7,  -26.7] n=6
+GISP                         screen       -10.5% [ -14.5,   -6.4] n=8
+GISP                         llm          -10.1% [ -14.0,   -6.6] n=8
+GISP                         screen_llm   -24.2% [ -33.7,  -14.6] n=8
+GISP                         llm_batch    -17.8% [ -23.5,  -11.1] n=8
+GISP                         narrow       -13.3% [ -19.5,   -6.8] n=8
+GISP                         random       -18.0% [ -26.3,   -9.8] n=8
+GISP                         smac         -25.9% [ -31.4,  -19.4] n=8
+IP                           screen        -5.2% [ -10.5,   +0.3] n=8
+IP                           llm          -13.5% [ -18.6,   -7.8] n=8
+IP                           screen_llm   -15.5% [ -22.3,   -7.3] n=8
+IP                           llm_batch    -19.4% [ -22.5,  -16.4] n=8
+IP                           narrow       -15.0% [ -20.6,  -10.1] n=8
+IP                           random       -10.6% [ -16.4,   -3.9] n=8
+IP                           smac         -35.2% [ -41.0,  -30.1] n=8
+LB                           screen       -27.9% [ -27.9,  -27.9] n=1
+LB                           llm          -32.4% [ -32.4,  -32.4] n=1
+LB                           screen_llm   -20.0% [ -20.0,  -20.0] n=1
+LB                           llm_batch    +13.0% [ +13.0,  +13.0] n=1
+LB                           narrow       +12.8% [ +12.8,  +12.8] n=1
+LB                           random       -29.2% [ -29.2,  -29.2] n=1
+LB                           smac         +13.1% [ +13.1,  +13.1] n=1
+MIPLIB                       screen       -12.0% [ -17.2,   -7.4] n=79
+MIPLIB                       llm          -12.6% [ -17.5,   -8.1] n=79
+MIPLIB                       screen_llm   -13.7% [ -19.4,   -8.8] n=79
+MIPLIB                       llm_batch    -12.3% [ -17.2,   -7.8] n=79
+MIPLIB                       narrow       -12.7% [ -19.8,   -7.0] n=79
+MIPLIB                       random        -9.6% [ -17.5,   +1.5] n=79
+MIPLIB                       smac         -16.1% [ -23.1,  -10.1] n=79
+MIRP                         screen       -13.6% [ -23.0,   -3.1] n=2
+MIRP                         llm           -6.6% [ -21.1,  +10.5] n=2
+MIRP                         screen_llm   -29.5% [ -45.6,   -8.6] n=2
+MIRP                         llm_batch    -26.4% [ -32.4,  -19.9] n=2
+MIRP                         narrow        +7.8% [ -13.5,  +34.4] n=2
+MIRP                         random       -21.2% [ -23.0,  -19.3] n=2
+MIRP                         smac         +15.4% [  -7.7,  +44.4] n=2
+MIS                          screen       -19.8% [ -27.0,   -8.9] n=8
+MIS                          llm          -12.7% [ -22.9,   -0.3] n=8
+MIS                          screen_llm   -19.9% [ -27.0,   -9.2] n=8
+MIS                          llm_batch    -21.7% [ -29.0,  -11.1] n=8
+MIS                          narrow        -8.6% [ -19.1,   +0.1] n=8
+MIS                          random       -11.5% [ -20.5,   -2.1] n=8
+MIS                          smac          -4.6% [ -11.6,   +3.7] n=8
+MMCN                         screen        -4.9% [  -7.9,   -1.6] n=8
+MMCN                         llm           -5.1% [  -8.4,   -1.5] n=8
+MMCN                         screen_llm    -3.5% [  -6.5,   -0.2] n=8
+MMCN                         llm_batch     -5.7% [  -9.0,   -2.0] n=8
+MMCN                         narrow        -5.1% [  -8.4,   -1.5] n=8
+MMCN                         random        +0.2% [  -3.2,   +3.3] n=8
+MMCN                         smac          +3.1% [  +0.9,   +5.7] n=8
+MVC                          screen        -7.5% [ -10.9,   -2.4] n=8
+MVC                          llm           -8.4% [ -17.8,   +1.4] n=8
+MVC                          screen_llm   -21.9% [ -30.7,  -11.3] n=8
+MVC                          llm_batch    -13.2% [ -22.5,   -3.5] n=8
+MVC                          narrow        -1.3% [  -2.2,   -0.4] n=8
+MVC                          random        -7.4% [ -11.6,   -2.6] n=8
+MVC                          smac          -1.5% [  -5.8,   +3.6] n=8
+SC                           screen        -7.9% [ -10.8,   -5.0] n=8
+SC                           llm          -11.2% [ -15.7,   -6.4] n=8
+SC                           screen_llm   -17.7% [ -23.2,  -11.9] n=8
+SC                           llm_batch     -6.2% [ -11.3,   -2.2] n=8
+SC                           narrow       -16.9% [ -24.6,   -9.0] n=8
+SC                           random        -7.3% [ -10.6,   -4.3] n=8
+SC                           smac          -6.9% [ -11.4,   -1.7] n=8
+SRPN                         screen       -18.2% [ -46.6,  +12.6] n=8
+SRPN                         llm          -21.2% [ -43.5,   +1.3] n=8
+SRPN                         screen_llm   -20.7% [ -47.6,   +6.9] n=8
+SRPN                         llm_batch    -22.5% [ -48.2,  +10.4] n=8
+SRPN                         narrow       -30.4% [ -55.0,   +0.3] n=8
+SRPN                         random       -14.7% [ -44.0,  +14.1] n=8
+SRPN                         smac         -17.6% [ -39.5,   +0.8] n=8
+WF_OTS                       screen       -33.1% [ -49.6,  -14.0] n=4
+WF_OTS                       llm          -63.4% [ -78.0,  -42.2] n=4
+WF_OTS                       screen_llm   -64.6% [ -74.4,  -50.9] n=4
+WF_OTS                       llm_batch    -67.4% [ -79.9,  -46.9] n=4
+WF_OTS                       narrow       -56.7% [ -58.4,  -54.6] n=4
+WF_OTS                       random       -23.9% [ -41.9,   -2.3] n=4
+WF_OTS                       smac         -57.8% [ -75.6,  -27.1] n=4
+
+### hard: effect of the single changes on the test seeds
+all pure binary              MIPFocus=1       +12.4% [  +7.8,  +17.2] n=53  better 1 worse 29
+all pure binary              MIPFocus=2        +9.0% [  +5.1,  +13.2] n=53  better 4 worse 23
+all pure binary              MIPFocus=3       +14.2% [  +9.3,  +20.2] n=53  better 2 worse 29
+all pure binary              Method=2          -5.3% [  -8.2,   -2.7] n=53  better 22 worse 5
+all pure binary              Heuristics=0.2    +0.3% [  -1.9,   +2.0] n=53  better 2 worse 5
+all pure binary              Cuts=0            +5.5% [  -3.1,  +16.2] n=53  better 23 worse 11
+all pure binary              Cuts=2            +3.1% [  +0.7,   +5.9] n=53  better 4 worse 9
+all pure binary              Presolve=2        +4.5% [  +0.8,   +8.7] n=53  better 8 worse 12
+all binary + continuous      MIPFocus=1        +3.1% [  -4.2,  +11.1] n=59  better 16 worse 15
+all binary + continuous      MIPFocus=2        +3.4% [  -3.0,  +10.3] n=59  better 12 worse 16
+all binary + continuous      MIPFocus=3       +20.9% [ +10.9,  +33.0] n=59  better 10 worse 32
+all binary + continuous      Method=2          -6.0% [ -13.0,   +0.8] n=59  better 21 worse 13
+all binary + continuous      Heuristics=0.2    -5.4% [ -11.2,   -0.6] n=59  better 16 worse 11
+all binary + continuous      Cuts=0           +37.0% [ +16.7,  +64.5] n=59  better 11 worse 29
+all binary + continuous      Cuts=2            +0.3% [  -4.8,   +4.8] n=59  better 9 worse 16
+all binary + continuous      Presolve=2        +6.3% [  +0.1,  +14.0] n=59  better 9 worse 16
+all general integer          MIPFocus=1        +0.8% [  -6.6,   +8.0] n=44  better 15 worse 12
+all general integer          MIPFocus=2        -1.5% [  -6.3,   +3.6] n=44  better 12 worse 13
+all general integer          MIPFocus=3        +4.8% [  -1.0,  +11.1] n=44  better 11 worse 18
+all general integer          Method=2          +7.1% [  -1.2,  +16.7] n=44  better 10 worse 13
+all general integer          Heuristics=0.2    -3.5% [  -6.7,   -0.8] n=44  better 9 worse 5
+all general integer          Cuts=0           +37.6% [ +11.0,  +72.6] n=44  better 5 worse 19
+all general integer          Cuts=2            -2.8% [  -8.0,   +2.5] n=44  better 11 worse 9
+all general integer          Presolve=2       +13.1% [  +3.8,  +27.8] n=44  better 5 worse 13
+MIPLIB pure binary           MIPFocus=1        -3.3% [ -10.1,   +0.7] n=13  better 1 worse 0
+MIPLIB pure binary           MIPFocus=2        +4.0% [  -1.9,  +11.4] n=13  better 1 worse 3
+MIPLIB pure binary           MIPFocus=3       +13.1% [  -0.8,  +35.0] n=13  better 1 worse 3
+MIPLIB pure binary           Method=2         -12.5% [ -20.6,   -5.3] n=13  better 7 worse 0
+MIPLIB pure binary           Heuristics=0.2    -4.4% [ -11.1,   -0.3] n=13  better 1 worse 0
+MIPLIB pure binary           Cuts=0            -5.8% [ -13.5,   -0.1] n=13  better 3 worse 0
+MIPLIB pure binary           Cuts=2            +1.9% [  -3.7,  +10.5] n=13  better 2 worse 1
+MIPLIB pure binary           Presolve=2        -0.0% [  -4.3,   +4.7] n=13  better 2 worse 1
+MIPLIB binary + continuous   MIPFocus=1        -0.4% [  -3.9,   +3.0] n=37  better 7 worse 6
+MIPLIB binary + continuous   MIPFocus=2        +5.1% [  -1.6,  +14.1] n=37  better 6 worse 8
+MIPLIB binary + continuous   MIPFocus=3       +16.7% [  +8.7,  +27.2] n=37  better 3 worse 21
+MIPLIB binary + continuous   Method=2          -4.6% [ -11.0,   +1.6] n=37  better 11 worse 5
+MIPLIB binary + continuous   Heuristics=0.2    -0.5% [  -3.2,   +2.0] n=37  better 5 worse 4
+MIPLIB binary + continuous   Cuts=0           +15.7% [  +6.2,  +28.8] n=37  better 4 worse 17
+MIPLIB binary + continuous   Cuts=2            +0.8% [  -2.6,   +4.2] n=37  better 4 worse 7
+MIPLIB binary + continuous   Presolve=2        +6.0% [  -1.2,  +16.4] n=37  better 2 worse 8
+MIPLIB general integer       MIPFocus=1        -5.6% [ -13.6,   +1.1] n=29  better 8 worse 4
+MIPLIB general integer       MIPFocus=2        +4.7% [  -1.3,  +10.8] n=29  better 3 worse 12
+MIPLIB general integer       MIPFocus=3       +11.8% [  +5.0,  +19.5] n=29  better 3 worse 14
+MIPLIB general integer       Method=2          -2.4% [  -8.8,   +2.9] n=29  better 5 worse 7
+MIPLIB general integer       Heuristics=0.2    -4.5% [  -8.9,   -0.6] n=29  better 7 worse 3
+MIPLIB general integer       Cuts=0            +2.5% [ -14.5,  +20.5] n=29  better 4 worse 9
+MIPLIB general integer       Cuts=2            +4.0% [  -0.5,   +9.1] n=29  better 3 worse 7
+MIPLIB general integer       Presolve=2       +10.9% [  +0.2,  +31.7] n=29  better 2 worse 7
+CA                           MIPFocus=1        +4.1% [  +1.3,   +7.3] n=8  better 0 worse 2
+CA                           MIPFocus=2        +6.1% [  +4.3,   +8.3] n=8  better 0 worse 5
+CA                           MIPFocus=3       +18.7% [ +15.5,  +21.6] n=8  better 0 worse 8
+CA                           Method=2          -6.9% [  -9.5,   -4.6] n=8  better 3 worse 0
+CA                           Heuristics=0.2    +1.9% [  +0.8,   +3.2] n=8  better 0 worse 0
+CA                           Cuts=0            -3.4% [  -5.8,   -0.9] n=8  better 3 worse 0
+CA                           Cuts=2            +1.5% [  -0.7,   +4.4] n=8  better 0 worse 1
+CA                           Presolve=2        +1.3% [  -0.8,   +3.7] n=8  better 0 worse 1
+EXAM                         MIPFocus=1        -9.3% [ -13.7,   -6.4] n=6  better 6 worse 0
+EXAM                         MIPFocus=2       -23.6% [ -24.5,  -22.6] n=6  better 6 worse 0
+EXAM                         MIPFocus=3       -21.1% [ -28.1,  -14.6] n=6  better 6 worse 0
+EXAM                         Method=2        +101.3% [ +92.1, +115.4] n=6  better 0 worse 6
+EXAM                         Heuristics=0.2    -2.7% [  -4.8,   -0.6] n=6  better 1 worse 0
+EXAM                         Cuts=0            +2.5% [  -0.6,   +5.9] n=6  better 0 worse 2
+EXAM                         Cuts=2           -32.3% [ -37.8,  -27.6] n=6  better 6 worse 0
+EXAM                         Presolve=2       +57.1% [ +48.0,  +66.1] n=6  better 0 worse 6
+GISP                         MIPFocus=1       +28.0% [ +23.9,  +31.8] n=8  better 0 worse 8
+GISP                         MIPFocus=2        +5.2% [  +2.3,   +8.2] n=8  better 0 worse 4
+GISP                         MIPFocus=3       +18.4% [ +12.5,  +23.4] n=8  better 0 worse 7
+GISP                         Method=2          +0.2% [  -3.1,   +3.1] n=8  better 2 worse 1
+GISP                         Heuristics=0.2    +3.7% [  -0.7,   +8.7] n=8  better 1 worse 2
+GISP                         Cuts=0            -7.0% [ -10.2,   -3.4] n=8  better 6 worse 0
+GISP                         Cuts=2            +3.4% [  +0.8,   +5.9] n=8  better 0 worse 3
+GISP                         Presolve=2        -1.2% [  -6.7,   +5.6] n=8  better 3 worse 2
+IP                           MIPFocus=1        -3.5% [ -10.2,   +2.8] n=8  better 4 worse 2
+IP                           MIPFocus=2        -5.5% [ -12.8,   +0.2] n=8  better 3 worse 0
+IP                           MIPFocus=3        -5.0% [  -9.1,   -0.6] n=8  better 5 worse 0
+IP                           Method=2          +1.2% [  -4.1,   +7.1] n=8  better 2 worse 3
+IP                           Heuristics=0.2    -7.7% [ -14.8,   +0.0] n=8  better 6 worse 2
+IP                           Cuts=0            -2.2% [  -9.1,   +5.8] n=8  better 4 worse 2
+IP                           Cuts=2            +0.1% [  -5.3,   +6.4] n=8  better 2 worse 2
+IP                           Presolve=2        -3.6% [  -7.1,   -0.1] n=8  better 4 worse 0
+LB                           MIPFocus=1       +53.0% [ +53.0,  +53.0] n=1  better 0 worse 1
+LB                           MIPFocus=2       +41.1% [ +41.1,  +41.1] n=1  better 0 worse 1
+LB                           MIPFocus=3      +174.2% [+174.2, +174.2] n=1  better 0 worse 1
+LB                           Method=2         -11.3% [ -11.3,  -11.3] n=1  better 1 worse 0
+LB                           Heuristics=0.2   +10.3% [ +10.3,  +10.3] n=1  better 0 worse 1
+LB                           Cuts=0           -28.3% [ -28.3,  -28.3] n=1  better 1 worse 0
+LB                           Cuts=2           +11.2% [ +11.2,  +11.2] n=1  better 0 worse 1
+LB                           Presolve=2       +27.3% [ +27.3,  +27.3] n=1  better 0 worse 1
+MIPLIB                       MIPFocus=1        -2.8% [  -6.5,   +0.4] n=79  better 16 worse 10
+MIPLIB                       MIPFocus=2        +4.8% [  +0.7,   +9.5] n=79  better 10 worse 23
+MIPLIB                       MIPFocus=3       +14.3% [  +8.8,  +20.6] n=79  better 7 worse 38
+MIPLIB                       Method=2          -5.1% [  -9.2,   -1.3] n=79  better 23 worse 12
+MIPLIB                       Heuristics=0.2    -2.6% [  -5.0,   -0.5] n=79  better 13 worse 7
+MIPLIB                       Cuts=0            +7.0% [  -1.4,  +16.0] n=79  better 11 worse 26
+MIPLIB                       Cuts=2            +2.2% [  -0.5,   +5.0] n=79  better 9 worse 15
+MIPLIB                       Presolve=2        +6.7% [  +0.8,  +15.2] n=79  better 6 worse 16
+MIRP                         MIPFocus=1       +40.1% [ -10.5, +119.1] n=2  better 1 worse 1
+MIRP                         MIPFocus=2       +10.8% [  +9.0,  +12.7] n=2  better 0 worse 2
+MIRP                         MIPFocus=3      +126.9% [ +13.7, +352.7] n=2  better 0 worse 2
+MIRP                         Method=2         -18.4% [ -24.6,  -11.6] n=2  better 2 worse 0
+MIRP                         Heuristics=0.2   -12.0% [ -20.2,   -3.0] n=2  better 1 worse 0
+MIRP                         Cuts=0           -21.9% [ -22.0,  -21.7] n=2  better 2 worse 0
+MIRP                         Cuts=2            +3.6% [  +3.3,   +3.8] n=2  better 0 worse 0
+MIRP                         Presolve=2        -2.3% [  -8.0,   +3.8] n=2  better 1 worse 0
+MIS                          MIPFocus=1       +16.6% [  +5.0,  +33.6] n=8  better 0 worse 3
+MIS                          MIPFocus=2       +11.2% [  +2.8,  +22.1] n=8  better 0 worse 3
+MIS                          MIPFocus=3        +4.8% [  +0.7,   +9.5] n=8  better 1 worse 2
+MIS                          Method=2          -0.5% [  -4.6,   +2.9] n=8  better 2 worse 1
+MIS                          Heuristics=0.2    +0.6% [  -1.3,   +3.3] n=8  better 0 worse 1
+MIS                          Cuts=0           +14.4% [ -18.1,  +83.5] n=8  better 5 worse 3
+MIS                          Cuts=2            +8.7% [  +1.7,  +17.8] n=8  better 0 worse 3
+MIS                          Presolve=2        -1.4% [  -5.5,   +1.9] n=8  better 1 worse 1
+MMCN                         MIPFocus=1       +40.3% [ +29.9,  +51.4] n=8  better 0 worse 8
+MMCN                         MIPFocus=2        -5.4% [  -9.6,   -1.2] n=8  better 3 worse 0
+MMCN                         MIPFocus=3        +1.6% [  -3.8,   +6.8] n=8  better 2 worse 3
+MMCN                         Method=2          -4.1% [  -6.7,   -1.1] n=8  better 4 worse 0
+MMCN                         Heuristics=0.2    -0.3% [  -4.0,   +3.5] n=8  better 1 worse 2
+MMCN                         Cuts=0          +436.3% [+399.0, +477.3] n=8  better 0 worse 8
+MMCN                         Cuts=2            -1.1% [  -5.8,   +4.2] n=8  better 2 worse 2
+MMCN                         Presolve=2        -4.4% [  -7.6,   -1.3] n=8  better 3 worse 0
+MVC                          MIPFocus=1       +25.7% [ +16.7,  +40.1] n=8  better 0 worse 8
+MVC                          MIPFocus=2       +38.8% [ +32.4,  +44.5] n=8  better 0 worse 8
+MVC                          MIPFocus=3       +32.6% [ +24.0,  +45.2] n=8  better 0 worse 8
+MVC                          Method=2         -10.0% [ -11.8,   -8.1] n=8  better 8 worse 0
+MVC                          Heuristics=0.2    +2.1% [  +1.4,   +2.8] n=8  better 0 worse 0
+MVC                          Cuts=0           +65.4% [ +39.6, +109.2] n=8  better 0 worse 8
+MVC                          Cuts=2            +6.2% [  +2.1,  +13.5] n=8  better 0 worse 1
+MVC                          Presolve=2       +37.8% [ +25.3,  +47.3] n=8  better 0 worse 7
+SC                           MIPFocus=1       +17.1% [ +12.2,  +23.2] n=8  better 0 worse 8
+SC                           MIPFocus=2        -3.8% [  -5.7,   -1.8] n=8  better 3 worse 0
+SC                           MIPFocus=3        +1.1% [  -1.2,   +3.6] n=8  better 0 worse 1
+SC                           Method=2          +3.6% [  +0.6,   +6.6] n=8  better 0 worse 3
+SC                           Heuristics=0.2    +0.9% [  -1.5,   +3.3] n=8  better 0 worse 2
+SC                           Cuts=0            -7.4% [  -9.3,   -5.3] n=8  better 6 worse 0
+SC                           Cuts=2            -2.2% [  -4.5,   +0.4] n=8  better 2 worse 0
+SC                           Presolve=2        -1.4% [  -4.1,   +1.1] n=8  better 2 worse 0
+SRPN                         MIPFocus=1       +23.7% [ -20.0,  +88.5] n=8  better 3 worse 5
+SRPN                         MIPFocus=2        -0.7% [ -28.8,  +32.4] n=8  better 3 worse 5
+SRPN                         MIPFocus=3       +41.8% [  -1.8,  +96.1] n=8  better 2 worse 6
+SRPN                         Method=2          -6.1% [ -34.9,  +31.6] n=8  better 4 worse 4
+SRPN                         Heuristics=0.2   -27.6% [ -49.0,   -2.5] n=8  better 4 worse 2
+SRPN                         Cuts=0          +471.2% [+249.2, +796.4] n=8  better 0 worse 8
+SRPN                         Cuts=2            -5.9% [ -32.3,  +24.6] n=8  better 3 worse 5
+SRPN                         Presolve=2       +19.4% [  -9.3,  +52.9] n=8  better 1 worse 5
+WF_OTS                       MIPFocus=1       -15.9% [ -28.2,   -1.5] n=4  better 2 worse 0
+WF_OTS                       MIPFocus=2        +4.5% [  +1.3,   +8.1] n=4  better 0 worse 1
+WF_OTS                       MIPFocus=3       +16.2% [  +7.2,  +25.9] n=4  better 0 worse 3
+WF_OTS                       Method=2         -25.0% [ -54.2,  +11.0] n=4  better 2 worse 1
+WF_OTS                       Heuristics=0.2    +7.1% [  +4.2,  +10.0] n=4  better 0 worse 2
+WF_OTS                       Cuts=0            -0.6% [ -12.3,   +7.1] n=4  better 1 worse 2
+WF_OTS                       Cuts=2            +5.4% [  +3.7,   +8.0] n=4  better 0 worse 1
+WF_OTS                       Presolve=2        +4.7% [  -3.3,  +13.8] n=4  better 1 worse 2
+all                          MIPFocus=1        +5.5% [  +1.6,   +9.6] n=156  better 32 worse 56
+all                          MIPFocus=2        +3.8% [  +0.6,   +7.3] n=156  better 28 worse 52
+all                          MIPFocus=3       +13.9% [  +9.4,  +19.0] n=156  better 23 worse 79
+all                          Method=2          -2.2% [  -6.0,   +1.6] n=156  better 53 worse 31
+all                          Heuristics=0.2    -3.0% [  -5.5,   -0.8] n=156  better 27 worse 21
+all                          Cuts=0           +25.5% [ +14.3,  +39.0] n=156  better 39 worse 59
+all                          Cuts=2            +0.3% [  -2.3,   +2.9] n=156  better 24 worse 34
+all                          Presolve=2        +7.5% [  +3.5,  +12.6] n=156  better 22 worse 41
+
+### hard: one change picked on the other problems of the group
+application      -10.3% [ -14.9,   -6.3] n=74
+variable type     -6.1% [ -10.0,   -2.3] n=74
+no group          -3.2% [  -8.0,   +0.6] n=74
+application against variable type:   -4.5% [ -10.2,   -0.5] n=74
+application against no group:   -7.3% [ -10.0,   -4.7] n=74
+   screen      on these problems, final seeds  -13.7% [ -18.5,   -9.4] n=74
+   llm         on these problems, final seeds  -16.8% [ -22.6,  -11.5] n=74
+   screen_llm  on these problems, final seeds  -21.7% [ -27.2,  -16.3] n=74
+   llm_batch   on these problems, final seeds  -19.9% [ -26.2,  -13.9] n=74
+   narrow      on these problems, final seeds  -17.2% [ -22.8,  -11.9] n=74
+   random      on these problems, final seeds  -12.1% [ -16.9,   -8.0] n=74
+   smac        on these problems, final seeds  -17.7% [ -23.6,  -12.1] n=74
+   CA       [('Method=2', 8)]   -6.9% [  -9.5,   -4.6] n=8
+   EXAM     [('Cuts=2', 6)]  -32.3% [ -37.8,  -27.6] n=6
+   GISP     [('Cuts=0', 8)]   -7.0% [ -10.2,   -3.4] n=8
+   IP       [('Heuristics=0.2', 7), ('MIPFocus=3', 1)]   -3.9% [  -9.8,   +2.4] n=8
+   MIS      [('Presolve=2', 7), ('Heuristics=0.2', 1)]   +1.3% [  -1.4,   +4.3] n=8
+   MMCN     [('MIPFocus=2', 6), ('Presolve=2', 2)]   -2.3% [  -5.0,   +0.2] n=8
+   MVC      [('Method=2', 8)]  -10.0% [ -11.8,   -8.1] n=8
+   SC       [('Cuts=0', 8)]   -7.4% [  -9.3,   -5.3] n=8
+   SRPN     [('Heuristics=0.2', 8)]  -27.6% [ -49.0,   -2.5] n=8
+   WF_OTS   [('Method=2', 3), ('MIPFocus=1', 1)]   -2.4% [ -20.3,  +15.2] n=4
+
+### hard: share of the differences between problems that the group explains
+gain of screen      n=74 application 0.22 p=0.0468  type 0.02 p=0.5095  type, all 156 problems 0.004 p=0.7459
+gain of llm         n=74 application 0.51 p=0.0002  type 0.13 p=0.0066  type, all 156 problems 0.015 p=0.3159
+gain of screen_llm  n=74 application 0.46 p=0.0002  type 0.06 p=0.0956  type, all 156 problems 0.002 p=0.8880
+gain of llm_batch   n=74 application 0.50 p=0.0002  type 0.12 p=0.0084  type, all 156 problems 0.008 p=0.5397
+gain of narrow      n=74 application 0.46 p=0.0002  type 0.18 p=0.0020  type, all 156 problems 0.013 p=0.3871
+gain of random      n=74 application 0.14 p=0.3143  type 0.01 p=0.7403  type, all 156 problems 0.008 p=0.5711
+gain of smac        n=74 application 0.55 p=0.0002  type 0.22 p=0.0006  type, all 156 problems 0.028 p=0.1086
+effect of MIPFocus=1      n=74 application 0.29 p=0.0058  type 0.04 p=0.2192
+effect of MIPFocus=2      n=74 application 0.43 p=0.0002  type 0.20 p=0.0002
+effect of MIPFocus=3      n=74 application 0.43 p=0.0002  type 0.14 p=0.0040
+effect of Method=2        n=74 application 0.52 p=0.0002  type 0.18 p=0.0008
+effect of Heuristics=0.2  n=74 application 0.29 p=0.0082  type 0.13 p=0.0056
+effect of Cuts=0          n=74 application 0.82 p=0.0002  type 0.23 p=0.0002
+effect of Cuts=2          n=74 application 0.35 p=0.0014  type 0.15 p=0.0032
+effect of Presolve=2      n=74 application 0.55 p=0.0002  type 0.04 p=0.2472
+variable types per application {('CA', 'pure binary'): 8, ('EXAM', 'general integer'): 6, ('GISP', 'pure binary'): 8, ('IP', 'binary + continuous'): 8, ('LB', 'binary + continuous'): 1, ('MIRP', 'binary + continuous'): 1, ('MIRP', 'general integer'): 1, ('MIS', 'pure binary'): 8, ('MMCN', 'general integer'): 8, ('MVC', 'pure binary'): 8, ('SC', 'pure binary'): 8, ('SRPN', 'binary + continuous'): 8, ('WF_OTS', 'binary + continuous'): 4, ('MIPLIB', 'general integer'): 29, ('MIPLIB', 'binary + continuous'): 37, ('MIPLIB', 'pure binary'): 13}
+
+### two changes alone and together, on the test seeds (problems where both were tested together)
+WF_OTS MIPFocus=1 Method=2 n=4 ['-15.9%', '-25.0%', '-54.1%'] per problem [[0, -65, -70], [-3, 21, -42], [-30, -27, -61], [-26, 2, -36]]
+SC Cuts=0 MIPFocus=3 n=5 ['-7.6%', '+0.8%', '-26.7%'] per problem [[-9, 1, -31], [-11, 2, -34], [-6, 2, -22], [-3, 3, -19], [-9, -4, -26]]
+GISP Cuts=0 MIPFocus=3 n=3 ['-9.1%', '+15.8%', '-26.7%'] per problem [[-6, 26, -23], [-8, 20, -24], [-13, 2, -33]]
+
+### easy: gain on the final seeds
+all pure binary              screen        +0.3% [ -13.3,  +20.2] n=31
+all pure binary              llm           -6.2% [ -17.4,  +10.1] n=31
+all pure binary              screen_llm   -10.7% [ -20.9,   +4.0] n=31
+all pure binary              llm_batch    -10.5% [ -22.2,   +6.2] n=31
+all pure binary              narrow       -16.6% [ -23.4,   -9.9] n=31
+all pure binary              random       -16.4% [ -25.6,   -6.5] n=31
+all pure binary              smac          -7.8% [ -18.6,   -0.7] n=31
+all binary + continuous      screen       -22.0% [ -40.3,   -3.8] n=13
+all binary + continuous      llm          -17.0% [ -35.9,   +6.0] n=13
+all binary + continuous      screen_llm   -23.8% [ -42.8,   -1.2] n=13
+all binary + continuous      llm_batch    -23.5% [ -42.0,   -2.6] n=13
+all binary + continuous      narrow       -13.8% [ -32.4,   +2.7] n=13
+all binary + continuous      random       -21.5% [ -33.8,   -8.4] n=13
+all binary + continuous      smac         -21.8% [ -46.5,  +10.4] n=13
+all general integer          screen       +23.4% [  +1.8,  +37.0] n=4
+all general integer          llm          +23.0% [  +0.3,  +37.5] n=4
+all general integer          screen_llm   +22.7% [  +0.0,  +37.1] n=4
+all general integer          llm_batch    +38.2% [  +9.1,  +85.3] n=4
+all general integer          narrow       +25.4% [  -0.1,  +57.2] n=4
+all general integer          random        +8.2% [  -3.3,  +21.1] n=4
+all general integer          smac         +10.5% [  +0.0,  +35.0] n=4
+MIPLIB binary + continuous   screen       -30.0% [ -51.1,   -5.8] n=9
+MIPLIB binary + continuous   llm          -24.3% [ -45.3,   +0.3] n=9
+MIPLIB binary + continuous   screen_llm   -32.4% [ -52.2,   -9.0] n=9
+MIPLIB binary + continuous   llm_batch    -26.8% [ -49.3,   +2.6] n=9
+MIPLIB binary + continuous   narrow       -20.7% [ -42.3,   +0.2] n=9
+MIPLIB binary + continuous   random       -25.4% [ -39.8,   -8.3] n=9
+MIPLIB binary + continuous   smac         -38.2% [ -61.2,  -10.5] n=9
+CA                           screen        -9.1% [ -16.9,   +2.4] n=7
+CA                           llm           -3.3% [  -9.8,   +6.3] n=7
+CA                           screen_llm   -16.3% [ -24.8,   -2.8] n=7
+CA                           llm_batch     -8.7% [ -16.6,   +1.7] n=7
+CA                           narrow        -8.9% [ -15.8,   -2.1] n=7
+CA                           random       -12.8% [ -20.1,   -6.0] n=7
+CA                           smac          +0.0% [  +0.0,   +0.0] n=7
+GISP                         screen       -13.5% [ -18.7,   -8.0] n=8
+GISP                         llm          -23.8% [ -28.8,  -17.8] n=8
+GISP                         screen_llm   -17.9% [ -25.4,   -9.6] n=8
+GISP                         llm_batch    -21.4% [ -26.6,  -15.6] n=8
+GISP                         narrow       -19.4% [ -25.0,  -12.9] n=8
+GISP                         random       -30.0% [ -47.1,  -11.4] n=8
+GISP                         smac          -7.1% [ -14.1,   -1.4] n=8
+MIPLIB                       screen       -30.0% [ -51.1,   -5.8] n=9
+MIPLIB                       llm          -24.3% [ -45.3,   +0.3] n=9
+MIPLIB                       screen_llm   -32.4% [ -52.2,   -9.0] n=9
+MIPLIB                       llm_batch    -26.8% [ -49.3,   +2.6] n=9
+MIPLIB                       narrow       -20.7% [ -42.3,   +0.2] n=9
+MIPLIB                       random       -25.4% [ -39.8,   -8.3] n=9
+MIPLIB                       smac         -38.2% [ -61.2,  -10.5] n=9
+MIS                          screen      +184.1% [ +68.5, +378.8] n=4
+MIS                          llm         +100.2% [ +16.9, +281.5] n=4
+MIS                          screen_llm   +91.2% [ +18.2, +222.5] n=4
+MIS                          llm_batch    +67.9% [ -17.0, +247.0] n=4
+MIS                          narrow        -9.3% [ -26.6,   +1.6] n=4
+MIS                          random        -1.4% [ -39.5,  +73.5] n=4
+MIS                          smac         -33.4% [ -72.0,   +5.3] n=4
+MMCN                         screen       +23.4% [  +1.8,  +37.0] n=4
+MMCN                         llm          +23.0% [  +0.3,  +37.5] n=4
+MMCN                         screen_llm   +22.7% [  +0.0,  +37.1] n=4
+MMCN                         llm_batch    +38.2% [  +9.1,  +85.3] n=4
+MMCN                         narrow       +25.4% [  -0.1,  +57.2] n=4
+MMCN                         random        +8.2% [  -3.3,  +21.1] n=4
+MMCN                         smac         +10.5% [  +0.0,  +35.0] n=4
+MVC                          screen       -14.5% [ -25.3,   -2.2] n=5
+MVC                          llm          -29.9% [ -42.8,  -11.8] n=5
+MVC                          screen_llm   -26.5% [ -36.7,  -12.8] n=5
+MVC                          llm_batch    -37.8% [ -56.9,  -11.0] n=5
+MVC                          narrow       -40.2% [ -51.7,  -26.3] n=5
+MVC                          random       -19.3% [ -37.6,   +0.0] n=5
+MVC                          smac          -6.1% [ -17.1,   +0.0] n=5
+SC                           screen       -18.7% [ -28.7,   -8.7] n=7
+SC                           llm           -7.7% [ -14.4,   -0.8] n=7
+SC                           screen_llm   -21.8% [ -32.4,  -11.3] n=7
+SC                           llm_batch     -7.8% [ -18.1,   +2.5] n=7
+SC                           narrow        -4.2% [ -14.6,  +10.6] n=7
+SC                           random        -8.4% [ -14.0,   -2.7] n=7
+SC                           smac          +0.0% [  +0.0,   +0.0] n=7
+SRPN                         screen        -0.6% [  -3.9,   +2.3] n=4
+SRPN                         llm           +2.1% [ -33.8,  +58.6] n=4
+SRPN                         screen_llm    -0.2% [ -35.5,  +52.4] n=4
+SRPN                         llm_batch    -15.5% [ -38.6,   +1.5] n=4
+SRPN                         narrow        +4.0% [  -4.9,  +18.3] n=4
+SRPN                         random       -12.0% [ -32.4,   +0.9] n=4
+SRPN                         smac         +32.9% [  +0.0, +112.8] n=4
+
+### easy: effect of the single changes on the test seeds
+all pure binary              MIPFocus=1       +86.9% [ +55.2, +125.8] n=30  better 1 worse 29
+all pure binary              MIPFocus=2       +36.4% [ +11.6,  +74.8] n=30  better 4 worse 17
+all pure binary              MIPFocus=3      +111.0% [ +72.1, +167.4] n=30  better 3 worse 27
+all pure binary              Method=2          +6.7% [ -13.8,  +25.4] n=30  better 8 worse 17
+all pure binary              Heuristics=0.2   +17.7% [ +10.3,  +26.8] n=29  better 2 worse 23
+all pure binary              Cuts=0           +67.8% [ +11.7, +169.8] n=30  better 15 worse 11
+all pure binary              Cuts=2           +39.1% [ +12.0,  +81.0] n=29  better 2 worse 16
+all pure binary              Presolve=2        -2.6% [ -20.9,  +14.1] n=29  better 10 worse 12
+all binary + continuous      MIPFocus=1      +395.2% [+127.1, +938.6] n=12  better 2 worse 9
+all binary + continuous      MIPFocus=2       +52.8% [  +2.8, +129.9] n=12  better 4 worse 8
+all binary + continuous      MIPFocus=3      +159.9% [ +59.0, +299.3] n=12  better 2 worse 10
+all binary + continuous      Method=2         +60.8% [  -6.2, +218.0] n=12  better 4 worse 7
+all binary + continuous      Heuristics=0.2   +21.6% [  +1.2,  +49.8] n=12  better 3 worse 7
+all binary + continuous      Cuts=0          +181.2% [ +23.7, +574.0] n=12  better 5 worse 7
+all binary + continuous      Cuts=2           +31.2% [ -12.1, +100.4] n=12  better 3 worse 7
+all binary + continuous      Presolve=2       +34.3% [  +1.9,  +86.7] n=12  better 6 worse 5
+all general integer          MIPFocus=1      +208.3% [ +70.7, +387.3] n=4  better 0 worse 4
+all general integer          MIPFocus=2       +10.9% [ -38.5, +130.8] n=4  better 2 worse 1
+all general integer          MIPFocus=3       +47.9% [ +10.0, +110.6] n=4  better 0 worse 4
+all general integer          Method=2         -19.6% [ -27.2,   -9.4] n=4  better 3 worse 0
+all general integer          Heuristics=0.2    +1.2% [ -22.1,  +46.7] n=4  better 2 worse 1
+all general integer          Cuts=0          +542.1% [+101.5, +1946.1] n=4  better 0 worse 4
+all general integer          Cuts=2            +6.7% [ -37.5,  +90.1] n=4  better 1 worse 2
+all general integer          Presolve=2        -7.9% [ -26.1,   +4.7] n=4  better 1 worse 1
+MIPLIB binary + continuous   MIPFocus=1      +247.1% [ +43.4, +791.9] n=9  better 2 worse 6
+MIPLIB binary + continuous   MIPFocus=2       +36.9% [ -15.6, +132.3] n=9  better 4 worse 5
+MIPLIB binary + continuous   MIPFocus=3      +129.7% [ +23.7, +312.0] n=9  better 2 worse 7
+MIPLIB binary + continuous   Method=2         +70.7% [ -16.2, +325.4] n=9  better 4 worse 4
+MIPLIB binary + continuous   Heuristics=0.2   +21.3% [  -4.6,  +59.5] n=9  better 3 worse 4
+MIPLIB binary + continuous   Cuts=0           +63.2% [ -23.5, +337.8] n=9  better 5 worse 4
+MIPLIB binary + continuous   Cuts=2           +23.5% [ -26.9, +117.9] n=9  better 3 worse 4
+MIPLIB binary + continuous   Presolve=2       +24.1% [  -6.0,  +86.6] n=9  better 5 worse 3
+CA                           MIPFocus=1       +62.0% [ +36.0,  +91.3] n=6  better 0 worse 6
+CA                           MIPFocus=2        +5.4% [ -11.7,  +25.4] n=6  better 2 worse 3
+CA                           MIPFocus=3       +94.8% [ +66.8, +128.8] n=6  better 0 worse 6
+CA                           Method=2         +53.2% [ +27.7,  +84.6] n=6  better 0 worse 6
+CA                           Heuristics=0.2   +10.7% [  +0.3,  +24.1] n=5  better 0 worse 3
+CA                           Cuts=0           -11.3% [ -18.6,   -3.2] n=6  better 4 worse 0
+CA                           Cuts=2           +14.0% [  -1.1,  +38.1] n=5  better 0 worse 2
+CA                           Presolve=2        -0.8% [  -9.1,   +8.2] n=5  better 2 worse 2
+GISP                         MIPFocus=1       +33.6% [ +27.5,  +40.3] n=8  better 0 worse 8
+GISP                         MIPFocus=2        +8.1% [  +1.0,  +15.6] n=8  better 1 worse 4
+GISP                         MIPFocus=3       +59.7% [ +54.5,  +65.2] n=8  better 0 worse 8
+GISP                         Method=2          -1.4% [  -6.9,   +4.4] n=8  better 3 worse 2
+GISP                         Heuristics=0.2   +20.8% [ +12.4,  +33.2] n=8  better 0 worse 8
+GISP                         Cuts=0           -10.0% [ -16.5,   -1.8] n=8  better 5 worse 1
+GISP                         Cuts=2            +3.1% [  -2.1,   +8.3] n=8  better 1 worse 4
+GISP                         Presolve=2        +3.1% [  -3.2,  +10.6] n=8  better 1 worse 3
+MIPLIB                       MIPFocus=1      +247.1% [ +43.4, +791.9] n=9  better 2 worse 6
+MIPLIB                       MIPFocus=2       +36.9% [ -15.6, +132.3] n=9  better 4 worse 5
+MIPLIB                       MIPFocus=3      +129.7% [ +23.7, +312.0] n=9  better 2 worse 7
+MIPLIB                       Method=2         +70.7% [ -16.2, +325.4] n=9  better 4 worse 4
+MIPLIB                       Heuristics=0.2   +21.3% [  -4.6,  +59.5] n=9  better 3 worse 4
+MIPLIB                       Cuts=0           +63.2% [ -23.5, +337.8] n=9  better 5 worse 4
+MIPLIB                       Cuts=2           +23.5% [ -26.9, +117.9] n=9  better 3 worse 4
+MIPLIB                       Presolve=2       +24.1% [  -6.0,  +86.6] n=9  better 5 worse 3
+MIS                          MIPFocus=1      +111.0% [ -27.9, +285.0] n=4  better 1 worse 3
+MIS                          MIPFocus=2      +371.0% [+110.4, +1020.1] n=4  better 0 worse 4
+MIS                          MIPFocus=3      +221.0% [ +47.3, +869.9] n=4  better 0 worse 4
+MIS                          Method=2         -46.9% [ -84.2,   +1.8] n=4  better 2 worse 1
+MIS                          Heuristics=0.2   +14.0% [  -1.6,  +42.4] n=4  better 0 worse 3
+MIS                          Cuts=0          +1307.6% [+219.2, +3266.9] n=4  better 0 worse 4
+MIS                          Cuts=2          +413.3% [ +96.0, +908.5] n=4  better 0 worse 4
+MIS                          Presolve=2       -37.0% [ -83.7,  +93.7] n=4  better 3 worse 1
+MMCN                         MIPFocus=1      +208.3% [ +70.7, +387.3] n=4  better 0 worse 4
+MMCN                         MIPFocus=2       +10.9% [ -38.5, +130.8] n=4  better 2 worse 1
+MMCN                         MIPFocus=3       +47.9% [ +10.0, +110.6] n=4  better 0 worse 4
+MMCN                         Method=2         -19.6% [ -27.2,   -9.4] n=4  better 3 worse 0
+MMCN                         Heuristics=0.2    +1.2% [ -22.1,  +46.7] n=4  better 2 worse 1
+MMCN                         Cuts=0          +542.1% [+101.5, +1946.1] n=4  better 0 worse 4
+MMCN                         Cuts=2            +6.7% [ -37.5,  +90.1] n=4  better 1 worse 2
+MMCN                         Presolve=2        -7.9% [ -26.1,   +4.7] n=4  better 1 worse 1
+MVC                          MIPFocus=1      +106.0% [ +26.8, +234.9] n=5  better 0 worse 5
+MVC                          MIPFocus=2       +48.4% [  +8.5, +137.8] n=5  better 0 worse 4
+MVC                          MIPFocus=3       +20.2% [ -24.0, +110.7] n=5  better 3 worse 2
+MVC                          Method=2          -6.9% [ -19.9,  +13.2] n=5  better 3 worse 1
+MVC                          Heuristics=0.2   +33.4% [  +7.5,  +75.8] n=5  better 0 worse 4
+MVC                          Cuts=0          +403.9% [+148.2, +1359.4] n=5  better 0 worse 5
+MVC                          Cuts=2           +33.5% [  +1.0, +122.1] n=5  better 0 worse 2
+MVC                          Presolve=2       +14.9% [  -3.9,  +45.1] n=5  better 1 worse 3
+SC                           MIPFocus=1      +169.6% [+114.8, +257.4] n=7  better 0 worse 7
+SC                           MIPFocus=2        +3.0% [  -5.2,  +13.9] n=7  better 1 worse 2
+SC                           MIPFocus=3      +265.3% [+213.3, +338.8] n=7  better 0 worse 7
+SC                           Method=2         +40.6% [ +25.4,  +56.0] n=7  better 0 worse 7
+SC                           Heuristics=0.2   +11.1% [  -0.9,  +25.0] n=7  better 2 worse 5
+SC                           Cuts=0           -20.1% [ -30.5,   -7.0] n=7  better 6 worse 1
+SC                           Cuts=2           +10.3% [  -0.6,  +23.0] n=7  better 1 worse 4
+SC                           Presolve=2        +2.7% [ -11.1,  +17.6] n=7  better 3 worse 3
+SRPN                         MIPFocus=1      +1338.3% [+1016.5, +2026.0] n=3  better 0 worse 3
+SRPN                         MIPFocus=2      +112.5% [ +43.7, +260.9] n=3  better 0 worse 3
+SRPN                         MIPFocus=3      +276.5% [+222.0, +328.2] n=3  better 0 worse 3
+SRPN                         Method=2         +34.5% [  +7.0,  +90.8] n=3  better 0 worse 3
+SRPN                         Heuristics=0.2   +22.5% [  +7.1,  +55.3] n=3  better 0 worse 3
+SRPN                         Cuts=0          +1338.3% [+1016.5, +2026.0] n=3  better 0 worse 3
+SRPN                         Cuts=2           +57.3% [ +40.9,  +86.6] n=3  better 0 worse 3
+SRPN                         Presolve=2       +70.2% [  -8.6, +172.2] n=3  better 1 worse 2
+all                          MIPFocus=1      +151.7% [ +94.5, +232.6] n=46  better 3 worse 42
+all                          MIPFocus=2       +38.0% [ +14.9,  +69.4] n=46  better 10 worse 26
+all                          MIPFocus=3      +116.0% [ +78.0, +161.8] n=46  better 5 worse 41
+all                          Method=2         +15.9% [  -6.6,  +45.1] n=46  better 15 worse 24
+all                          Heuristics=0.2   +17.1% [  +9.0,  +26.8] n=45  better 7 worse 31
+all                          Cuts=0          +115.8% [ +47.2, +223.8] n=46  better 20 worse 22
+all                          Cuts=2           +33.8% [ +10.8,  +64.8] n=45  better 6 worse 25
+all                          Presolve=2        +5.6% [  -9.7,  +21.9] n=45  better 17 worse 18
+
+### easy: one change picked on the other problems of the group
+application      -14.2% [ -27.4,   -2.4] n=36
+variable type     +2.0% [  -5.3,  +11.1] n=36
+no group          +9.4% [  +1.6,  +20.1] n=36
+application against variable type:  -16.0% [ -28.6,   -5.4] n=36
+application against no group:  -21.6% [ -33.7,  -11.3] n=36
+   screen      on these problems, final seeds   +3.7% [  -8.9,  +21.1] n=36
+   llm         on these problems, final seeds   -4.2% [ -15.1,  +10.4] n=36
+   screen_llm  on these problems, final seeds   -7.5% [ -17.7,   +6.0] n=36
+   llm_batch   on these problems, final seeds   -7.5% [ -19.4,   +8.0] n=36
+   narrow      on these problems, final seeds  -11.1% [ -18.5,   -3.2] n=36
+   random      on these problems, final seeds  -14.4% [ -23.1,   -5.5] n=36
+   smac        on these problems, final seeds   -3.1% [ -14.2,   +7.3] n=36
+   CA       [('Cuts=0', 5)]   -8.3% [ -15.2,   -0.8] n=5
+   GISP     [('Cuts=0', 8)]  -10.0% [ -16.5,   -1.8] n=8
+   MIS      [('Method=2', 3), ('Presolve=2', 1)]  -30.5% [ -83.8, +105.4] n=4
+   MMCN     [('Method=2', 4)]  -19.6% [ -27.2,   -9.4] n=4
+   MVC      [('Method=2', 5)]   -6.9% [ -19.9,  +13.2] n=5
+   SC       [('Cuts=0', 7)]  -20.1% [ -30.5,   -7.0] n=7
+   SRPN     [('defaults', 3)]   +0.0% [  +0.0,   +0.0] n=3

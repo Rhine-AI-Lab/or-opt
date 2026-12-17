@@ -11,7 +11,7 @@
            reference counts as 0.
 
 References come from published optimal values (MIPLIB .solu) or frozen best-known
-values (scripts/build_reference.py), so every method is scored against the same
+values (scripts/lab_experiments/build_reference.py), so every method is scored against the same
 targets.
 """
 from __future__ import annotations

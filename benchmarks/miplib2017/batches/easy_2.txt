@@ -1,4 +1,4 @@
-# easy batch 2, drawn by scripts/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
+# easy batch 2, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/aflow40b.mps.gz
 data/raw/miplib2017/instances/neos-4736745-arroux.mps.gz
 data/raw/miplib2017/instances/neos-3555904-turama.mps.gz

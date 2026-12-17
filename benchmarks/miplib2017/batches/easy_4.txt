@@ -1,4 +1,4 @@
-# easy batch 4, drawn by scripts/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
+# easy batch 4, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/easy_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/map16715-04.mps.gz
 data/raw/miplib2017/instances/neos-662469.mps.gz
 data/raw/miplib2017/instances/glass4.mps.gz

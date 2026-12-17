@@ -1,4 +1,4 @@
-# hard batch 3, drawn by scripts/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
+# hard batch 3, drawn by scripts/problems/draw_batches.py from benchmarks/miplib2017/hard_calibrated.txt (seed 0)
 data/raw/miplib2017/instances/cvrpp-n16k8vrpi.mps.gz
 data/raw/miplib2017/instances/neos-3322547-alsek.mps.gz
 data/raw/miplib2017/instances/dc1l.mps.gz

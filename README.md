@@ -74,8 +74,8 @@ Download one problem, then run the screen with a limit of 5 s per solve, two sol
 
 ```bash
 echo data/raw/dmiplib/CA_medium_009.lp.gz > /tmp/one.txt
-.venv/bin/python scripts/download_instances.py /tmp/one.txt
-.venv/bin/python scripts/run_search.py --method screen --instances data/raw/dmiplib/CA_medium_009.lp.gz \
+.venv/bin/python scripts/problems/download_instances.py /tmp/one.txt
+.venv/bin/python scripts/methods/run_search.py --method screen --instances data/raw/dmiplib/CA_medium_009.lp.gz \
     --objective pdi --time-limit 5 --probe-seeds 5 6 7 --eval-seeds --cores 0 1 --out runs/small_test
 ```
 
@@ -87,17 +87,17 @@ The chosen setting is written to `runs/small_test/pdi/selection.csv`. On a machi
 **a. Download the 306 problems** (1.5 GB) into `data/raw/`:
 
 ```bash
-.venv/bin/python scripts/download_instances.py
+.venv/bin/python scripts/problems/download_instances.py
 ```
 
-**b. Start the LLM.** We used Qwen3.8-27B, served by vLLM 0.32.0 on two L40S GPUs (`scripts/kuma_serve.sh`). The
+**b. Start the LLM.** We used Qwen3.8-27B, served by vLLM 0.32.0 on two L40S GPUs (`scripts/cluster/kuma_serve.sh`). The
 pipeline uses that server when `LLM_SERVER=kuma` is set. Without it, the pipeline calls the same model at OpenRouter,
 with your own key in `.env` (see `.env.example`). For another OpenAI-compatible server, change `LLM_URL` in
 `batch_pipeline.sh`.
 
 **c. Run the stages of each batch.** A batch is a list of about 10 problems in `benchmarks/*/batches/`. One stage is one
-Slurm job on a node with 72 cores. The comment at the top of [scripts/batch_pipeline.sh](scripts/batch_pipeline.sh) gives
-the exact commands for one batch.
+Slurm job on a node with 72 cores. The comment at the top of
+[scripts/cluster/batch_pipeline.sh](scripts/cluster/batch_pipeline.sh) gives the exact commands for one batch.
 
 | Stage | What it does | Runs after | Longest job we had |
 |---|---|---|---|
@@ -110,12 +110,12 @@ the exact commands for one batch.
 
 The seeds keep the steps separate: a setting is searched on seeds 5, 6, 7, and the final test uses 8 seeds that no
 search has seen. The job files are written for the EPFL clusters Jed (solver) and Kuma (LLM). Another cluster needs
-other account and partition names in `jed_job.sh` and `kuma_serve.sh`.
+other account and partition names in `jed_job.sh` and `kuma_serve.sh`, in the same folder.
 
 **d. Write the result files** `results/batches/final_solves.csv` and `choices.csv`, when all batches are finished:
 
 ```bash
-.venv/bin/python scripts/export_results.py --out results/batches
+.venv/bin/python scripts/evaluation/export_results.py --out results/batches
 ```
 
 Step 2 also reads `report/data/all_solves.csv.gz`, `llm_runs.csv` and `retest_decisions.csv`. The scripts
@@ -131,11 +131,11 @@ with the defaults, and kept it as "hard" if Gurobi found a solution but did not 
 do it for the hard problems of MIPLIB:
 
 ```bash
-.venv/bin/python scripts/download_instances.py benchmarks/miplib2017/hard_open_100mb.txt
-.venv/bin/python scripts/run_config.py --instances @benchmarks/miplib2017/hard_open_100mb.txt \
+.venv/bin/python scripts/problems/download_instances.py benchmarks/miplib2017/hard_open_100mb.txt
+.venv/bin/python scripts/methods/run_config.py --instances @benchmarks/miplib2017/hard_open_100mb.txt \
     --seeds 5 --time-limit 300 --out runs/calibration_hard
-.venv/bin/python scripts/calibration_table.py runs/calibration_hard/summary.csv
-.venv/bin/python scripts/draw_batches.py runs/calibration_hard/hard_track.txt --name hard --batches 13 \
+.venv/bin/python scripts/problems/calibration_table.py runs/calibration_hard/summary.csv
+.venv/bin/python scripts/problems/draw_batches.py runs/calibration_hard/hard_track.txt --name hard --batches 13 \
     --out runs/redrawn_batches
 ```
 
@@ -143,7 +143,7 @@ We saved the results of the second command as `benchmarks/miplib2017/calibration
 the third command makes from it as `hard_calibrated.txt`. The easy problems work the same way, with
 `easy_calibration_candidates.txt`, a limit of 600 s and `easy_track.txt`; the last easy batch holds the 10 problems that
 were left. For Distributional MIPLIB, the candidates are in `benchmarks/dmiplib/candidates.txt` and the script that draws
-the batches is `dmiplib_batches.py`.
+the batches is `scripts/problems/dmiplib_batches.py`.
 
 ## Code organization
 
@@ -156,7 +156,7 @@ src/gurobi_steer/     the library
   env.py, agent.py      the tools of the LLM agent, and the loop that calls the LLM
   features.py, model_tools.py, pdi.py, metrics.py, events.py   problem features, model inspection, scores, log
 prompts/              the prompts of the agent
-scripts/              one program per step, see the table below
+scripts/              one subfolder per step, see the table below
 benchmarks/           which problems we use: miplib2017/batches/ and dmiplib/batches/ (306 problems)
 results/batches/      the final test: final_solves.csv (one line per solve) and choices.csv (every chosen setting)
 report/               the report, its scripts and the data behind its numbers
@@ -165,18 +165,16 @@ tests/                unit tests
 data/, runs/          problems and raw outputs; created on use, not in Git
 ```
 
-| Step | Scripts |
-|---|---|
-| 1. Get the problems | `download_instances.py` |
-| 2. Sort them into hard and easy, draw the batches | `run_config.py`, `calibration_table.py`, `draw_batches.py`, `dmiplib_batches.py`, `miplib_collection_table.py`, `dmiplib_variable_types.py` |
-| 3. Features for the LLM: a 30 s run | `run_config.py --features` |
-| 4. Search | `run_search.py` (screen, random), `run_smac.py`, `run_agent.py` (LLM, Screen+LLM, LLM batch), `run_narrow.py` (LLM space) |
-| 5. Retest of the 3 best settings on new seeds | `retest.py` |
-| 6. Final test of all methods together | `evaluate_together.py` |
-| 7. Result files and tables | `export_results.py`, `report/scripts/` |
-| All steps for one batch, as Slurm jobs | `batch_pipeline.sh`, `jed_job.sh`, `kuma_serve.sh` (the LLM server) |
-| The agent inside the program Codex (optional) | `orc_backend.py`, `orc_client.py`, `jed_episode.sh`, `jed_screen.sh`, `codex_*_laptop.sh` |
-| Earlier experiments of the lab, not in the report | `lb_*.sh`, `miplib_pipeline.sh`, `miplib_screen.sh`, `miplib_select_easy.py`, `miplib_reference.py`, `build_reference.py`, `compare.py`, `check_trajectory.py`, `plot_results.py`, `serve_qwen.sh` |
+The scripts are sorted by step:
+
+| Folder in `scripts/` | What it does | Files |
+|---|---|---|
+| `problems/` | downloads the problems, sorts them into hard and easy, draws the batches | `download_instances.py`, `miplib_collection_table.py`, `calibration_table.py`, `draw_batches.py`, `dmiplib_batches.py`, `dmiplib_variable_types.py` |
+| `methods/` | runs Gurobi with one setting, or searches for a good setting | `run_config.py` (the defaults, and the 30 s run for the LLM), `run_search.py` (Screen, Random), `run_smac.py` (SMAC), `run_agent.py` (LLM, Screen+LLM, LLM batch), `run_narrow.py` (LLM space) |
+| `evaluation/` | tests the chosen settings on new seeds and writes the result files | `retest.py`, `evaluate_together.py`, `export_results.py` |
+| `cluster/` | runs all these steps for one batch, as Slurm jobs | `batch_pipeline.sh`, `jed_job.sh`, `kuma_serve.sh` (the LLM server) |
+| `codex/` | the agent inside the program Codex (optional, not needed for the results) | `orc_backend.py`, `orc_client.py`, `jed_episode.sh`, `jed_screen.sh`, `codex_from_laptop.sh`, `codex_batch_laptop.sh` |
+| `lab_experiments/` | the lab's earlier experiments, not in the report | `lb_*.sh`, `miplib_*`, `build_reference.py`, `compare.py`, `check_trajectory.py`, `plot_results.py`, `serve_qwen.sh` |
 
 ## Documents
 

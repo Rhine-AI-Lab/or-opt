@@ -1,0 +1,52 @@
+
+### round 2 hard: 156 problems
+Screen+LLM choices with 2 or more changes: 131; with a change that was worse than the defaults alone: 35; worse by more than 5%: 10
+rule 'two best single changes': {'pair not better': 41, 'fewer than two useful changes': 57, 'pair never tested': 23, 'pair better than the best single change': 35, 'choice of the rule not in the final test': 21}
+pair against the best single change, on the probe seeds: median ratio 1.003
+final score of the rule known for 112 problems
+   rule        -12.1% [-16.0, -8.4]
+   screen      -11.5% [-15.2, -8.1]
+   screen_llm  -16.2% [-20.6, -12.0]
+   screen_llm - rule: -2.7 s [-4.1, -1.4]   ratio -4.6% [-7.7, -2.3]
+   on the 44 other problems, screen: -16.6%
+   on the 44 other problems, screen_llm: -22.0%
+   to match Screen+LLM over all problems, the rule needs -30.8% on the 44 others
+
+### round 2 easy: 48 problems
+Screen+LLM choices with 2 or more changes: 35; with a change that was worse than the defaults alone: 4; worse by more than 5%: 2
+rule 'two best single changes': {'pair never tested': 6, 'pair better than the best single change': 12, 'pair not better': 15, 'fewer than two useful changes': 15, 'choice of the rule not in the final test': 5}
+pair against the best single change, on the probe seeds: median ratio 1.031
+final score of the rule known for 37 problems
+   rule        -5.2% [-18.7, +12.0]
+   screen      -4.7% [-18.2, +12.5]
+   screen_llm  -12.1% [-23.6, +1.3]
+   screen_llm - rule: -10.8 s [-28.3, +4.2]   ratio -7.3% [-17.1, +0.9]
+   on the 11 other problems, screen: -4.6%
+   on the 11 other problems, screen_llm: -12.3%
+   to match Screen+LLM over all problems, the rule needs -32.0% on the 11 others
+
+### round 1 hard: 50 problems
+Screen+LLM choices with 2 or more changes: 39; with a change that was worse than the defaults alone: 7; worse by more than 5%: 1
+rule 'two best single changes': {'pair not better': 17, 'fewer than two useful changes': 20, 'pair better than the best single change': 8, 'choice of the rule not in the final test': 6, 'pair never tested': 5}
+pair against the best single change, on the probe seeds: median ratio 1.029
+final score of the rule known for 39 problems
+   rule        -6.6% [-12.0, -2.5]
+   screen      -6.6% [-12.0, -2.5]
+   screen_llm  -7.7% [-12.9, -3.5]
+   screen_llm - rule: -0.5 s [-2.0, +1.0]   ratio -1.1% [-2.5, +0.0]
+   on the 11 other problems, screen: -14.5%
+   on the 11 other problems, screen_llm: -27.9%
+   to match Screen+LLM over all problems, the rule needs -30.8% on the 11 others
+
+### round 1 easy: 49 problems
+Screen+LLM choices with 2 or more changes: 36; with a change that was worse than the defaults alone: 12; worse by more than 5%: 11
+rule 'two best single changes': {'pair not better': 13, 'pair better than the best single change': 10, 'choice of the rule not in the final test': 5, 'fewer than two useful changes': 19, 'pair never tested': 7}
+pair against the best single change, on the probe seeds: median ratio 1.201
+final score of the rule known for 37 problems
+   rule        -15.5% [-24.4, -6.5]
+   screen      -11.3% [-20.3, -2.0]
+   screen_llm  -6.7% [-19.3, +9.5]
+   screen_llm - rule: +35.0 s [-0.2, +85.0]   ratio +10.4% [-1.7, +31.1]
+   on the 12 other problems, screen: -21.0%
+   on the 12 other problems, screen_llm: -26.9%
+   to match Screen+LLM over all problems, the rule needs -0.7% on the 12 others

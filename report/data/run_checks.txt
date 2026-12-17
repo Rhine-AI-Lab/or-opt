@@ -1,0 +1,77 @@
+versions Counter({'11.0.1': 126285}) threads Counter({'1': 126285}) model unchanged Counter({'True': 126285}) statuses Counter({'9': 93226, '2': 33000, '17': 53, '3': 6})
+solves per stage and round [(('final', '1'), 6160), (('final', '2'), 16504), (('llm', '1'), 4089), (('llm', '2'), 9066), (('llm_batch', '2'), 9228), (('narrow', '2'), 9270), (('random', '1'), 4500), (('random', '2'), 9248), (('retest', '1'), 6000), (('retest', '2'), 16767), (('screen', '1'), 2700), (('screen', '2'), 5548), (('screen_llm', '1'), 4317), (('screen_llm', '2'), 9147), (('smac', '1'), 4500), (('smac', '2'), 9241)]
+solve hours per stage and round {('final', '1'): 360, ('final', '2'): 1233, ('llm', '1'): 274, ('llm', '2'): 705, ('llm_batch', '2'): 719, ('narrow', '2'): 759, ('random', '1'): 337, ('random', '2'): 752, ('retest', '1'): 371, ('retest', '2'): 1257, ('screen', '1'): 186, ('screen', '2'): 439, ('screen_llm', '1'): 289, ('screen_llm', '2'): 720, ('smac', '1'): 425, ('smac', '2'): 858}
+
+### cost per problem
+round 1 hard screen      problems 50  probes/problem 9.0  solves 1350  hours 113  h/problem 2.25  s/solve 300
+round 1 hard llm         problems 50  probes/problem 13.3  solves 1998  hours 166  h/problem 3.33  s/solve 300  LLM min/problem mean 169.1 median 165.9  early stops 38/50  cut-off replies 104/1649
+round 1 hard screen_llm  problems 50  probes/problem 14.2  solves 2124  hours 177  h/problem 3.54  s/solve 300  LLM min/problem mean 100.2 median 90.0  early stops 24/50  cut-off replies 65/789
+round 1 hard random      problems 50  probes/problem 15.0  solves 2250  hours 188  h/problem 3.75  s/solve 300
+round 1 hard smac        problems 50  probes/problem 15.0  solves 2250  hours 187  h/problem 3.74  s/solve 299
+round 1 easy screen      problems 50  probes/problem 9.0  solves 1350  hours 73  h/problem 1.46  s/solve 195
+round 1 easy llm         problems 50  probes/problem 13.9  solves 2091  hours 107  h/problem 2.15  s/solve 185  LLM min/problem mean 77.2 median 88.7  early stops 35/50  cut-off replies 4/1557
+round 1 easy screen_llm  problems 50  probes/problem 14.6  solves 2193  hours 112  h/problem 2.24  s/solve 184  LLM min/problem mean 55.2 median 55.8  early stops 18/50  cut-off replies 2/731
+round 1 easy random      problems 50  probes/problem 15.0  solves 2250  hours 150  h/problem 3.00  s/solve 240
+round 1 easy smac        problems 50  probes/problem 15.0  solves 2250  hours 238  h/problem 4.75  s/solve 380
+round 2 hard screen      problems 157  probes/problem 9.0  solves 4239  hours 353  h/problem 2.25  s/solve 300
+round 2 hard llm         problems 157  probes/problem 14.6  solves 6897  hours 574  h/problem 3.66  s/solve 300  LLM min/problem mean 37.9 median 21.9  early stops 35/157  cut-off replies 12/1410
+round 2 hard screen_llm  problems 157  probes/problem 14.8  solves 6957  hours 579  h/problem 3.69  s/solve 300  LLM min/problem mean 24.8 median 13.4  early stops 24/157  cut-off replies 10/726
+round 2 hard llm_batch   problems 157  probes/problem 14.9  solves 7029  hours 585  h/problem 3.72  s/solve 299  LLM min/problem mean 20.7 median 14.6  early stops 5/157  cut-off replies 7/1080
+round 2 hard narrow      problems 157  probes/problem 15.0  solves 7065  hours 587  h/problem 3.74  s/solve 299
+round 2 hard random      problems 157  probes/problem 15.0  solves 7054  hours 587  h/problem 3.74  s/solve 300
+round 2 hard smac        problems 157  probes/problem 15.0  solves 7036  hours 584  h/problem 3.72  s/solve 299
+round 2 easy screen      problems 49  probes/problem 9.0  solves 1309  hours 86  h/problem 1.76  s/solve 237
+round 2 easy llm         problems 49  probes/problem 14.8  solves 2169  hours 130  h/problem 2.66  s/solve 216  LLM min/problem mean 14.4 median 7.2  early stops 9/49  cut-off replies 0/368
+round 2 easy screen_llm  problems 49  probes/problem 14.9  solves 2190  hours 141  h/problem 2.88  s/solve 232  LLM min/problem mean 11.8 median 7.1  early stops 5/49  cut-off replies 0/187
+round 2 easy llm_batch   problems 49  probes/problem 15.0  solves 2199  hours 135  h/problem 2.75  s/solve 220  LLM min/problem mean 7.1 median 6.3  early stops 1/49  cut-off replies 0/315
+round 2 easy narrow      problems 49  probes/problem 15.0  solves 2205  hours 172  h/problem 3.50  s/solve 280
+round 2 easy random      problems 49  probes/problem 15.0  solves 2194  hours 165  h/problem 3.37  s/solve 271
+round 2 easy smac        problems 49  probes/problem 15.0  solves 2205  hours 273  h/problem 5.57  s/solve 446
+retest hours per problem, round 1 hard: {'screen_llm': 1.0, 'screen': 1.0, 'smac': 1.0, 'llm': 1.0, 'random': 1.0}
+retest hours per problem, round 1 easy: {'screen_llm': 0.41, 'screen': 0.44, 'smac': 0.66, 'llm': 0.48, 'random': 0.43}
+retest hours per problem, round 2 hard: {'screen_llm': 1.0, 'llm_batch': 0.91, 'screen': 1.0, 'smac': 0.98, 'llm': 0.99, 'narrow': 0.96, 'random': 1.0}
+retest hours per problem, round 2 easy: {'screen_llm': 0.47, 'llm_batch': 0.38, 'screen': 0.55, 'smac': 0.82, 'llm': 0.53, 'narrow': 0.5, 'random': 0.48}
+
+### probes with a missing seed
+round 1 screen      expected 2700 saved 2700 missing 0  problems without full default probe 0
+round 1 llm         expected 4089 saved 4089 missing 0  problems without full default probe 0
+round 1 screen_llm  expected 4317 saved 4317 missing 0  problems without full default probe 0
+round 1 random      expected 4500 saved 4500 missing 0  problems without full default probe 0
+round 1 smac        expected 4500 saved 4500 missing 0  problems without full default probe 0
+round 2 screen      expected 5562 saved 5548 missing 14  problems without full default probe 2
+round 2 llm         expected 9066 saved 9066 missing 0  problems without full default probe 0
+round 2 screen_llm  expected 9147 saved 9147 missing 0  problems without full default probe 0
+round 2 llm_batch   expected 9228 saved 9228 missing 0  problems without full default probe 0
+round 2 narrow      expected 9270 saved 9270 missing 0  problems without full default probe 0
+round 2 random      expected 9270 saved 9248 missing 22  problems without full default probe 1
+round 2 smac        expected 9270 saved 9241 missing 29  problems without full default probe 17
+
+### final score of the 3-seed choice / its score on the probe seeds (non-default choices)
+round 1 hard screen      n=38 median 1.01  above 1.5: 0
+round 1 hard llm         n=46 median 1.06  above 1.5: 0
+round 1 hard screen_llm  n=45 median 1.04  above 1.5: 1
+round 1 hard random      n=38 median 1.02  above 1.5: 0
+round 1 hard smac        n=37 median 1.02  above 1.5: 1
+round 1 easy screen      n=42 median 1.17  above 1.5: 8
+round 1 easy llm         n=46 median 1.29  above 1.5: 15
+round 1 easy screen_llm  n=44 median 1.24  above 1.5: 14
+round 1 easy random      n=46 median 1.22  above 1.5: 10
+round 1 easy smac        n=20 median 1.11  above 1.5: 5
+round 2 hard screen      n=133 median 1.00  above 1.5: 3
+round 2 hard llm         n=150 median 1.03  above 1.5: 2
+round 2 hard screen_llm  n=151 median 1.02  above 1.5: 2
+round 2 hard llm_batch   n=149 median 1.02  above 1.5: 1
+round 2 hard narrow      n=132 median 1.02  above 1.5: 2
+round 2 hard random      n=139 median 1.02  above 1.5: 5
+round 2 hard smac        n=124 median 1.02  above 1.5: 1
+round 2 easy screen      n=41 median 1.03  above 1.5: 5
+round 2 easy llm         n=45 median 1.11  above 1.5: 6
+round 2 easy screen_llm  n=47 median 1.10  above 1.5: 5
+round 2 easy llm_batch   n=45 median 1.06  above 1.5: 4
+round 2 easy narrow      n=37 median 1.06  above 1.5: 4
+round 2 easy random      n=44 median 1.02  above 1.5: 1
+round 2 easy smac        n=15 median 1.07  above 1.5: 1
+
+### final solves: node and job of each solve, round 2
+round 1: 6160 distinct final solves, 0 on a node other than the batch's main node, batches with 2+ nodes 0 of 10
+round 2: 16504 distinct final solves, 310 on a node other than the batch's main node, batches with 2+ nodes 19 of 21

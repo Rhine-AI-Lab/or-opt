@@ -106,7 +106,7 @@ def test_probe_batch_records_each_configuration(tmp_path):
 def test_narrow_space_check():
     import sys
     from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/methods"))
     from run_narrow import check_space
     space, why = check_space({"MIPFocus": [1, 2], "Method": [2], "Heuristics": [0.2, 0.5, 0.8]})
     assert space == {"MIPFocus": [0, 1, 2], "Method": [-1, 2], "Heuristics": [0.05, 0.2, 0.5, 0.8]} and why == ""
@@ -118,7 +118,7 @@ def test_narrow_space_check():
 def test_smac_space_is_restricted():
     import sys
     from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/methods"))
     from run_smac import config_space
     cs = config_space(0, {"MIPFocus": [0, 1, 2], "Method": [-1, 2]})
     assert sorted(cs.keys()) == ["MIPFocus", "Method"]

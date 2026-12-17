@@ -1,0 +1,209 @@
+
+### round 2, hard: 156 problems, defaults mean 129.2, second run 129.3
+screen             mean  116.0  change  -12.9% [ -16.4,   -9.8]  better/worse 85/7  diff  -13.1 [ -18.0,   -8.9]
+screen_retest      mean  116.1  change  -12.8% [ -16.2,   -9.6]  better/worse 82/5  diff  -13.1 [ -17.9,   -8.9]
+llm                mean  114.6  change  -14.7% [ -18.4,  -11.2]  better/worse 84/6  diff  -14.6 [ -19.2,  -10.6]
+llm_retest         mean  115.0  change  -13.9% [ -17.7,  -10.5]  better/worse 75/2  diff  -14.2 [ -18.7,  -10.1]
+screen_llm         mean  112.2  change  -17.8% [ -21.7,  -14.2]  better/worse 95/8  diff  -17.0 [ -22.0,  -12.4]
+screen_llm_retest  mean  112.2  change  -17.7% [ -21.7,  -14.1]  better/worse 95/4  diff  -17.0 [ -21.9,  -12.4]
+llm_batch          mean  113.5  change  -16.0% [ -20.0,  -12.3]  better/worse 88/9  diff  -15.6 [ -20.2,  -11.5]
+llm_batch_retest   mean  115.9  change  -12.6% [ -16.2,   -9.3]  better/worse 66/4  diff  -13.2 [ -17.9,   -9.1]
+narrow             mean  114.4  change  -14.5% [ -18.8,  -10.6]  better/worse 73/6  diff  -14.8 [ -20.0,  -10.2]
+narrow_retest      mean  115.3  change  -13.8% [ -18.1,  -10.0]  better/worse 68/4  diff  -13.9 [ -18.9,   -9.4]
+random             mean  117.1  change  -11.1% [ -15.7,   -5.3]  better/worse 82/8  diff  -12.1 [ -16.8,   -7.8]
+random_retest      mean  116.4  change  -12.9% [ -16.3,   -9.7]  better/worse 81/8  diff  -12.8 [ -17.3,   -8.8]
+smac               mean  113.4  change  -16.3% [ -20.9,  -12.2]  better/worse 81/10  diff  -15.8 [ -20.6,  -11.4]
+smac_retest        mean  114.9  change  -14.5% [ -19.0,  -10.5]  better/worse 76/6  diff  -14.3 [ -19.0,  -10.1]
+-- pairs (first minus second)
+screen_llm         - screen          diff   -3.9 [  -5.5,   -2.4]   ratio   -5.6% [  -8.2,   -3.4]
+screen_llm_retest  - screen_retest   diff   -3.9 [  -5.6,   -2.4]   ratio   -5.7% [  -8.3,   -3.5]
+screen_llm         - random          diff   -4.9 [  -9.0,   -1.1]   ratio   -7.6% [ -13.6,   -2.7]
+screen_llm_retest  - random_retest   diff   -4.2 [  -7.8,   -0.7]   ratio   -5.6% [  -9.1,   -2.0]
+screen_llm         - llm             diff   -2.4 [  -4.9,   +0.3]   ratio   -3.7% [  -6.3,   -1.1]
+screen_llm_retest  - llm_retest      diff   -2.8 [  -5.4,   -0.1]   ratio   -4.4% [  -6.9,   -1.8]
+screen_llm         - smac            diff   -1.2 [  -5.1,   +2.6]   ratio   -1.8% [  -5.4,   +2.1]
+screen_llm_retest  - smac_retest     diff   -2.7 [  -6.1,   +0.8]   ratio   -3.8% [  -7.5,   +0.1]
+llm                - random          diff   -2.5 [  -6.2,   +0.8]   ratio   -4.0% [  -9.6,   +0.6]
+llm_retest         - random_retest   diff   -1.4 [  -4.7,   +1.7]   ratio   -1.2% [  -5.0,   +2.5]
+llm                - smac            diff   +1.2 [  -2.0,   +4.4]   ratio   +2.0% [  -1.6,   +6.1]
+llm_retest         - smac_retest     diff   +0.1 [  -2.7,   +3.0]   ratio   +0.7% [  -3.5,   +4.9]
+llm_batch          - llm             diff   -1.0 [  -3.2,   +1.2]   ratio   -1.6% [  -4.1,   +0.9]
+llm_batch_retest   - llm_retest      diff   +0.9 [  -1.5,   +3.4]   ratio   +1.6% [  -1.6,   +5.4]
+narrow             - smac            diff   +1.0 [  -2.7,   +4.6]   ratio   +2.2% [  -1.8,   +6.4]
+narrow_retest      - smac_retest     diff   +0.4 [  -2.9,   +3.9]   ratio   +0.8% [  -2.9,   +4.8]
+smac               - random          diff   -3.7 [  -7.6,   +0.4]   ratio   -5.9% [ -12.0,   -0.9]
+smac_retest        - random_retest   diff   -1.5 [  -5.2,   +2.2]   ratio   -1.9% [  -5.0,   +1.3]
+-- retest choice minus 3-seed choice
+screen         +0.1 [  -0.7,   +0.8]
+llm            +0.4 [  -0.5,   +1.5]
+screen_llm     +0.0 [  -0.7,   +0.8]
+llm_batch      +2.4 [  +1.0,   +3.9]
+narrow         +0.9 [  -0.4,   +2.5]
+random         -0.7 [  -2.6,   +0.6]
+smac           +1.5 [  +0.2,   +2.8]
+
+### round 2, easy: 48 problems, defaults mean 178.4, second run 178.4
+screen             mean  172.9  change   -4.7% [ -16.0,   +9.6]  better/worse 29/9  diff   -5.4 [ -22.2,  +13.5]
+screen_retest      mean  164.8  change   -7.6% [ -17.7,   +4.3]  better/worse 26/7  diff  -13.6 [ -30.1,   +4.5]
+llm                mean  166.7  change   -7.2% [ -17.5,   +5.8]  better/worse 28/11  diff  -11.6 [ -34.4,  +12.9]
+llm_retest         mean  157.3  change  -10.7% [ -19.9,   +0.9]  better/worse 26/5  diff  -21.1 [ -40.3,   -2.0]
+screen_llm         mean  161.1  change  -12.1% [ -22.3,   -0.3]  better/worse 32/10  diff  -17.2 [ -36.7,   +3.2]
+screen_llm_retest  mean  154.4  change  -14.1% [ -23.9,   -2.4]  better/worse 29/6  diff  -23.9 [ -42.1,   -4.3]
+llm_batch          mean  160.5  change  -11.1% [ -22.0,   +1.9]  better/worse 27/11  diff  -17.9 [ -46.5,  +16.9]
+llm_batch_retest   mean  166.9  change   -6.6% [ -14.5,   +2.2]  better/worse 16/3  diff  -11.5 [ -29.4,   +6.2]
+narrow             mean  146.1  change  -13.0% [ -20.7,   -5.6]  better/worse 24/5  diff  -32.2 [ -52.0,  -15.5]
+narrow_retest      mean  154.6  change  -12.4% [ -18.9,   -6.7]  better/worse 19/2  diff  -23.8 [ -39.8,  -11.1]
+random             mean  148.9  change  -16.0% [ -23.2,   -8.4]  better/worse 30/5  diff  -29.5 [ -48.3,  -12.6]
+random_retest      mean  160.9  change  -11.7% [ -18.8,   -4.5]  better/worse 21/7  diff  -17.5 [ -33.4,   -0.4]
+smac               mean  161.7  change  -10.5% [ -21.8,   +0.2]  better/worse 9/4  diff  -16.7 [ -41.6,   +3.8]
+smac_retest        mean  159.0  change  -10.0% [ -21.5,   +1.1]  better/worse 9/4  diff  -19.3 [ -42.9,   -2.3]
+-- pairs (first minus second)
+screen_llm         - screen          diff  -11.8 [ -25.3,   -0.3]   ratio   -7.8% [ -15.3,   -1.6]
+screen_llm_retest  - screen_retest   diff  -10.4 [ -16.5,   -5.2]   ratio   -7.0% [ -11.1,   -3.6]
+screen_llm         - random          diff  +12.3 [  -9.7,  +38.4]   ratio   +4.6% [  -7.0,  +18.9]
+screen_llm_retest  - random_retest   diff   -6.4 [ -20.0,   +8.7]   ratio   -2.8% [ -11.1,   +7.7]
+screen_llm         - llm             diff   -5.6 [ -19.9,   +8.8]   ratio   -5.4% [ -16.5,   +6.6]
+screen_llm_retest  - llm_retest      diff   -2.8 [ -12.7,   +8.1]   ratio   -3.8% [ -12.1,   +3.7]
+screen_llm         - smac            diff   -0.6 [ -31.5,  +37.0]   ratio   -1.8% [ -16.3,  +17.7]
+screen_llm_retest  - smac_retest     diff   -4.6 [ -30.1,  +25.1]   ratio   -4.5% [ -18.0,  +13.7]
+llm                - random          diff  +17.9 [  -4.0,  +45.5]   ratio  +10.6% [  +0.7,  +22.4]
+llm_retest         - random_retest   diff   -3.6 [ -16.0,   +9.3]   ratio   +1.1% [  -7.4,  +12.2]
+llm                - smac            diff   +5.0 [ -29.1,  +46.5]   ratio   +3.7% [ -11.9,  +25.3]
+llm_retest         - smac_retest     diff   -1.8 [ -27.9,  +28.4]   ratio   -0.7% [ -14.5,  +18.4]
+llm_batch          - llm             diff   -6.3 [ -32.7,  +19.3]   ratio   -4.2% [ -12.9,   +3.9]
+llm_batch_retest   - llm_retest      diff   +9.6 [  -8.5,  +27.8]   ratio   +4.5% [  -6.5,  +14.9]
+narrow             - smac            diff  -15.6 [ -37.2,   +6.2]   ratio   -2.7% [ -13.3,  +11.1]
+narrow_retest      - smac_retest     diff   -4.4 [ -24.6,  +21.3]   ratio   -2.7% [ -13.8,  +12.2]
+smac               - random          diff  +12.8 [  -9.2,  +35.3]   ratio   +6.6% [  -7.2,  +20.8]
+smac_retest        - random_retest   diff   -1.8 [ -31.1,  +21.9]   ratio   +1.8% [ -12.1,  +15.0]
+-- retest choice minus 3-seed choice
+screen         -8.1 [ -21.6,   +2.3]
+llm            -9.4 [ -23.5,   -0.3]
+screen_llm     -6.7 [ -20.3,   +6.1]
+llm_batch      +6.4 [ -26.6,  +33.3]
+narrow         +8.5 [  -2.6,  +23.5]
+random        +12.0 [  +0.3,  +26.3]
+smac           -2.7 [ -14.9,   +5.8]
+
+### round 1, hard: 50 problems, defaults mean 159.0, second run 159.0
+screen             mean  147.1  change   -8.4% [ -13.4,   -4.1]  better/worse 17/1  diff  -11.9 [ -20.3,   -5.3]
+screen_retest      mean  147.7  change   -8.0% [ -13.1,   -3.7]  better/worse 17/2  diff  -11.4 [ -19.8,   -4.9]
+llm                mean  143.4  change  -11.6% [ -18.2,   -5.7]  better/worse 16/2  diff  -15.7 [ -26.2,   -7.1]
+llm_retest         mean  143.7  change  -11.6% [ -18.1,   -5.7]  better/worse 16/1  diff  -15.4 [ -25.9,   -7.0]
+screen_llm         mean  143.0  change  -12.6% [ -19.2,   -6.5]  better/worse 20/1  diff  -16.0 [ -26.2,   -7.6]
+screen_llm_retest  mean  142.9  change  -12.5% [ -19.2,   -6.5]  better/worse 20/1  diff  -16.1 [ -26.5,   -7.5]
+random             mean  147.4  change   -8.6% [ -15.3,   -3.1]  better/worse 16/1  diff  -11.6 [ -23.8,   -2.5]
+random_retest      mean  145.9  change   -9.1% [ -15.6,   -3.8]  better/worse 16/0  diff  -13.2 [ -25.0,   -4.3]
+smac               mean  141.6  change  -14.5% [ -22.6,   -7.2]  better/worse 20/0  diff  -17.4 [ -29.9,   -7.5]
+smac_retest        mean  142.5  change  -13.6% [ -21.8,   -6.2]  better/worse 17/0  diff  -16.5 [ -29.1,   -6.7]
+-- pairs (first minus second)
+screen_llm         - screen          diff   -4.1 [  -8.9,   -0.7]   ratio   -4.6% [  -8.2,   -1.5]
+screen_llm_retest  - screen_retest   diff   -4.8 [  -9.7,   -1.2]   ratio   -4.9% [  -8.7,   -1.6]
+screen_llm         - random          diff   -4.4 [ -12.1,   +3.8]   ratio   -4.3% [ -10.2,   +2.2]
+screen_llm_retest  - random_retest   diff   -3.0 [ -11.1,   +4.7]   ratio   -3.8% [  -9.7,   +2.5]
+screen_llm         - llm             diff   -0.4 [  -5.9,   +5.1]   ratio   -1.1% [  -5.3,   +3.2]
+screen_llm_retest  - llm_retest      diff   -0.8 [  -5.9,   +3.8]   ratio   -1.0% [  -5.1,   +3.0]
+screen_llm         - smac            diff   +1.4 [  -7.0,   +9.9]   ratio   +2.2% [  -3.4,   +8.7]
+screen_llm_retest  - smac_retest     diff   +0.4 [  -7.8,   +8.3]   ratio   +1.2% [  -4.2,   +7.3]
+llm                - random          diff   -4.0 [  -7.4,   -0.3]   ratio   -3.3% [  -7.4,   +1.0]
+llm_retest         - random_retest   diff   -2.2 [  -6.2,   +1.8]   ratio   -2.8% [  -7.0,   +1.5]
+llm                - smac            diff   +1.7 [  -3.0,   +7.4]   ratio   +3.3% [  -1.3,   +9.4]
+llm_retest         - smac_retest     diff   +1.2 [  -3.5,   +6.7]   ratio   +2.3% [  -2.2,   +8.3]
+smac               - random          diff   -5.8 [ -11.2,   -1.5]   ratio   -6.4% [ -12.2,   -1.5]
+smac_retest        - random_retest   diff   -3.4 [  -7.9,   +0.4]   ratio   -4.9% [ -10.8,   -0.2]
+-- retest choice minus 3-seed choice
+screen         +0.5 [  -0.5,   +1.6]
+llm            +0.3 [  -1.5,   +2.4]
+screen_llm     -0.1 [  -1.4,   +1.0]
+random         -1.5 [  -4.2,   +0.4]
+smac           +0.9 [  +0.1,   +2.0]
+
+### round 1, easy: 49 problems, defaults mean 135.9, second run 134.3
+screen             mean  124.1  change  -13.8% [ -21.7,   -5.5]  better/worse 25/9  diff  -11.8 [ -23.2,   -0.4]
+screen_retest      mean  119.8  change  -15.5% [ -22.5,   -8.4]  better/worse 25/10  diff  -16.1 [ -26.7,   -6.3]
+llm                mean  130.1  change   -7.3% [ -14.6,   +0.6]  better/worse 23/12  diff   -5.8 [ -16.2,   +5.5]
+llm_retest         mean  135.1  change   -8.1% [ -14.6,   -1.4]  better/worse 22/7  diff   -0.8 [ -13.9,  +17.8]
+screen_llm         mean  142.6  change  -12.1% [ -23.0,   +1.4]  better/worse 25/12  diff   +6.8 [ -21.9,  +43.7]
+screen_llm_retest  mean  113.3  change  -23.9% [ -31.8,  -15.3]  better/worse 32/3  diff  -22.6 [ -39.4,   -2.4]
+random             mean  115.6  change  -16.6% [ -30.4,   -4.9]  better/worse 25/9  diff  -20.3 [ -39.7,   -5.1]
+random_retest      mean  107.7  change  -21.6% [ -34.1,  -11.5]  better/worse 31/2  diff  -28.2 [ -46.6,  -14.3]
+smac               mean  133.6  change  -10.7% [ -27.1,   +5.7]  better/worse 9/7  diff   -2.3 [ -28.2,  +30.2]
+smac_retest        mean  120.2  change  -15.3% [ -30.4,   -2.7]  better/worse 12/6  diff  -15.7 [ -34.8,   -2.5]
+-- pairs (first minus second)
+screen_llm         - screen          diff  +18.6 [  -9.8,  +58.5]   ratio   +2.0% [  -8.1,  +17.2]
+screen_llm_retest  - screen_retest   diff   -6.6 [ -23.3,  +14.5]   ratio  -10.0% [ -17.5,   -1.8]
+screen_llm         - random          diff  +27.0 [  -8.3,  +73.0]   ratio   +5.3% [ -13.6,  +34.8]
+screen_llm_retest  - random_retest   diff   +5.6 [ -11.1,  +27.5]   ratio   -3.0% [ -15.5,  +16.6]
+screen_llm         - llm             diff  +12.5 [ -15.7,  +51.3]   ratio   -5.3% [ -15.9,   +8.7]
+screen_llm_retest  - llm_retest      diff  -21.8 [ -49.7,   +4.8]   ratio  -17.2% [ -26.0,   -7.4]
+screen_llm         - smac            diff   +9.0 [ -34.8,  +57.0]   ratio   -1.6% [ -19.3,  +25.9]
+screen_llm_retest  - smac_retest     diff   -6.9 [ -25.3,  +15.0]   ratio  -10.2% [ -22.4,   +9.1]
+llm                - random          diff  +14.5 [  -2.8,  +37.2]   ratio  +11.2% [  -4.5,  +35.7]
+llm_retest         - random_retest   diff  +27.4 [  +3.5,  +63.3]   ratio  +17.2% [  +0.1,  +45.3]
+llm                - smac            diff   -3.5 [ -36.3,  +25.2]   ratio   +3.8% [ -11.7,  +27.7]
+llm_retest         - smac_retest     diff  +14.9 [  -6.1,  +49.6]   ratio   +8.5% [  -6.1,  +36.0]
+smac               - random          diff  +18.0 [  -3.0,  +49.6]   ratio   +7.1% [  -5.7,  +24.2]
+smac_retest        - random_retest   diff  +12.5 [  +2.4,  +22.9]   ratio   +8.0% [  -0.9,  +17.7]
+-- retest choice minus 3-seed choice
+screen         -4.2 [ -15.6,   +5.6]
+llm            +5.0 [  -8.5,  +21.7]
+screen_llm    -29.4 [ -66.4,   -5.2]
+random         -7.9 [ -16.5,   -1.3]
+smac          -13.5 [ -38.8,   +0.2]
+
+### round 2, hard, change per application, 3-seed choice / retest choice
+CA                   n=  8 screen:-9/-8  llm:-7/-6  screen_llm:-9/-10  llm_batch:-4/-4  narrow:-4/-5  random:-8/-8  smac:-4/-5
+EXAM                 n=  6 screen:-30/-29  llm:-27/-24  screen_llm:-30/-30  llm_batch:-31/-25  narrow:-30/-30  random:-27/-27  smac:-33/-29
+GISP                 n=  8 screen:-11/-10  llm:-10/-9  screen_llm:-24/-23  llm_batch:-18/-12  narrow:-13/-13  random:-18/-16  smac:-26/-19
+IP                   n=  8 screen:-5/-7  llm:-14/-15  screen_llm:-15/-17  llm_batch:-19/-10  narrow:-15/-15  random:-11/-15  smac:-35/-32
+LB                   n=  1 screen:-28/-28  llm:-32/+0  screen_llm:-20/-19  llm_batch:+13/+7  narrow:+13/+13  random:-29/-29  smac:+13/+13
+MIPLIB               n= 79 screen:-12/-12  llm:-13/-13  screen_llm:-14/-14  llm_batch:-12/-12  narrow:-13/-13  random:-10/-13  smac:-16/-16
+MIRP                 n=  2 screen:-14/-14  llm:-7/-11  screen_llm:-30/-29  llm_batch:-26/-26  narrow:+8/+5  random:-21/-21  smac:+15/-4
+MIS                  n=  8 screen:-20/-19  llm:-13/-11  screen_llm:-20/-20  llm_batch:-22/-22  narrow:-9/-9  random:-12/-11  smac:-5/-8
+MMCN                 n=  8 screen:-5/-3  llm:-5/-5  screen_llm:-3/-6  llm_batch:-6/-3  narrow:-5/-2  random:+0/-0  smac:+3/+1
+MVC                  n=  8 screen:-8/-8  llm:-8/-11  screen_llm:-22/-22  llm_batch:-13/-8  narrow:-1/-2  random:-7/-7  smac:-2/-2
+SC                   n=  8 screen:-8/-7  llm:-11/-10  screen_llm:-18/-18  llm_batch:-6/-5  narrow:-17/-17  random:-7/-8  smac:-7/-5
+SRPN                 n=  8 screen:-18/-14  llm:-21/-12  screen_llm:-21/-14  llm_batch:-22/-17  narrow:-30/-29  random:-15/-14  smac:-18/-7
+WF_OTS               n=  4 screen:-33/-33  llm:-63/-63  screen_llm:-65/-65  llm_batch:-67/-38  narrow:-57/-47  random:-24/-17  smac:-58/-38
+
+### round 2, easy, change per application, 3-seed choice / retest choice
+CA                   n=  7 screen:-9/-10  llm:-3/-5  screen_llm:-16/-19  llm_batch:-9/-6  narrow:-9/-9  random:-13/-9  smac:+0/+15
+GISP                 n=  8 screen:-14/-13  llm:-24/-24  screen_llm:-18/-19  llm_batch:-21/-6  narrow:-19/-15  random:-30/-21  smac:-7/-7
+MIPLIB               n=  9 screen:-30/-29  llm:-24/-27  screen_llm:-32/-33  llm_batch:-27/-23  narrow:-21/-20  random:-25/-26  smac:-38/-37
+MIS                  n=  4 screen:+184/+84  llm:+100/+84  screen_llm:+91/+83  llm_batch:+68/+22  narrow:-9/+2  random:-1/+3  smac:-33/-35
+MMCN                 n=  4 screen:+23/+23  llm:+23/+15  screen_llm:+23/+21  llm_batch:+38/+0  narrow:+25/-1  random:+8/+23  smac:+11/+11
+MVC                  n=  5 screen:-15/-24  llm:-30/-30  screen_llm:-26/-27  llm_batch:-38/-23  narrow:-40/-27  random:-19/-22  smac:-6/-6
+SC                   n=  7 screen:-19/-16  llm:-8/-9  screen_llm:-22/-20  llm_batch:-8/-8  narrow:-4/-11  random:-8/-4  smac:+0/+5
+SRPN                 n=  4 screen:-1/+11  llm:+2/-13  screen_llm:-0/-13  llm_batch:-16/+32  narrow:+4/+0  random:-12/-4  smac:+33/+0
+
+### round 2, hard, change per variable_type, 3-seed choice / retest choice
+binary + continuous  n= 59 screen:-12/-11  llm:-18/-17  screen_llm:-18/-17  llm_batch:-19/-12  narrow:-16/-15  random:-15/-15  smac:-22/-18
+general integer      n= 44 screen:-15/-15  llm:-13/-13  screen_llm:-17/-17  llm_batch:-14/-13  narrow:-17/-16  random:-7/-14  smac:-15/-14
+pure binary          n= 53 screen:-13/-13  llm:-12/-11  screen_llm:-19/-19  llm_batch:-14/-13  narrow:-10/-10  random:-10/-10  smac:-11/-11
+
+### round 2, easy, change per variable_type, 3-seed choice / retest choice
+binary + continuous  n= 13 screen:-22/-18  llm:-17/-23  screen_llm:-24/-28  llm_batch:-24/-9  narrow:-14/-14  random:-22/-20  smac:-22/-28
+general integer      n=  4 screen:+23/+23  llm:+23/+15  screen_llm:+23/+21  llm_batch:+38/+0  narrow:+25/-1  random:+8/+23  smac:+11/+11
+pure binary          n= 31 screen:+0/-6  llm:-6/-8  screen_llm:-11/-12  llm_batch:-10/-6  narrow:-17/-13  random:-16/-12  smac:-8/-4
+
+### outcomes of the final solves, round 2 (3-seed choices)
+hard default      solves 1248  optimal 4  time limit 1244  no solution 4  median final gap 16.15%  mean 35.5%
+hard screen       solves 1248  optimal 6  time limit 1242  no solution 6  median final gap 13.77%  mean 31.8%
+hard llm          solves 1248  optimal 6  time limit 1242  no solution 4  median final gap 13.59%  mean 31.0%
+hard screen_llm   solves 1248  optimal 2  time limit 1246  no solution 6  median final gap 12.11%  mean 30.7%
+hard llm_batch    solves 1248  optimal 10  time limit 1238  no solution 5  median final gap 12.92%  mean 31.0%
+hard narrow       solves 1248  optimal 8  time limit 1240  no solution 0  median final gap 12.18%  mean 31.1%
+hard random       solves 1248  optimal 5  time limit 1243  no solution 2  median final gap 12.89%  mean 32.2%
+hard smac         solves 1248  optimal 9  time limit 1239  no solution 0  median final gap 13.37%  mean 30.7%
+easy default      solves 384  optimal 379  time limit 5  no solution 0  median final gap 0.00%  mean 0.0%
+easy screen       solves 384  optimal 374  time limit 10  no solution 0  median final gap 0.00%  mean 0.0%
+easy llm          solves 384  optimal 376  time limit 8  no solution 0  median final gap 0.00%  mean 0.0%
+easy screen_llm   solves 384  optimal 375  time limit 9  no solution 0  median final gap 0.00%  mean 0.0%
+easy llm_batch    solves 384  optimal 376  time limit 8  no solution 0  median final gap 0.00%  mean 0.0%
+easy narrow       solves 384  optimal 382  time limit 2  no solution 0  median final gap 0.00%  mean 0.0%
+easy random       solves 384  optimal 380  time limit 4  no solution 0  median final gap 0.00%  mean 0.0%
+easy smac         solves 384  optimal 380  time limit 4  no solution 0  median final gap 0.00%  mean 0.0%
+repeat noise, round 1 hard: median 0.1%, 95th percentile 1.1%, max 9.0%
+repeat noise, round 1 easy: median 0.5%, 95th percentile 1.9%, max 37.4%
+repeat noise, round 2 hard: median 0.1%, 95th percentile 1.7%, max 6.9%
+repeat noise, round 2 easy: median 0.2%, 95th percentile 1.3%, max 2.2%
